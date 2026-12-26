@@ -236,6 +236,8 @@
 .pa-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
 .pa-card:hover .pa-media img{transform:scale(1.03)}
 .pa-pill{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:750;background:#e7f9f0;color:#0e5c3e;box-shadow:0 2px 8px #00000024}
+.pa-pill-busy{background:#fce2df;color:#992820}
+.pa-card.is-busy{opacity:.86}
 .pa-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .pa-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .pa-top h3{font-size:1.18rem;font-weight:700;margin:0;color:#092e39}

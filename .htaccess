@@ -1,0 +1,45 @@
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} !^(www\.)?lik-czarter\.pl(:[0-9]+)?$ [NC]
+  RewriteRule ^ - [F,L]
+  DirectoryIndex index.html
+</IfModule>
+<IfModule mod_alias.c>
+  RedirectMatch 302 "^/cennik\.html$" "/cennik-czarter-jachtow-mazury/"
+  RedirectMatch 302 "^/faq\.html$" "/faq/"
+  RedirectMatch 302 "^/flota\.html$" "/jachty-zaglowe/"
+  RedirectMatch 302 "^/jacht-antila-26-cc$" "/interjacht.html?model=Antila+26cc"
+  RedirectMatch 302 "^/jacht-antila-26-cc/$" "/interjacht.html?model=Antila+26cc"
+  RedirectMatch 302 "^/jacht-antila-27$" "/interjacht.html?model=Antila+27"
+  RedirectMatch 302 "^/jacht-antila-27/$" "/interjacht.html?model=Antila+27"
+  RedirectMatch 302 "^/jacht/antila-24-4\.html$" "/czarter-jachtu-antila-24-4/"
+  RedirectMatch 302 "^/jacht/antila-27-familii\.html$" "/czarter-jachtu-antila-27-familii-mazury/"
+  RedirectMatch 302 "^/jacht/antila-30\.html$" "/antila-30/"
+  RedirectMatch 302 "^/jacht/aquantic-25t\.html$" "/czarter-jachtu-aquantic-25t-mazury/"
+  RedirectMatch 302 "^/jacht/phobos-24-5\.html$" "/czarter-jachtu-phobos-24-5-mazury/"
+  RedirectMatch 302 "^/jacht/phobos-25\.html$" "/jacht-phobos-25/"
+  RedirectMatch 302 "^/jacht/phobos-25ex\.html$" "/czarter-jachtu-phobos-25ex-mazury/"
+  RedirectMatch 302 "^/jacht/sedna-26\.html$" "/czarter-jachtu-sedna-26/"
+  RedirectMatch 302 "^/jacht/solina-22\.html$" "/jacht-solina-22/"
+  RedirectMatch 302 "^/kalendarz\.html$" "/kalendarz/"
+  RedirectMatch 302 "^/kemping\.html$" "/kemping/"
+  RedirectMatch 302 "^/kontakt\.html$" "/kontakt/"
+  RedirectMatch 302 "^/o-nas\.html$" "/o-nas/"
+  RedirectMatch 302 "^/oferty\.html$" "/interjacht.html"
+  RedirectMatch 302 "^/poradnik\.html$" "/poradnik/"
+  RedirectMatch 302 "^/port-i-trasy\.html$" "/port-i-trasy/"
+  RedirectMatch 302 "^/promocje-czarterow$" "/interjacht.html"
+  RedirectMatch 302 "^/promocje-czarterow/$" "/interjacht.html"
+</IfModule>
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+  AddType font/woff .woff
+  AddType font/woff2 .woff2
+</IfModule>
+
+<IfModule mod_alias.c>
+  RedirectMatch 302 "^/czarter-jachtu-cobra-33-mazury/?$" "/jachty-zaglowe/"
+  RedirectMatch 302 "^/czarter-jachtu-mellody-30-mazury/?$" "/jachty-zaglowe/"
+  RedirectMatch 410 "^/pl/kasyno-online(?:/.*)?$"
+</IfModule>

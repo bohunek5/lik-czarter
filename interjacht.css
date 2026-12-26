@@ -237,8 +237,20 @@
  .oc-grid button:hover:not(:disabled){background:#ffdf94;border-color:#ffc350}
  .oc-arrow:hover:not(:disabled){background:#d5eeec}
 }
+.oc-grid button.st-free{background:#eefaf4;color:#0c4f3d}
+.oc-grid button.st-busy{background:#fce2df;color:#a84940;text-decoration:line-through;opacity:.9;cursor:not-allowed}
+.oc-grid button.st-turn-out{background:linear-gradient(135deg,#fce2df 47%,#eefaf4 53%);color:#092e39}
+.oc-grid button.st-turn-in{background:linear-gradient(135deg,#eefaf4 47%,#fce2df 53%);color:#092e39}
 .oc-grid button.sel-mid{background:#d4ede8;color:#073d42}
 .oc-grid button:is(.sel-start,.sel-end):not(:disabled){background:#075e61;color:white;font-weight:760;border-color:#075e61}
+.oc-legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding-top:10px;margin-top:8px;border-top:1px solid #e6f0ef;font-size:.79rem;color:#42636b;font-weight:600}
+.oc-legend span{display:inline-flex;align-items:center;gap:5px}
+.oc-legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.oc-legend .ocl-free{background:#e4f7ef;border:1px solid #6ec29c}
+.oc-legend .ocl-busy{background:#fce2df;border:1px solid #e09088}
+.oc-legend .ocl-turn{background:linear-gradient(135deg,#fce2df 48%,#e4f7ef 52%);border:1px solid #b5c7c4}
+.oc-legend .ocl-sel{background:#075e61}
+.oc-info .oc-hint.is-warn{color:#912e1e}
 .oc-info{min-height:52px;color:#0c5659;font-size:.96rem;font-weight:610;line-height:1.35}
 .oc-info .oc-hint{margin:0}
 .oc-info button{text-decoration:underline;text-underline-offset:3px;font-size:.87rem;font-weight:550;color:#43636c}

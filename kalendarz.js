@@ -1,5 +1,5 @@
 'use strict';
-// Planowanie rejsu. Cena i dostępność wymagają potwierdzenia.
+// Planowanie rejsu. Wyświetla na żywo terminy i cennik zarządzane przez armatora (LIK_FLEET).
 (() => {
   const get = name => document.getElementById('plan-' + name);
   const model = get('model'), boat = get('boat'), crew = get('crew');
@@ -7,13 +7,52 @@
   const request = document.getElementById('request');
   const fields = request.elements;
   const fleet = window.LIK_FLEET;
+  const hasBooked = !!fleet?.hasAnyBooked;
+  const hasRates = !!fleet?.hasAnyRates;
+  const pln = new Intl.NumberFormat('pl-PL');
+
   get('presets')?.remove();
-  get('estimate')?.remove();
   get('cost')?.remove();
-  get('legend')?.querySelectorAll('span').forEach(item => {
-    if (!item.querySelector('.pl-sel')) item.remove();
-  });
-  if (get('saturday')) get('saturday').textContent = 'O cenę i dostępność zapytaj telefonicznie lub SMS-em.';
+
+  // Dynamiczna ramka szacowanego kosztu (pokazywana wyłącznie gdy armator ustawił cennik)
+  let estimateBox = get('estimate');
+  if (!estimateBox) {
+    estimateBox = document.createElement('div');
+    estimateBox.id = 'plan-estimate';
+    estimateBox.className = 'plan-estimate';
+    estimateBox.hidden = true;
+    const infoNode = get('info');
+    if (infoNode?.parentNode) infoNode.parentNode.insertBefore(estimateBox, infoNode);
+  }
+
+  function renderLegend() {
+    const legend = get('legend');
+    if (!legend) return;
+    if (!hasBooked) {
+      legend.innerHTML = '<span><i class="pl-sel"></i>Twój termin</span>';
+      return;
+    }
+    if (boat.value) {
+      legend.innerHTML =
+        '<span><i class="pl-free"></i>Wolny</span>' +
+        '<span><i class="pl-busy"></i>Zajęty</span>' +
+        '<span><i class="pl-turn"></i>Dzień rotacji</span>' +
+        '<span><i class="pl-sel"></i>Twój termin</span>';
+    } else {
+      legend.innerHTML =
+        '<span><i class="pl-free"></i>Dużo wolnych</span>' +
+        '<span><i class="pl-low"></i>Ostatnie wolne</span>' +
+        '<span><i class="pl-busy"></i>Brak wolnych</span>' +
+        '<span><i class="pl-sel"></i>Twój termin</span>';
+    }
+  }
+
+  if (get('saturday')) {
+    get('saturday').textContent = (hasBooked || hasRates)
+      ? 'Terminy i cennik aktualizowane bezpośrednio przez armatora.'
+      : 'O cenę i dostępność zapytaj telefonicznie lub SMS-em.';
+  }
+
   const offers = [...fields.boat.querySelectorAll('option[data-model]')];
   const offersById = new Map(offers.map(option => [option.value, option]));
   const slug = s => s.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-');
@@ -56,6 +95,7 @@
   let pickingEnd = !!from && !to;
   let focusDate = from || (month === first ? today : month);
   let hover = '', changingStart = false;
+  let rangeConflict = '';
 
   models.forEach(option => model.add(option.cloneNode(true)));
   [...fields.crew.options].slice(1).forEach(option => crew.add(option.cloneNode(true)));
@@ -75,6 +115,13 @@
     boat.value = id || (matching.length === 1 ? matching[0].value : '');
   }
   listBoats(offer?.value);
+
+  function filteredOfferIds() {
+    if (!fleet) return [];
+    return Object.values(fleet.OFFERS)
+      .filter(o => (!model.value || o.model === model.value) && (!crew.value || o.crew >= Number(crew.value)))
+      .map(o => o.id);
+  }
 
   function sync() {
     const data = new URLSearchParams();
@@ -112,16 +159,37 @@
       return true;
     });
 
+    const hasRange = !!(from && to);
+    const enriched = allList.map(o => {
+      const avail = hasRange && hasBooked ? fleet.rangeAvailable(o.id, from, to) : null;
+      const est = hasRange && hasRates ? fleet.estimateCharter(o.id, from, to) : null;
+      const bounds = hasRates ? fleet.rateBounds(o.id) : null;
+      return { o, avail, est, bounds };
+    });
+
+    if (hasRange && hasBooked) {
+      enriched.sort((a, b) => Number(b.avail) - Number(a.avail));
+    }
+
     const trip = new URLSearchParams();
     if (from) trip.set('od', from);
     if (to) trip.set('do', to);
     if (crew.value) trip.set('osoby', crew.value);
     const suffix = trip.size ? '?' + trip.toString() : '';
-    title.innerHTML = 'Jachty <em>do wyboru</em>';
-    countEl.textContent = 'Liczba ofert: ' + allList.length + '. O cenę i dostępność zapytaj telefonicznie lub SMS-em.';
+
+    if (hasRange && hasBooked) {
+      const freeCnt = enriched.filter(x => x.avail).length;
+      title.innerHTML = 'Dostępność <em>w wybranym terminie</em>';
+      countEl.textContent = `Wolne jachty (${format(from)} – ${format(to)}): ${freeCnt} z ${enriched.length}`;
+    } else {
+      title.innerHTML = 'Jachty <em>do wyboru</em>';
+      countEl.textContent = hasRates
+        ? `Liczba ofert: ${enriched.length}. Wybierz termin, żeby zobaczyć wycenę.`
+        : `Liczba ofert: ${enriched.length}. O cenę i dostępność zapytaj telefonicznie lub SMS-em.`;
+    }
 
     grid.replaceChildren();
-    if (!allList.length) {
+    if (!enriched.length) {
       const p = document.createElement('p');
       p.className = 'plan-avail-empty';
       p.textContent = 'Nie ma jachtów pasujących do tych filtrów. Zmień model lub liczbę osób.';
@@ -129,17 +197,29 @@
       return;
     }
 
-    allList.forEach(o => {
+    enriched.forEach(({ o, avail, est, bounds }) => {
       const card = document.createElement('article');
-      card.className = 'pa-card' + (boat.value === o.id ? ' is-picked' : '');
+      card.className = 'pa-card' + (boat.value === o.id ? ' is-picked' : '') + (avail === false ? ' is-busy' : '');
+      const pillHtml = avail === true
+        ? '<span class="pa-pill">Wolny w tym terminie</span>'
+        : avail === false
+          ? '<span class="pa-pill pa-pill-busy">Zajęty w tym terminie</span>'
+          : '';
+      const priceHtml = est
+        ? `<div class="pa-price"><strong>${pln.format(est.total)} zł</strong><small>${est.nights} dób · śr. ${pln.format(est.avgRate)} zł/doba</small></div>`
+        : bounds
+          ? `<div class="pa-price"><strong>od ${pln.format(bounds.min)} zł/doba</strong><small>${bounds.min === bounds.max ? 'stawka sezonowa' : 'do ' + pln.format(bounds.max) + ' zł/doba'}</small></div>`
+          : '';
       card.innerHTML = `
         <a class="pa-media" href="../oferty-jachtow/${o.id}.html${suffix}">
           <img src="../oferty-jachtow/${o.id}.jpg" alt="${o.name}, oferta ${o.id}" loading="lazy" width="320" height="210">
+          ${pillHtml}
         </a>
         <div class="pa-body">
           <div class="pa-top"><h3>${o.name}</h3><span>Nr ${o.id} · ${o.year}</span></div>
           <p class="pa-specs">${o.crew} os. · koje ${o.berths} · ${o.length} · ${o.hp}</p>
           <div class="pa-foot">
+            ${priceHtml}
             <div class="pa-btns">
               <button type="button" class="pa-select">${boat.value === o.id ? 'Wybrany ✓' : 'Wybierz jacht'}</button>
               <a href="../oferty-jachtow/${o.id}.html${suffix}">Oferta →</a>
@@ -150,6 +230,7 @@
       card.querySelector('.pa-select').onclick = () => {
         model.value = o.model;
         listBoats(o.id);
+        rangeConflict = '';
         navigate(month);
         refresh();
         document.querySelector('.plan-sheet')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -163,9 +244,28 @@
     const d = option?.dataset;
     const max = d?.max || model.selectedOptions[0].dataset.max;
     const tooMany = max && +crew.value > +max;
-    const warn = tooMany ? 'Na tym jachcie jest miejsce dla ' + max + ' osób. Zmień liczbę osób lub wybierz większy jacht.' : '';
+    const bookedConflict = !!(boat.value && from && to && hasBooked && !fleet.rangeAvailable(boat.value, from, to));
+    const warn = tooMany
+      ? 'Na tym jachcie jest miejsce dla ' + max + ' osób. Zmień liczbę osób lub wybierz większy jacht.'
+      : bookedConflict
+        ? 'Ten jacht jest zajęty w wybranym terminie. Wybierz wolne daty lub inny jacht z listy poniżej.'
+        : rangeConflict;
     get('warning').textContent = warn;
     crew.setAttribute('aria-invalid', String(!!tooMany));
+
+    // Szacowany koszt czarteru dla wybranego jachtu i dat
+    const est = boat.value && from && to && hasRates && !bookedConflict
+      ? fleet.estimateCharter(boat.value, from, to)
+      : null;
+    if (est) {
+      estimateBox.hidden = false;
+      estimateBox.innerHTML =
+        `<div><span>Stawka dobowa</span><strong>${est.minRate === est.maxRate ? pln.format(est.minRate) + ' zł/doba' : pln.format(est.minRate) + '–' + pln.format(est.maxRate) + ' zł/doba'}</strong></div>` +
+        `<div class="pe-total"><span>Czarter (${duration(from, to)})</span><strong>${pln.format(est.total)} zł</strong></div>`;
+    } else {
+      estimateBox.hidden = true;
+      estimateBox.textContent = '';
+    }
 
     get('info').hidden = !option;
     get('fleet').hidden = !!option;
@@ -184,12 +284,14 @@
     get('total').textContent = to
       ? [format(from), '–', format(to), '·', duration(from, to)].join(' ')
       : from ? 'Odbiór ' + format(from) : 'Termin do ustalenia';
+    renderLegend();
     sync();
     renderMatchingBoats();
   }
 
-  model.onchange = () => { listBoats(); navigate(month); refresh(); };
+  model.onchange = () => { rangeConflict = ''; listBoats(); navigate(month); refresh(); };
   boat.onchange = () => {
+    rangeConflict = '';
     const choice = offersById.get(boat.value);
     if (choice && model.value !== choice.dataset.model) {
       model.value = choice.dataset.model;
@@ -198,7 +300,7 @@
     navigate(month);
     refresh();
   };
-  crew.onchange = () => { navigate(month); refresh(); };
+  crew.onchange = () => { rangeConflict = ''; navigate(month); refresh(); };
 
   for (const [i, name] of ['Maj', 'Cze', 'Lip', 'Sie', 'Wrz'].entries()) {
     const b = document.createElement('button');
@@ -244,6 +346,7 @@
       tag.setAttribute('aria-hidden', 'true');
       grid.append(tag);
     }
+    const matchingIds = !boat.value && hasBooked ? filteredOfferIds() : [];
     const count = daysIn(start);
     for (let i = 0; i < count; i++) {
       const date = shift(start, i);
@@ -252,14 +355,43 @@
       b.dataset.day = date;
       b.tabIndex = -1;
       const isValidDay = valid(date);
-      b.disabled = !isValidDay;
+      let disabled = !isValidDay;
+      let statusLabel = '';
 
+      if (isValidDay && hasBooked && boat.value) {
+        const st = fleet.dayStatus(boat.value, date);
+        if (st !== 'unknown') {
+          b.classList.add('st-' + st);
+          if (st === 'busy') {
+            disabled = true;
+            statusLabel = ', zajęty';
+          } else if (st === 'turn-out') {
+            statusLabel = ', dzień rotacji (odbiór po południu wolny)';
+          } else if (st === 'turn-in') {
+            statusLabel = ', dzień rotacji (zwrot rano wolny)';
+          } else {
+            statusLabel = ', wolny';
+          }
+        }
+      } else if (isValidDay && hasBooked && !boat.value && matchingIds.length) {
+        const sum = fleet.fleetDaySummary(date, matchingIds);
+        if (sum) {
+          const cls = sum.free === 0 ? 'fl-busy' : sum.free <= Math.min(3, Math.ceil(sum.total / 3)) ? 'fl-low' : 'fl-free';
+          b.classList.add(cls);
+          statusLabel = `, wolnych jachtów: ${sum.free} z ${sum.total}`;
+          const cap = document.createElement('em');
+          cap.className = 'day-cap';
+          cap.textContent = sum.free + '/' + sum.total;
+          b.append(document.createTextNode(String(i + 1)), cap);
+        }
+      }
+
+      b.disabled = disabled;
       if (!i) b.style.gridColumnStart = weekday(date) + 1;
       if (weekday(date) === 5) b.classList.add('sat');
       if (date === today) b.setAttribute('aria-current', 'date');
-
-      b.textContent = String(i + 1);
-      b.setAttribute('aria-label', dayName.format(asDate(date)));
+      if (!b.childNodes.length) b.textContent = String(i + 1);
+      b.setAttribute('aria-label', dayName.format(asDate(date)) + statusLabel);
       grid.append(b);
     }
     block.append(title, grid);
@@ -317,10 +449,26 @@
   }
   function select(date) {
     if (!valid(date)) return;
+    rangeConflict = '';
     if (pickingEnd && date > from) {
+      if (boat.value && hasBooked && !fleet.rangeAvailable(boat.value, from, date)) {
+        rangeConflict = 'Ten przedział zahacza o zajęte dni wybranego jachtu. Wybierz krótszy lub inny termin.';
+        to = '';
+        pickingEnd = true;
+        refresh();
+        return;
+      }
       to = date;
       pickingEnd = false;
     } else {
+      if (boat.value && hasBooked) {
+        const st = fleet.dayStatus(boat.value, date);
+        if (st === 'busy' || st === 'turn-in') {
+          rangeConflict = 'W tym dniu jacht wypływa w kolejny rejs. Wybierz inny dzień odbioru.';
+          refresh();
+          return;
+        }
+      }
       from = date;
       to = '';
       pickingEnd = true;
@@ -331,7 +479,7 @@
     refresh();
   }
   get('clear').onclick = () => {
-    from = to = hover = '';
+    from = to = hover = rangeConflict = '';
     changingStart = pickingEnd = false;
     refresh();
     get('from').focus({ preventScroll: true });
