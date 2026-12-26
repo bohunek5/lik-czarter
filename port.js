@@ -65,6 +65,9 @@ function smsDraft(text){
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  return 'sms:+48668477351'+(ios?'&':'?')+'body='+encodeURIComponent(text);
 }
+function mailDraft(subject,text){
+ return 'mailto:biuro@lik-czarter.pl?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text);
+}
 function dateInfo(){
  const pieces=[];
  if(state.from)pieces.push(format(state.from)+' – '+format(state.to));
@@ -375,11 +378,19 @@ function calendar(){
   cal.close();filterFleet();
  };
 }
-// Użytkownik przegląda szkic, a wysyłkę zatwierdza w aplikacji SMS.
+// Użytkownik przegląda szkic, a wysyłkę zatwierdza w aplikacji SMS lub w swoim programie pocztowym.
 function inquiries(){
  const ask=$('#ask'),form=$('#request'),fields=form.elements;
  const {boat,crew,from,to,extra}=fields;
  const draft=$('#draft'),letter=$('#letter'),error=$('.error'),sms=$('#write-sms');
+ let mail=$('#write-mail');
+ if(!mail&&sms&&sms.parentElement){
+  mail=document.createElement('a');
+  mail.id='write-mail';
+  mail.className='btn navy';
+  mail.textContent='Wyślij e-mail';
+  sms.insertAdjacentElement('afterend',mail);
+ }
  const openForm=()=>{
   form.hidden=false;draft.hidden=true;error.textContent='';$('#copied').textContent='';
  };
@@ -408,7 +419,7 @@ function inquiries(){
   from.value=valid(detail.from)?detail.from:'';
   to.value=from.value&&valid(detail.to)&&detail.to>from.value?detail.to:'';
   setMin();
-  letter.value='';sms.removeAttribute('href');
+  letter.value='';sms.removeAttribute('href');if(mail)mail.removeAttribute('href');
   ask.showModal();
   boat.focus({preventScroll:true});
  });
@@ -433,6 +444,7 @@ function inquiries(){
   const when=from.value?format(from.value)+' – '+format(to.value):'do ustalenia';
   letter.value=['Dzień dobry, proszę o cenę i dostępność czarteru.', 'Jacht: '+yacht, 'Termin: '+when, 'Liczba osób: '+(crew.value||'do ustalenia'),extra.value.trim()].filter(Boolean).join('\n');
   sms.href=smsDraft(letter.value);
+  if(mail)mail.href=mailDraft('Zapytanie o czarter — '+yacht+' ('+when+')',letter.value);
   draft.hidden=false;form.hidden=true;if(inline)ask.scrollIntoView({block:'center'});else ask.scrollTop=0;
   sms.focus({preventScroll:true});
  };

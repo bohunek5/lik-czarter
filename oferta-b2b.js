@@ -1,7 +1,14 @@
 'use strict';
 (() => {
   const PHONE = '+48668477351';
+  const EMAIL = 'biuro@lik-czarter.pl';
   const fmt = n => Math.round(n).toLocaleString('pl-PL').replace(/\u00a0/g, ' ') + ' zł';
+  const makeSmsHref = msg => {
+    const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    return `sms:${PHONE}${ios ? '&' : '?'}body=${encodeURIComponent(msg)}`;
+  };
+  const makeMailHref = (subject, msg) =>
+    `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(msg)}`;
 
   function bindCopy(btnId, textEl, statusId) {
     const btn = document.getElementById(btnId);
@@ -37,6 +44,7 @@
     const modelInput = document.getElementById('pos-model-name');
     const smsArea = document.getElementById('pos-sms-text');
     const smsLink = document.getElementById('pos-sms-link');
+    const mailLink = document.getElementById('pos-mail-link');
     const chkTech = document.getElementById('pos-opt-tech');
     const chkWinter = document.getElementById('pos-opt-winter');
     const chkOwner = document.getElementById('pos-opt-owner');
@@ -70,7 +78,14 @@
         (opts.length ? `Zakres: ${opts.join(', ')}.\n` : '') +
         `Proszę o kontakt w sprawie warunków współpracy.`;
       if (smsArea) smsArea.value = msg;
-      if (smsLink) smsLink.href = `sms:${PHONE}?&body=${encodeURIComponent(msg)}`;
+      if (smsLink) smsLink.href = makeSmsHref(msg);
+      if (mailLink) mailLink.href = makeMailHref(`Pośrednictwo jachtu — ${customModel}`, msg);
+    }
+    if (smsArea) {
+      smsArea.addEventListener('input', () => {
+        if (smsLink) smsLink.href = makeSmsHref(smsArea.value);
+        if (mailLink) mailLink.href = makeMailHref('Pośrednictwo jachtu — LIK Czarter Piękna Góra', smsArea.value);
+      });
     }
 
     [bClass, bWeeks, modelInput, chkTech, chkWinter, chkOwner].forEach(el => {
@@ -110,6 +125,7 @@
     const resRows = document.getElementById('ad-res-rows');
     const smsArea = document.getElementById('ad-sms-text');
     const smsLink = document.getElementById('ad-sms-link');
+    const mailLink = document.getElementById('ad-mail-link');
     const focusInfo = document.getElementById('ad-focus-info');
 
     const pillBtns = [...document.querySelectorAll('[data-ad-zone]')];
@@ -165,7 +181,14 @@
         `Liczba jachtów: ${state.yachts} szt., okres: ${state.seasons === 1 ? '1 sezon' : state.seasons + ' sezony'}.\n` +
         `Proszę o kontakt zwrotny.`;
       if (smsArea) smsArea.value = msg;
-      if (smsLink) smsLink.href = `sms:${PHONE}?&body=${encodeURIComponent(msg)}`;
+      if (smsLink) smsLink.href = makeSmsHref(msg);
+      if (mailLink) mailLink.href = makeMailHref(`Reklama na jachtach — ${text} (${state.yachts} szt.)`, msg);
+    }
+    if (smsArea) {
+      smsArea.addEventListener('input', () => {
+        if (smsLink) smsLink.href = makeSmsHref(smsArea.value);
+        if (mailLink) mailLink.href = makeMailHref('Reklama na jachtach — zapytanie o wycenę', smsArea.value);
+      });
     }
 
     function toggleZone(z) {

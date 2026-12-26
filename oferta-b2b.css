@@ -112,6 +112,11 @@
   box-shadow: 0 10px 26px rgba(7, 40, 52, 0.24);
 }
 .b2b-btn-navy:hover { background: var(--b2b-navy-2); }
+.b2b-btn-mint {
+  background: linear-gradient(135deg, #27cfc0, #0d9992);
+  color: #04252f; box-shadow: 0 10px 24px rgba(13, 153, 146, 0.3);
+}
+.b2b-btn-mint:hover { box-shadow: 0 14px 30px rgba(13, 153, 146, 0.42); }
 .b2b-btn-glass {
   background: rgba(255, 255, 255, 0.12); color: #fff;
   border-color: rgba(255, 255, 255, 0.36); backdrop-filter: blur(12px);

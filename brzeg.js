@@ -127,6 +127,15 @@
    ev.preventDefault();if(!sync()){form.reportValidity();return}
    text.value=['Dzień dobry, proszę o dostępność, cenę i dojazd na pole kempingowe.',c('place').value+', '+c('crew').value+' os.',format(a.value)+' – '+format(b.value)+' ('+c('days').textContent+')',c('extra').value.trim()].filter(Boolean).join('\n');
    c('sms').href=smsDraft(text.value);
+   let cMail=c('mail');
+   if(!cMail&&c('sms')&&c('sms').parentElement){
+    cMail=document.createElement('a');
+    cMail.id='camp-mail';
+    cMail.className='btn navy';
+    cMail.textContent='Wyślij e-mail';
+    c('sms').insertAdjacentElement('afterend',cMail);
+   }
+   if(cMail)cMail.href=mailDraft('Zapytanie o pole kempingowe — Piękna Góra 4C ('+format(a.value)+' – '+format(b.value)+')',text.value);
    form.hidden=true;draft.hidden=false;c('alert').textContent='';c('sms').focus();
   };
   c('edit').onclick=()=>{form.hidden=false;draft.hidden=true;a.focus()};
