@@ -575,13 +575,171 @@
 .landing #gora .head-links .btn,#gora #nav .lk-inquiry,#gora #toggle{background:#ffcf74;color:#0a3340;border:1px solid #ffdc93;box-shadow:0 2px 0 #bd832c;font-weight:720}
 #gora :is(a,button):focus-visible{outline:3px solid #12989a;outline-offset:3px}
 .landing #gora :is(a,button):focus-visible{outline-color:#ffdc87}
-#gora #jump-fleet:not([hidden]){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;min-width:0;width:min(670px,77vw);top:calc(100% + 10px);left:-1px;max-height:calc(100dvh - 118px);padding:14px;background:#fffefa;color:#0d3441;border:1px solid #c7dfdc;border-radius:22px;box-shadow:0 16px 38px #03263332}
-#gora #jump-fleet a{grid-column:span 2;display:flex;justify-content:flex-start;align-items:center;min-height:54px;margin:0;gap:10px;padding:6px 9px 6px 6px;border:1px solid #d5e5e3;border-radius:12px;background:white;color:#103642;font-size:.925rem;font-weight:660;letter-spacing:-.02em;line-height:1.15;text-decoration:none}
-#gora #jump-fleet a:nth-child(-n+2){grid-column:span 3;padding:10px 15px;justify-content:space-between;background:#e6f4f1;color:#07555c;font-weight:740;min-height:46px}
-#gora #jump-fleet a:first-child{background:#ffdb91;border-color:#ffce6d;color:#0a3444}
-#gora #jump-fleet img{width:54px;height:42px;border-radius:8px;object-fit:cover;flex-shrink:0;background:#e8f4f3}
-#gora #jump-fleet a:is(:hover,:focus-visible,:active){background:#093d49;border-color:#083d49;color:#fff4d7}
-#gora #jump-fleet a[aria-current]{box-shadow:inset 0 0 0 2px #db9731}
+#gora #jump-fleet:not([hidden]){
+ display:grid;
+ grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:14px;
+ min-width:0;
+ width:min(1180px,calc(100vw - 32px));
+ max-width:none;
+ position:fixed;
+ inset:auto;
+ top:var(--fleet-top,114px);
+ left:50%;
+ translate:-50% 0;
+ margin:0;
+ z-index:40;
+ max-height:calc(100dvh - var(--fleet-top,114px) - 18px);
+ overflow:auto;
+ overscroll-behavior:contain;
+ padding:18px;
+ background:#fdfcf8;
+ color:#0d3441;
+ border:1px solid #c5dedb;
+ border-radius:24px;
+ box-shadow:0 28px 68px rgba(3,35,48,.28),0 4px 16px rgba(3,35,48,.1);
+}
+#gora #jump-fleet::backdrop{
+ background:rgba(4,28,38,.26);
+ pointer-events:none;
+}
+#gora #jump-fleet::before{
+ content:"";
+ position:absolute;
+ left:0;
+ right:0;
+ top:-22px;
+ height:22px;
+}
+@media(min-width:961px){
+ @supports (anchor-name:--lik-header) and (top:anchor(bottom)){
+  #gora .head{anchor-name:--lik-header}
+  #gora #jump-fleet:not([hidden]){
+   position-anchor:--lik-header;
+   top:calc(anchor(bottom) + 10px);
+   left:anchor(center);
+   translate:-50% 0;
+   max-height:calc(100dvh - 126px);
+  }
+ }
+ #gora #nav .flyout:has(#jump-fleet:not([hidden])){
+  transform:none!important;
+ }
+}
+#gora #jump-fleet a{
+ grid-column:span 2;
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
+ justify-content:flex-start;
+ min-height:0;
+ margin:0;
+ gap:0;
+ padding:0;
+ overflow:hidden;
+ border:1px solid #cde1df;
+ border-radius:16px;
+ background:#fff;
+ color:#0a313e;
+ font-size:1.08rem;
+ font-weight:760;
+ letter-spacing:-.022em;
+ line-height:1.2;
+ text-decoration:none;
+ box-shadow:0 4px 14px rgba(5,44,56,.07);
+ transition:transform .22s cubic-bezier(.2,.85,.25,1),box-shadow .22s ease,border-color .2s ease,background-color .2s ease,color .2s ease;
+}
+#gora #jump-fleet a:nth-child(-n+2){
+ grid-column:span 3;
+ flex-direction:row;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
+ padding:13px 20px;
+ background:#e3f3f0;
+ border-color:#bedbd7;
+ color:#074f57;
+ font-size:1.02rem;
+ font-weight:760;
+ min-height:52px;
+ border-radius:14px;
+ box-shadow:none;
+}
+#gora #jump-fleet a:first-child{
+ background:#ffda89;
+ border-color:#f3c462;
+ color:#083240;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-media{
+ display:block;
+ width:100%;
+ height:clamp(104px,calc((100dvh - 478px) / 3),188px);
+ overflow:hidden;
+ background:#dfeeec;
+ flex-shrink:0;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-media img,
+#gora #jump-fleet img{
+ width:100%;
+ height:100%;
+ min-height:0;
+ border-radius:0;
+ object-fit:cover;
+ object-position:center 54%;
+ display:block;
+ flex-shrink:0;
+ background:#dfeeec;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-body{
+ display:flex;
+ flex-direction:column;
+ gap:4px;
+ padding:12px 15px 13px;
+ text-align:left;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-name{
+ font-size:1.1rem;
+ font-weight:780;
+ letter-spacing:-.024em;
+ line-height:1.2;
+ color:inherit;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-meta{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+ font-size:.85rem;
+ line-height:1.2;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-meta::before{
+ content:attr(data-spec);
+ color:#476c75;
+ font-weight:560;
+}
+#gora #jump-fleet a[data-boat-link] .lk-boat-meta::after{
+ content:attr(data-cta);
+ color:#08636b;
+ font-weight:760;
+ white-space:nowrap;
+ transition:transform .22s ease,color .18s ease;
+}
+#gora #jump-fleet a:is(:hover,:focus-visible,:active){
+ background:#083846;
+ border-color:#083846;
+ color:#fff8e8;
+ box-shadow:0 14px 28px rgba(4,38,50,.22);
+}
+#gora #jump-fleet a[data-boat-link]:is(:hover,:focus-visible) .lk-boat-meta::before{
+ color:#b9dde1;
+}
+#gora #jump-fleet a[data-boat-link]:is(:hover,:focus-visible) .lk-boat-meta::after{
+ color:#ffcf74;
+ transform:translateX(4px);
+}
+#gora #jump-fleet a[aria-current]{
+ box-shadow:0 0 0 2.5px #db9731,0 8px 20px rgba(8,56,70,.14);
+}
 #gora .head-links .call:is(:hover,:focus-visible){text-decoration:underline;text-decoration-color:#ecad4a;text-underline-offset:6px}
 @media(min-width:961px) and (max-width:1200px){
  #gora .head{width:96%;gap:1vw;min-height:98px}
@@ -629,10 +787,16 @@
  #gora #nav.expanded .flyout:has(#open-fleet[aria-expanded=true]){grid-column:1/-1;grid-template-rows:var(--nav-y) auto}
  #gora #nav.expanded #open-fleet{position:relative}
  #gora #nav.expanded #open-fleet::before{right:auto;left:0}
- #gora #nav.expanded #jump-fleet:not([hidden]){position:static;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:none;overflow:visible;padding:8px;border-radius:0 0 14px 14px;border:0;box-shadow:none}
- #gora #nav.expanded #jump-fleet a{grid-column:auto;font-size:.86rem;gap:6px;min-height:48px}
- #gora #nav.expanded #jump-fleet a:nth-child(-n+2){gap:2px;padding:8px;justify-content:center;white-space:normal}
- #gora #nav.expanded #jump-fleet img{width:40px;height:38px}
+ #gora #nav.expanded #jump-fleet:not([hidden]){position:static;inset:auto;left:auto;top:auto;translate:none;width:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;padding:10px;border-radius:0 0 16px 16px;border:0;box-shadow:none;background:#f4faf8}
+ #gora #nav.expanded #jump-fleet::before{display:none}
+ #gora #nav.expanded #jump-fleet a{grid-column:auto;font-size:.94rem;border-radius:14px}
+ #gora #nav.expanded #jump-fleet a:nth-child(-n+2){grid-column:auto;gap:6px;padding:10px 12px;justify-content:center;white-space:normal;min-height:46px;font-size:.9rem}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-media{height:auto;aspect-ratio:16/10}
+ #gora #nav.expanded #jump-fleet img{min-height:0;width:100%;height:100%}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-body{padding:9px 10px 10px;gap:3px}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-name{font-size:.96rem}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-meta{font-size:.77rem}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-meta::after{display:none}
  #gora #nav.expanded .lk-inquiry{display:flex;gap:5px;font-weight:710;font-size:.95rem}
  #gora #nav.expanded .lk-inquiry .i{width:18px}
  #gora #nav.expanded .lk-tab.lk-here::after,#gora #nav.expanded .flyout::after{display:none}
@@ -642,9 +806,10 @@
 @media(min-width:601px) and (max-width:960px){
  #gora #nav:not(.expanded) .lk-tab{flex-direction:row;gap:8px}
  #gora #nav.expanded .lk-tab{gap:14px}
- #gora #nav.expanded #jump-fleet:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}
+ #gora #nav.expanded #jump-fleet:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:12px}
  #gora #nav.expanded #jump-fleet a{grid-column:span 2}
  #gora #nav.expanded #jump-fleet a:nth-child(-n+2){grid-column:span 3}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-meta::after{display:inline}
 }
 @media(max-width:380px){
  #gora .head-links .call{font-size:.84rem}
@@ -655,8 +820,9 @@
  #gora #nav.expanded{gap:7px}
  #gora #nav.expanded .lk-tab{gap:4px;font-size:.84rem}
  #gora #nav.expanded .lk-pic{width:27px;height:27px}
- #gora #nav.expanded #jump-fleet img{width:30px;height:34px}
- #gora #nav.expanded #jump-fleet a{font-size:.79rem;padding:4px}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-name{font-size:.88rem}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-meta{font-size:.72rem}
+ #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-body{padding:7px 8px 8px}
  #gora #nav.expanded .lk-inquiry{font-size:.82rem}
  #gora .head-links .call .i-phone{width:15px}
 }
@@ -691,16 +857,19 @@
 }
 @media(prefers-reduced-motion:no-preference){
  #gora .lk-label span{transition:transform .36s cubic-bezier(.18,.75,.22,1),visibility .32s}
- #gora .lk-pic,#gora .lk-move,#gora #jump-fleet .i,#gora #jump-fleet img{transform-origin:50% 50%;transition:transform .38s cubic-bezier(.18,.93,.3,1.35)}
+ #gora .lk-pic,#gora .lk-move,#gora #jump-fleet .i{transform-origin:50% 50%;transition:transform .38s cubic-bezier(.18,.93,.3,1.35)}
+ #gora #jump-fleet a[data-boat-link] img{transform-origin:50% 50%;transition:transform .42s cubic-bezier(.18,.84,.26,1)}
  #gora #nav>.lk-tab,#gora #nav .flyout,#gora #toggle{transition:color .18s,background-color .2s,box-shadow .24s,border-color .2s,transform .28s cubic-bezier(.15,.83,.3,1.3)}
  #gora #nav.lk-intro:not(.expanded) .lk-pic{animation:lk-board .53s cubic-bezier(.2,.8,.2,1.32) backwards;animation-delay:calc(var(--seq,0)*45ms)}
- #gora #nav.expanded,#gora #jump-fleet:not([hidden]){transform-origin:50% 0;animation:lk-open .31s cubic-bezier(.16,.85,.25,1) both}
- #gora #nav.expanded>.lk-tab,#gora #nav.expanded>.flyout,#gora #nav.expanded>.lk-inquiry,#gora #jump-fleet a{animation:lk-item .28s cubic-bezier(.2,.8,.2,1.2) backwards;animation-delay:calc(var(--seq,0)*24ms)}
+ #gora #nav.expanded,#gora #jump-fleet:not([hidden]){transform-origin:50% 0;animation:lk-open .24s ease-out both;animation-timing-function:linear(0,0.45 18%,1.04 42%,0.99 68%,1)}
+ #gora #nav.expanded>.lk-tab,#gora #nav.expanded>.flyout,#gora #nav.expanded>.lk-inquiry,#gora #jump-fleet a{animation:lk-item .26s cubic-bezier(.2,.8,.2,1.15) backwards;animation-delay:calc(var(--seq,0)*20ms)}
  #gora #toggle[aria-expanded=true] .i-close{animation:lk-cross .32s ease-out}
- #gora #nav>.lk-tab:active,#gora #nav .flyout:has(>a:active),#gora #nav .lk-inquiry:active,#gora #jump-fleet a:active{transform:scale(.94) translateY(2px)}
+ #gora #nav>.lk-tab:active,#gora #nav .flyout:has(>a:active),#gora #nav .lk-inquiry:active{transform:scale(.94) translateY(2px)}
+ #gora #jump-fleet a:active{transform:scale(.985)}
  #gora #nav .lk-tab:active .lk-move{transform:rotate(-13deg) scale(1.14)}
  #gora #jump-fleet a:is(:hover,:focus-visible) .i{transform:translateX(5px)}
- #gora #jump-fleet a:is(:hover,:focus-visible) img{transform:perspective(120px) rotateY(-12deg) scale(1.07)}
+ #gora #jump-fleet a[data-boat-link]:is(:hover,:focus-visible){transform:translateY(-3px)}
+ #gora #jump-fleet a[data-boat-link]:is(:hover,:focus-visible) img{transform:scale(1.06)}
  @keyframes lk-board{from{transform:perspective(180px) rotateX(-68deg) translateY(-10px) scale(.8)}to{transform:none}}
  @keyframes lk-open{from{transform:perspective(1000px) rotateX(-19deg) translateY(-9px);opacity:.35}to{transform:none;opacity:1}}
  @keyframes lk-item{from{transform:translateY(-7px) scale(.96);opacity:.15}to{transform:none;opacity:1}}
