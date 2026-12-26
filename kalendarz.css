@@ -1,0 +1,258 @@
+/* Kalendarz czarterów */
+.plan{--lift:clamp(38px,4.5vw,74px);--sea:#0e5963;--frost:#e4f2f1;--rule:#d8e4e3;
+ background:linear-gradient(180deg,#e8f3f5,var(--bg) 78%);padding-bottom:clamp(42px,5vw,86px)}
+.plan-sky{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:white;
+ padding:clamp(38px,3.8vw,66px) 0 calc(var(--lift) + clamp(32px,3.2vw,55px))}
+.plan-sky img,.plan-sky::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 10%;z-index:-1}
+.plan-sky::after{content:'';background:linear-gradient(93deg,#032f3dde 0%,#052d3bb5 29%,#032a3859 56%,transparent 84%),linear-gradient(0deg,#032f3d54,transparent 58%)}
+.plan-sky .eyebrow{color:inherit;margin:0 0 15px}
+.plan-sky .eyebrow:before{height:2px}
+.inner .plan-sky h1,.inner .plan-sky em{color:inherit}
+.inner .plan-sky h1{font-size:clamp(3.2rem,5.25vw,5.6rem)}
+.plan-sky p:last-child{color:inherit;margin-top:16px;font-size:clamp(.97rem,1.15vw,1.15rem);line-height:1.45}
+.plan noscript p{margin:38px auto}
+.plan-sheet{position:relative;display:grid;grid-template-columns:minmax(0,1fr) clamp(344px,29vw,420px);
+ margin-top:calc(-1 * var(--lift));box-shadow:0 16px 54px #0f39461c,0 1px 5px #0f394605;
+ background:#fff;border-radius:18px}
+.plan-sheet>*{min-width:0}
+.plan-picker{--pad:clamp(20px,2.4vw,40px);padding:0 var(--pad) 14px;align-self:start}
+.plan-dates,.plan-nav,.plan-help,.plan-title{display:flex;align-items:center;justify-content:space-between}
+.plan-dates{gap:clamp(10px,2vw,42px);border-bottom:1px solid var(--rule);padding:16px 0}
+.plan-dates>button:not(.link){display:flex;align-items:center;gap:12px;padding:8px 14px;flex:0 1 36%;min-height:60px;
+ border:1px solid transparent;border-radius:10px;font-size:.81rem;line-height:1.45;text-align:left;color:var(--muted)}
+.plan-dates .i{color:var(--sea)}
+.plan-dates .i:not(.link .i){width:24px;height:24px}
+.plan-dates>button:not(.link):hover{background:#f7fbfb}
+.plan-dates>button[aria-pressed=true]:not(.link){background:#f1f8f8;border-color:#629a9e}
+.plan-dates strong{display:block;color:var(--navy);font-size:1.06rem;font-weight:650;letter-spacing:-.02em}
+.plan-sheet .link{min-height:44px;font-weight:650;gap:7px;font-size:.91rem}
+#plan-clear{margin-left:auto}
+#plan-clear:disabled{opacity:.64;text-decoration:none}
+.plan-nav{padding:14px 0;gap:8px}
+.plan-nav .round{width:44px;height:44px;border-color:#cddcdc;color:var(--sea)}
+.plan-nav .round:not(:disabled):hover{background:var(--sea);color:white}
+.plan-nav .i{width:18px;height:18px}
+#plan-season{display:flex;justify-content:center;flex:1;gap:clamp(4px,.9vw,16px)}
+#plan-season button{min-width:clamp(44px,4.4vw,72px);font-size:.955rem;font-weight:600;position:relative;color:var(--muted);border-radius:8px}
+#plan-season button:not(:disabled):hover{background:var(--frost)}
+#plan-season button[aria-pressed=true]{color:var(--navy)}
+#plan-season button[aria-pressed=true]::after{content:"";position:absolute;inset:auto 16% 2px;background:#e4a132;height:3px;border-radius:10px}
+.plan-year{display:flex;position:relative;margin-right:clamp(10px,2vw,42px)}
+.plan-year .i{position:absolute;right:5px;top:50%;transform:translateY(-50%);pointer-events:none}
+#plan-year{appearance:none;min-height:44px;min-width:79px;background:transparent;
+ padding:0 26px 0 9px;margin:0;border:0;color:var(--navy);font-weight:650}
+#plan-year:hover{background:#eff7f7}
+#plan-months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--pad) * 1.65)}
+.plan-month{position:relative}
+.plan-month+.plan-month::before{content:'';position:absolute;right:calc(100% + var(--pad) * .825);top:4px;bottom:2px;width:1px;background:var(--rule)}
+.plan-month h2{font-size:clamp(1.13rem,1.45vw,1.38rem);font-weight:650;text-align:center;letter-spacing:-.035em;margin:3px 0 12px}
+.plan-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:32px repeat(6,clamp(43px,3.35vw,50px));
+ text-align:center;font-variant-numeric:tabular-nums;align-items:center}
+.plan-days>span{font-size:.8rem;color:var(--muted);font-weight:600}
+.plan-days>span:nth-child(6){color:#84520c}
+.plan-days button{height:100%;min-height:0;position:relative;isolation:isolate;display:grid;place-items:center;
+ color:var(--navy);font-size:1.04rem;line-height:1;font-weight:500;touch-action:manipulation}
+.plan-days .sat:not(.start,.end){color:#84520c;font-weight:700}
+.plan-days button::after,.plan-days button::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:-1;pointer-events:none}
+.plan-days button::after{width:100%;max-width:42px;aspect-ratio:1;max-height:95%;border-radius:50%;
+ transition:background .12s,border-color .12s}
+.plan-days button::before{height:min(89%,42px);width:100%}
+.plan-days button[aria-current]::after{box-shadow:inset 0 0 0 1px var(--sea)}
+.plan-days button:focus-visible{z-index:2;outline:2px solid #09649c;outline-offset:-1px;border-radius:8px}
+.plan-days button.between::before,.range .plan-days button:is(.start,.end)::before{background:var(--frost)}
+.range .plan-days button.start::before{left:75%;width:50%}
+.range .plan-days button.end::before{left:25%;width:50%}
+.plan-days button:is(.start,.end){color:white;font-weight:700}
+.plan-days button:is(.start,.end)::after{background:var(--sea)}
+.plan-days button.preview.between::before{background:#eff7f7}
+.plan-days button.end.preview{color:var(--navy)}
+.plan-days button.end.preview::after{background:var(--gold)}
+@media(hover:hover){
+ .plan-days button:not(:disabled,.start,.end):hover::after{background:var(--gold)}
+}
+.plan-help{min-height:58px;padding-top:10px;gap:4px 12px;flex-wrap:wrap;margin-top:16px;border-top:1px solid var(--rule)}
+.plan-help p{font-size:.88rem;line-height:1.4}
+#plan-hint{font-weight:600;color:var(--sea)}
+#plan-saturday{display:flex;gap:8px;align-items:center}
+#plan-saturday span{width:8px;height:8px;background:#d69324;border-radius:50%}
+.plan-summary{background:#f2f7f6;color:var(--navy);border-left:1px solid var(--rule);
+ border-radius:0 18px 18px 0;padding:clamp(22px,2vw,36px);display:flex;flex-direction:column;gap:14px}
+.plan-title h2{font-family:Display,Georgia,serif;font-weight:500;font-size:clamp(2rem,2.75vw,2.8rem);line-height:1.05;letter-spacing:-.04em}
+.plan-title em{font-family:inherit;color:var(--sea)}
+.plan-title .i{height:44px;width:48px;color:var(--sea);stroke-width:1.55}
+#plan-total{margin:-10px 0 2px;font-size:.96rem;font-weight:550;letter-spacing:-.01em;color:var(--sea)}
+.plan-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(126px,41%);gap:10px}
+.plan-summary .plan-pair:has([data-catalog]:checked){grid-template-columns:minmax(0,1fr)}
+.plan-summary label{font-size:.88rem}
+.plan-summary select{appearance:none;min-height:48px;color:var(--navy);text-overflow:ellipsis;border-color:#b9cfcd;
+ border-radius:9px;padding:9px 28px 9px 12px;background:white url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 24 24' stroke='%23145966' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 10px center no-repeat}
+.plan-summary select:hover{border-color:var(--sea)}
+.plan-summary select:disabled{background:transparent;cursor:default}
+#plan-fleet{align-self:flex-start;border-bottom:1px solid #95b9b9;min-height:38px}
+#plan-warning{color:#912e1e;line-height:1.4;font-weight:550;font-size:.91rem}
+#plan-warning:empty{display:none}
+#plan-details{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+#plan-details img{object-fit:cover;border-radius:7px}
+#plan-details span{display:block;line-height:1.4}
+#plan-details strong{font-size:.95rem;letter-spacing:-.02em;font-weight:700}
+#plan-specs,#plan-info p,.plan-more{font-size:.83rem;color:#425d67;line-height:1.5}
+.plan-more{color:var(--sea);font-weight:700;margin-top:3px}
+#plan-details:hover .plan-more{text-decoration:underline}
+.plan-more .i{width:15px;height:15px}
+#plan-info #plan-port{font-weight:650;color:var(--navy)}
+.plan-contact{margin-top:auto;display:grid;text-align:center;gap:4px;border-top:1px solid #ccdedd;padding-top:18px}
+#plan-sms{width:100%;border-radius:9px;min-height:52px;font-weight:650}
+.plan-contact .call{min-height:42px;font-size:1rem}
+.plan-contact .call .i{width:18px;height:18px}
+.plan-contact p{max-width:none;font-size:.84rem;margin-top:-3px}
+@media(min-width:1051px) and (max-width:1180px){
+ .plan-picker{--pad:19px}
+ #plan-months{gap:22px}
+ .plan-month+.plan-month::before{right:calc(100% + 11px)}
+ .plan-dates>button:not(.link){padding-inline:10px}
+}
+@media(min-width:1051px) and (max-height:840px){
+ .plan-sky{padding-block:26px calc(var(--lift) + 22px)}
+ .plan-sky .eyebrow,.plan-sky p:last-child{margin-block:0}
+ .inner .plan-sky h1{font-size:clamp(3.2rem,4.6vw,4.1rem);margin-block:10px}
+ .plan-dates,.plan-nav{padding-block:8px}
+ .plan-month h2{margin-bottom:6px}
+ .plan-days{grid-template-rows:28px repeat(6,42px)}
+ .plan-help{margin-top:8px;padding-top:5px;min-height:44px}
+ .plan-summary{padding-block:18px;gap:10px}
+ .plan-contact{padding-top:12px}
+ .plan-summary select{margin-top:3px;min-height:44px}
+}
+@media(max-width:1050px){
+ .plan-sheet{grid-template-columns:1fr;max-width:846px}
+ .plan-summary{border:0;border-top:1px solid var(--rule);border-radius:0 0 18px 18px;display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px;padding:26px}
+ .plan-title,#plan-total,.plan-pair,.plan-summary>label,#plan-warning{grid-column:1}
+ #plan-info,#plan-fleet{grid-column:2;grid-row:1/4;align-self:center;justify-self:start}
+ .plan-contact{grid-column:2;grid-row:4/6;margin:0;padding:0;border:0}
+ .plan-dates>button:not(.link){max-width:210px}
+ .plan-days{grid-template-rows:32px repeat(6,46px)}
+}
+@media(max-width:700px){
+ .plan{--lift:28px}
+ .plan-sky{padding-top:30px}
+ .plan-sky img{object-position:4% 28%}
+ .plan-sky:after{background:linear-gradient(95deg,#022d3ec9,#032a3847),linear-gradient(0deg,#032f3d80,transparent 58%)}
+ .plan-sky .eyebrow{font-size:.63rem;letter-spacing:.14em;margin-bottom:12px}
+ .inner .plan-sky h1{font-size:clamp(2.1rem,9.45vw,3.75rem)}
+ .plan-sky p:last-child{margin-top:12px;max-width:min(32ch,78%);font-size:.94rem}
+ .plan-sheet{max-width:510px;border-radius:14px}
+ .plan-picker{--pad:14px;padding-bottom:12px}
+ .plan-dates{gap:6px;padding:10px 0}
+ .plan-dates>button:not(.link){flex:1;min-width:0;min-height:55px;line-height:1.4;padding:6px 9px;font-size:.77rem}
+ .plan-dates strong{font-size:1rem}
+ #plan-from .i,#plan-clear span{display:none}
+ #plan-clear{width:34px}
+ .plan-dates>.i{width:18px!important}
+ .plan-nav{gap:2px;padding:8px 0}
+ .plan-nav .round{min-width:36px;width:36px;height:36px;min-height:36px}
+ #plan-season{gap:0}
+ #plan-season button{flex:1;min-width:0;font-size:.88rem;max-width:50px}
+ .plan-year{margin-right:2px}
+ #plan-year{min-width:0;padding:0 16px 0 4px;font-size:1rem;letter-spacing:-.02em}
+ .plan-year .i{right:0;width:15px}
+ #plan-months{grid-template-columns:1fr}
+ .plan-month h2{font-size:1.22rem;margin:5px 0 6px}
+ .plan-days{grid-template-rows:30px repeat(6,clamp(40px,11.4vw,49px))}
+ .plan-help{margin-top:10px;min-height:48px;display:grid;gap:4px}
+ .plan-help p,.plan-help .link{font-size:.87rem}
+ #plan-week{justify-self:start;min-height:34px}
+ .plan-summary{display:flex;gap:14px;padding:22px 18px;border-radius:0 0 14px 14px}
+ .plan-title h2{font-size:2.22rem}
+ .plan-summary .plan-contact{margin-top:4px;border-top:1px solid #ccdedd;padding-top:18px}
+ #plan-fleet,#plan-info{align-self:start}
+}
+@media(max-width:380px){
+ .plan-sky img{object-position:46% 27%}
+ .plan-picker{--pad:9px}
+ .plan-dates>button:not(.link){padding-inline:5px}
+ .plan-dates strong{font-size:.875rem;letter-spacing:-.03em}
+ #plan-season button{font-size:.77rem}
+ .plan-nav .round{min-width:31px;width:31px;min-height:32px;height:32px}
+ .plan-summary{padding:17px 13px}
+ .plan-summary select{padding-inline:7px 21px;background-position:right 5px center}
+ .plan-pair{gap:6px;grid-template-columns:minmax(0,1fr) 116px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .plan-sky img{animation:plan-view 4.5s cubic-bezier(.22,.6,.36,1) both}
+ .plan-month{animation:plan-show .2s ease-out both}
+ @keyframes plan-view{from{transform:scale(1.045)}to{transform:none}}
+ @keyframes plan-show{from{opacity:.6;transform:translateY(3px)}to{opacity:1;transform:none}}
+}
+
+
+/* Ulepszenia głównego kalendarza: obłożenia, szybkie turnusy, legenda i lista wolnych jachtów */
+.plan-sheet{border:1px solid #cce0de;box-shadow:0 20px 56px #0733401f,0 2px 6px #0733400a}
+.plan-presets{display:flex;flex-wrap:wrap;gap:8px;padding:0 0 16px;margin-bottom:4px;border-bottom:1px solid #e6f0ef}
+.plan-presets button{min-height:36px;padding:0 13px;border-radius:999px;background:#eef7f6;border:1px solid #cde2e0;color:#0e5963;font-size:.84rem;font-weight:650}
+.plan-presets button:hover{background:#0e5963;color:white;border-color:#0e5963}
+
+.plan-days{grid-template-rows:32px repeat(6,clamp(46px,3.6vw,54px));gap:2px}
+.plan-days button{border-radius:11px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.98rem;transition:background .12s,transform .12s}
+.plan-days button::after{border-radius:11px;max-width:none;aspect-ratio:auto;width:92%;height:88%}
+.plan-days button.st-free::after,.plan-days button.fl-free::after{background:#eefaf4}
+.plan-days button.fl-low::after{background:#fff5df}
+.plan-days button.st-busy::after,.plan-days button.fl-busy::after{background:#fce2df}
+.plan-days button.st-busy{color:#a84940;text-decoration:line-through;opacity:.92;cursor:not-allowed}
+.plan-days button.st-turn-out::after{background:linear-gradient(135deg,#fce2df 47%,#eefaf4 53%)}
+.plan-days button.st-turn-in::after{background:linear-gradient(135deg,#eefaf4 47%,#fce2df 53%)}
+.plan-days button .day-cap{font-style:normal;font-size:.66rem;font-weight:750;line-height:1;padding:1px 5px;border-radius:99px;background:#d6f1e4;color:#0f5c3e}
+.plan-days button.fl-low .day-cap{background:#fde5b1;color:#824d06}
+.plan-days button.fl-busy .day-cap{background:#f7cbc6;color:#992820}
+.plan-days button:is(.start,.end)::after{background:var(--sea)!important}
+.plan-days button:is(.start,.end) .day-cap{background:#ffffff2e;color:white}
+.plan-days button.between::after{background:#cdeae6!important}
+
+.plan-legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding-top:14px;margin-top:10px;border-top:1px solid #e6f0ef;font-size:.82rem;color:#42636b;font-weight:600}
+.plan-legend span{display:inline-flex;align-items:center;gap:6px}
+.plan-legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.plan-legend .pl-free{background:#e4f7ef;border:1px solid #6ec29c}
+.plan-legend .pl-low{background:#fff0cf;border:1px solid #e4a132}
+.plan-legend .pl-busy{background:#fce2df;border:1px solid #e09088}
+.plan-legend .pl-turn{background:linear-gradient(135deg,#fce2df 48%,#e4f7ef 52%);border:1px solid #b5c7c4}
+.plan-legend .pl-sel{background:var(--sea)}
+
+.plan-estimate{background:white;border:1px solid #cfe2e0;border-radius:12px;padding:12px 14px;display:grid;gap:6px;font-size:.88rem}
+.plan-estimate>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:#3c5b63}
+.plan-estimate strong{color:#092e39}
+.plan-estimate .pe-total{border-top:1px solid #e2efef;padding-top:7px;margin-top:2px;font-size:.96rem;font-weight:750;color:#092e39}
+
+/* Lista wolnych jachtów pod głównym kalendarzem */
+.plan-avail{margin-top:clamp(36px,4.5vw,60px)}
+.plan-avail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.plan-avail-head h2{font-family:Display,Georgia,serif;font-size:clamp(1.8rem,3vw,2.75rem);font-weight:500;margin:4px 0 0;line-height:1.08}
+.plan-avail-head em{color:var(--sea)}
+.plan-avail-count{font-size:.95rem;font-weight:650;color:#0e5963;background:#e4f4f2;padding:7px 14px;border-radius:999px}
+.plan-avail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan-avail-empty{grid-column:1 / -1;background:white;border:1px dashed #b9d3d1;border-radius:16px;padding:28px;text-align:center;color:#3a5b63;max-width:none}
+.pa-card{background:white;border:1px solid #d2e4e3;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 24px #0638440b;transition:border-color .18s,box-shadow .18s}
+.pa-card.is-picked{border-color:#0e5963;box-shadow:0 0 0 2px #0e596333,0 12px 30px #06384418}
+.pa-media{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;background:#e4f2f1}
+.pa-media img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.pa-card:hover .pa-media img{transform:scale(1.03)}
+.pa-pill{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;font-size:.76rem;font-weight:750;background:#e7f9f0;color:#0e5c3e;box-shadow:0 2px 8px #00000024}
+.pa-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pa-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pa-top h3{font-size:1.18rem;font-weight:700;margin:0;color:#092e39}
+.pa-top span{font-size:.82rem;color:#5a7880;font-weight:600}
+.pa-specs{font-size:.86rem;color:#4a6b73;margin:0}
+.pa-foot{margin-top:auto;padding-top:10px;border-top:1px solid #e7f1f0;display:flex;flex-direction:column;gap:10px}
+.pa-price{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pa-price strong{font-size:1.12rem;color:#092e39}
+.pa-price small{font-size:.8rem;color:#53727a}
+.pa-btns{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pa-select{min-height:38px;padding:0 13px;border-radius:9px;background:#eef7f6;color:#0e5963;font-size:.84rem;font-weight:700}
+.pa-select:hover,.pa-card.is-picked .pa-select{background:#0e5963;color:white}
+.pa-btns a{font-size:.85rem;font-weight:700;color:#0e5963}
+.pa-btns a:hover{text-decoration:underline}
+
+@media(max-width:1020px){.plan-avail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .plan-avail-grid{grid-template-columns:1fr}
+ .plan-presets button{font-size:.8rem;padding:0 11px}
+}

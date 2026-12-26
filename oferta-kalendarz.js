@@ -1,0 +1,116 @@
+'use strict';
+// Daty są częścią zapytania. W kalendarzu nie oznaczamy dostępności.
+(() => {
+  const box = document.querySelector('[data-offer-calendar]');
+  const id = box?.dataset.offerCalendar;
+  if (!id || !window.LIK_FLEET?.OFFERS[id]) return;
+  const query = new URLSearchParams(location.search);
+  const crew = query.get('osoby') || query.get('crew');
+  let from = valid(query.get('od')) ? query.get('od') : '';
+  let to = from && valid(query.get('do')) && query.get('do') > from ? query.get('do') : '';
+  const current = asDate(today);
+  const first = current.getUTCFullYear()*12 + current.getUTCMonth();
+  const last = 9999*12 + 11;
+  const initial = current.getUTCMonth();
+  let active = from ? +from.slice(0,4)*12 + +from.slice(5,7)-1 :
+    initial >= 9 || initial < 3 ? first-initial+4+(initial>=9 ? 12 : 0) : first;
+  const labels = new Intl.DateTimeFormat('pl-PL',{month:'long',year:'numeric',timeZone:'UTC'});
+  const dates = new Intl.DateTimeFormat('pl-PL',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  const plural = new Intl.PluralRules('pl-PL');
+  const label = n => {
+    const name=labels.format(new Date(Date.UTC(Math.floor(n/12), n%12, 1)));
+    return name.charAt(0).toUpperCase()+name.slice(1);
+  };
+
+  box.innerHTML = `
+    <div class="oc-top"><h2>Termin czarteru</h2><a class="oc-all" href="../kalendarz/">Cała flota <span aria-hidden="true">↗</span></a></div>
+    <div class="oc-month">
+      <div class="oc-nav">
+        <button type="button" class="oc-arrow" aria-label="Poprzedni miesiąc"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+        <div class="oc-picker"><select aria-label="Miesiąc rejsu"></select><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div>
+        <button type="button" class="oc-arrow" aria-label="Następny miesiąc"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="oc-grid"></div>
+    </div>
+    <div class="oc-info"><p class="oc-hint" role="status" aria-live="polite"></p><button id="oc-clear-btn" type="button" hidden>Wyczyść</button></div>
+    <div class="oc-actions">
+      <button id="oc-sms-btn" class="btn gold" type="button"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Zapytaj SMS-em</button>
+      <a href="tel:+48668477351" aria-label="Zadzwoń pod numer 668 477 351"><svg class="lk-ico lk-ico-phone" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><path fill="url(#lk-sea)" d="M12.5 9h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C22 44.3 8.2 30.5 6.8 13.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="url(#lk-mint)" d="M10.5 7h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C20 42.3 6.2 28.5 4.8 11.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="none" stroke="url(#lk-sun)" stroke-width="3.6" stroke-linecap="round" d="M28.5 11.5a9.5 9.5 0 0 1 9.5 9.5"/><path fill="none" stroke="url(#lk-coral)" stroke-width="3.4" stroke-linecap="round" d="M28.5 4.5a16.5 16.5 0 0 1 16.5 16.5"/></g></svg>668 477 351</a>
+    </div>
+    <p class="oc-note">Termin i cenę potwierdzimy telefonicznie lub SMS-em.</p>`;
+  const grid=box.querySelector('.oc-grid');
+  const [prev,next]=box.querySelectorAll('.oc-arrow');
+  const select=box.querySelector('select');
+  const reset=box.querySelector('#oc-clear-btn');
+  const hint=box.querySelector('.oc-hint');
+  const full=box.querySelector('.oc-all');
+
+  function update() {
+    for (const cell of grid.querySelectorAll('button')) {
+      const d=cell.dataset.day;
+      const edge=d===from || d===to;
+      cell.classList.toggle('sel-start',d===from);
+      cell.classList.toggle('sel-end',d===to);
+      cell.classList.toggle('sel-mid',!!to && d>from && d<to);
+      cell.setAttribute('aria-pressed',String(edge));
+    }
+    reset.hidden=!from;
+    const nights=to ? Math.round((asDate(to)-asDate(from))/86400000) : 0;
+    const unit={one:'doba',few:'doby',many:'dób'}[plural.select(nights)] || 'dób';
+    const shortFrom=from && to && from.slice(0,4)===to.slice(0,4) ? format(from).slice(0,5) : format(from);
+    hint.textContent=!from ? 'Wybierz dzień odbioru i zwrotu' : to ?
+      shortFrom+' – '+format(to)+' · '+nights+' '+unit : 'Odbiór '+format(from)+' · Wybierz zwrot';
+    const trip=new URLSearchParams({oferta:id});
+    if (from) trip.set('od',from);
+    if (to) trip.set('do',to);
+    if (/^([1-9]|10)$/.test(crew)) trip.set('osoby',crew);
+    full.search=trip.toString();
+  }
+  function show() {
+    prev.disabled=active<=first;
+    next.disabled=active>=last;
+    const options=[];
+    for (let i=Math.max(first,active-12);i<=Math.min(last,active+18);i++) {
+      options.push(new Option(label(i),String(i),false,i===active));
+    }
+    select.replaceChildren(...options);
+    select.value=String(active);
+    const y=Math.floor(active/12),m=active%12;
+    const start=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7;
+    const days=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    const nodes=['Pn','Wt','Śr','Cz','Pt','So','Nd'].map(text => {
+      const el=document.createElement('span');el.textContent=text;return el;
+    });
+    for (let d=1;d<=days;d++) {
+      const date=new Date(Date.UTC(y,m,d,12));
+      const key=iso(date);
+      const b=document.createElement('button');
+      b.type='button';
+      b.dataset.day=key;
+      b.textContent=String(d);
+      if (d===1) b.style.gridColumnStart=String(start+1);
+      b.disabled=!valid(key);
+      b.setAttribute('aria-label',dates.format(date));
+      if (key===today) b.setAttribute('aria-current','date');
+      nodes.push(b);
+    }
+    grid.replaceChildren(...nodes);
+    update();
+  }
+  grid.addEventListener('click',event=>{
+    const d=event.target.dataset.day;
+    if (!d || !valid(d)) return;
+    if (!from || to || d<=from) {from=d;to='';} else to=d;
+    update();
+  });
+  prev.onclick=()=>{if (active>first) {active--;show();}};
+  next.onclick=()=>{if (active<last) {active++;show();}};
+  select.onchange=()=>{active=Number(select.value);show();};
+  reset.onclick=()=>{from=to='';update();grid.querySelector('button:not(:disabled)')?.focus({preventScroll:true});};
+  function openInquiry() {
+    document.getElementById('ask').dispatchEvent(new CustomEvent('lik-offer-inquiry',{detail:{id,from,to,crew}}));
+  }
+  box.querySelector('#oc-sms-btn').onclick=openInquiry;
+  for (const button of document.querySelectorAll('[data-ask="oferta-'+id+'"]')) button.onclick=openInquiry;
+  show();
+})();
