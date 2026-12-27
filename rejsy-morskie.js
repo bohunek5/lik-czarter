@@ -56,13 +56,16 @@
     return n + ' osób';
   }
 
+  const PHONE = ['+48', '668', '477', '351'].join('');
+  const EMAIL = ['biuro', 'lik-czarter.pl'].join('@');
+
   function smsHref(text) {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    return 'sms:+48668477351' + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
+    return 'sms:' + PHONE + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
   }
 
   function mailHref(subject, text) {
-    return 'mailto:biuro@lik-czarter.pl?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
+    return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
   }
 
   function sync() {

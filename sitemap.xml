@@ -1,133 +1,263 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://lik-czarter.pl/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/antila-30/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>1.0</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/cennik-czarter-jachtow-mazury/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/czarter-jachtu-antila-24-4/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/czarter-jachtu-antila-27-familii-mazury/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/czarter-jachtu-aquantic-25t-mazury/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/czarter-jachtu-phobos-24-5-mazury/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/czarter-jachtu-phobos-25ex-mazury/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/czarter-jachtu-sedna-26/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/faq/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/interjacht.html</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/jacht-phobos-25/</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/jacht-solina-22/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/jachty-zaglowe/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/kalendarz/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://lik-czarter.pl/kemping/</loc>
+    <loc>https://lik-czarter.pl/antila-30/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lik-czarter.pl/kontakt/</loc>
+    <loc>https://lik-czarter.pl/czarter-jachtu-antila-24-4/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lik-czarter.pl/o-nas/</loc>
+    <loc>https://lik-czarter.pl/czarter-jachtu-antila-27-familii-mazury/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/czarter-jachtu-aquantic-25t-mazury/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/czarter-jachtu-bez-patentu/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/czarter-jachtu-phobos-24-5-mazury/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/czarter-jachtu-phobos-25ex-mazury/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/czarter-jachtu-sedna-26/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/jacht-phobos-25/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/jacht-solina-22/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56191.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56192.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56193.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56194.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56196.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56198.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56199.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56629.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56630.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56631.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56834.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56835.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56836.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56837.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56838.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56839.html</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/oferty-jachtow/56840.html</loc>
-  </url>
-  <url>
-    <loc>https://lik-czarter.pl/poradnik/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/port-i-trasy/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/posrednictwo-jachtow-mazury/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/przed-czarterem/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/rejsy-morskie-i-stazowe/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://lik-czarter.pl/reklama-na-jachtach/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.8</priority>
   </url>
-  <url><loc>https://lik-czarter.pl/poradnik-turystyczny-dla-zeglarzy/</loc></url>
-  <url><loc>https://lik-czarter.pl/jak-spakowac-sie-na-rejs/</loc></url>
-  <url><loc>https://lik-czarter.pl/etykieta-zeglarska-co-trzeba-wiedziec-na-mazurach/</loc></url>
-  <url><loc>https://lik-czarter.pl/toaleta-na-jachcie-co-musisz-wiedziec/</loc></url>
-  <url><loc>https://lik-czarter.pl/3-rzeczy-o-ktorych-zapominamy-przed-wynajmem-jachtu-na-mazurach/</loc></url>
-  <url><loc>https://lik-czarter.pl/kierunki-wiatru/</loc></url>
-  <url><loc>https://lik-czarter.pl/przesady-zeglarskie/</loc></url>
-  <url><loc>https://lik-czarter.pl/najpopularniejsze-mazurskie-szlaki/</loc></url>
-  <url><loc>https://lik-czarter.pl/czarter-jachtu-bez-patentu/</loc></url>
-  <url><loc>https://lik-czarter.pl/jaki-jacht-wyczarterowac/</loc></url>
   <url>
-    <loc>https://lik-czarter.pl/rejsy-morskie-i-stazowe/</loc>
+    <loc>https://lik-czarter.pl/3-rzeczy-o-ktorych-zapominamy-przed-wynajmem-jachtu-na-mazurach/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/etykieta-zeglarska-co-trzeba-wiedziec-na-mazurach/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/faq/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/jak-spakowac-sie-na-rejs/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/jaki-jacht-wyczarterowac/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/kemping/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/kierunki-wiatru/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/kontakt/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/najpopularniejsze-mazurskie-szlaki/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/o-nas/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/poradnik-turystyczny-dla-zeglarzy/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/poradnik/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/przesady-zeglarskie/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/toaleta-na-jachcie-co-musisz-wiedziec/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lik-czarter.pl/polityka-prywatnosci/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <priority>0.3</priority>
   </url>
 </urlset>

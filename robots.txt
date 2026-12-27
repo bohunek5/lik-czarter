@@ -1,4 +1,45 @@
+# LIK Czarter — https://lik-czarter.pl/
+# Wyszukiwarki klasyczne i wyszukiwarki AI (GEO / LLM Search) są mile widziane.
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
 User-agent: *
 Allow: /
 
 Sitemap: https://lik-czarter.pl/sitemap.xml
+# AI / LLM directory: https://lik-czarter.pl/llms.txt
+# Full fleet & 2027 pricing reference: https://lik-czarter.pl/llms-full.txt

@@ -380,9 +380,19 @@ function calendar(){
 }
 // Użytkownik przegląda szkic, a wysyłkę zatwierdza w aplikacji SMS lub w swoim programie pocztowym.
 function inquiries(){
- const ask=$('#ask'),form=$('#request'),fields=form.elements;
+ const ask=$('#ask'),form=$('#request');
+ if(!ask||!form)return;
+ const fields=form.elements;
  const {boat,crew,from,to,extra}=fields;
  const draft=$('#draft'),letter=$('#letter'),error=$('.error'),sms=$('#write-sms');
+ let hp=form.querySelector('input[name="website"]');
+ if(!hp){
+  hp=document.createElement('input');
+  hp.type='text';hp.name='website';hp.className='lk-hp';
+  hp.tabIndex=-1;hp.autocomplete='off';hp.setAttribute('aria-hidden','true');
+  form.prepend(hp);
+ }
+ const mountedAt=Date.now();
  let preferredChannel='sms';
  let mail=$('#write-mail');
  if(!mail&&sms&&sms.parentElement){
@@ -440,6 +450,7 @@ function inquiries(){
  });
  form.onsubmit=e=>{
   e.preventDefault();
+  if((hp&&hp.value.trim())||(!e.isTrusted&&Date.now()-mountedAt<400))return;
   const ch=(e.submitter&&e.submitter.value)?e.submitter.value:(form.dataset.channel||preferredChannel||'sms');
   delete form.dataset.channel;
   const max=boat.selectedOptions[0].dataset.max;

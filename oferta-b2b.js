@@ -1,7 +1,7 @@
 'use strict';
 (() => {
-  const PHONE = '+48668477351';
-  const EMAIL = 'biuro@lik-czarter.pl';
+  const PHONE = ['+48', '668', '477', '351'].join('');
+  const EMAIL = ['biuro', 'lik-czarter.pl'].join('@');
   const fmt = n => Math.round(n).toLocaleString('pl-PL').replace(/\u00a0/g, ' ') + ' zł';
   const makeSmsHref = msg => {
     const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

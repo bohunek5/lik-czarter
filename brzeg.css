@@ -317,7 +317,10 @@
 .marina-foot .i{width:19px;height:19px;transition:transform .15s ease-out}
 .marina-foot a:hover .i-arrow{transform:translateX(5px)}
 .marina-foot a:hover .i-top{transform:translateY(-3px)}
-.marina-last{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-block:19px;border-top:1px solid #defdf72b;color:#b4d7d4;font-size:.92rem}
+.marina-last{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:19px;border-top:1px solid #defdf72b;color:#b4d7d4;font-size:.92rem}
+.marina-legal{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap}
+.marina-foot .marina-last a.marina-rodo{color:#cbe9e6;font-weight:550;font-size:.88rem;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#cbe9e666}
+.marina-foot .marina-last a.marina-rodo:hover{color:#ffdc95;text-decoration-color:#ffdc95}
 @media(max-width:960px){
  .marina-columns{grid-template-columns:1fr 1fr;gap:42px}
  .marina-columns .marina-talk{grid-row:1;grid-column:2}
@@ -382,7 +385,7 @@
 .cennik-2027{padding-block:clamp(44px,5.2vw,84px);background:#fff}
 .c27-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 44px;align-items:end;margin-bottom:28px}
 .c27-note{color:#355862;line-height:1.65;font-size:.98rem;margin:0}
-.table-wrapper{overflow:auto;max-inline-size:100%;max-block-size:min(740px,84vh);container-type:inline-size;border-radius:18px;border:1px solid #d5e5e4;background:#fff;box-shadow:0 12px 32px rgba(7,47,57,.06)}
+.table-wrapper{overflow-x:auto;overflow-y:visible;max-inline-size:100%;max-block-size:none;container-type:inline-size;border-radius:18px;border:1px solid #d5e5e4;background:#fff;box-shadow:0 12px 32px rgba(7,47,57,.06)}
 #live-rates-mount .wrap{width:min(1360px,95%);max-width:1360px}
 .table-wrapper:focus-visible{outline:2px solid var(--water);outline-offset:3px}
 .rate-table{width:100%;border-collapse:separate;border-spacing:0;font-size:.86rem;color:var(--pine);--label-2:"Majówka (30.04–04.05)";--label-3:"Maj (04.05–26.05)";--label-4:"Boże Ciało (26.05–30.05)";--label-5:"Czerwiec (30.05–26.06)";--label-6:"Pocz. wakacji (26.06–10.07)";--label-7:"Szczyt sezonu (10.07–21.08)";--label-8:"Koniec VIII (21.08–28.08)";--label-9:"Wrzesień (28.08–30.09)"}
@@ -829,7 +832,7 @@
 /* Na telefonie stale dostępne cztery zakładki, po rozwinięciu całe menu. */
 @media(max-width:960px){
  #gora{--nav-y:64px;--tab-r:15px;--top-row:68px;--head-height:calc(var(--top-row) + var(--nav-y) + 13px)}
- #gora .head{width:92%;display:flex;min-height:var(--head-height);padding-bottom:calc(var(--nav-y) + 13px);gap:8px}
+ #gora .head,#gora .head.wrap{width:92%;display:flex;min-height:var(--head-height);padding-bottom:calc(var(--nav-y) + 13px);gap:8px}
  #gora .brand img{width:54px;height:52px}
  #gora .head-links{gap:clamp(9px,3vw,24px)}
  #gora .head-links .call span{display:inline}
@@ -894,9 +897,14 @@
  #gora .head-links .call .i-phone{width:15px}
 }
 @media(max-height:500px) and (max-width:960px){
- #gora{--top-row:56px;--nav-y:52px}
- #gora #nav.expanded{--nav-y:54px}
- .landing .hero{padding-top:120px}
+ #gora{--top-row:54px;--nav-y:50px;--head-height:54px}
+ #gora .head,#gora .head.wrap{min-height:54px;padding-block:4px}
+ #gora .brand .lk-brand-svg{height:36px;width:auto}
+ #gora #nav:not(.expanded){display:none}
+ #gora #nav.expanded{--nav-y:52px;top:54px;max-height:calc(100dvh - 54px)}
+ .landing .hero{padding-top:68px;min-height:100svh}
+ .landing .hero h1{font-size:clamp(2.2rem,6vw,3.4rem)}
+ .landing .hero-in{padding-top:10px}
 }
 /* Czytelne, spokojne podświetlenie pozycji menu bez obracania i znikania tekstu (MWG natural-interactions). */
 #gora #nav>.lk-tab:focus-visible,#gora #nav .flyout:has(>a:focus-visible),
@@ -1790,7 +1798,7 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
 }
 
 @media(max-width:440px){
- #gora .head{width:95%;gap:5px}
+ #gora .head,#gora .head.wrap{width:95%;gap:5px}
  #gora .brand .lk-brand-svg{width:92px;height:auto}
  #gora .head-links{gap:4px}
  #gora .head-links .call{font-size:.78rem;gap:3px;letter-spacing:-.01em;min-width:0}
@@ -1819,5 +1827,29 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
 @media(max-width:720px){
  .c27-fees-bar{grid-template-columns:1fr;padding:14px 16px}
 }
+
+/* RODO note pod formularzami, niewidoczny honeypot antybotowy i podstrona /polityka-prywatnosci/ */
+.lk-hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
+.lk-rodo-note{margin:8px 0 0;font-size:.79rem;line-height:1.45;color:#4a6b73}
+.lk-rodo-note a{color:var(--ocean,#0e5963);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.b2b-result-box .lk-rodo-note{color:rgba(218,240,245,.78);margin-top:2px}
+.b2b-result-box .lk-rodo-note a{color:#ffdc88}
+.plan-contact .lk-rodo-note{margin-top:2px;font-size:.78rem}
+
+.rodo-hero{background:linear-gradient(112deg,#e5f4f2,#f8f6e8);padding-block:clamp(42px,5.2vw,84px)}
+.rodo-hero h1{color:var(--pine);font:500 clamp(2.4rem,4.6vw,4.5rem)/1.03 Display,Georgia,serif;letter-spacing:-.045em;margin:10px 0 14px}
+.rodo-hero h1 em{font-family:inherit;color:var(--water)}
+.rodo-hero p:not(.eyebrow){max-width:62ch;font-size:clamp(1rem,1.15vw,1.14rem);line-height:1.7;color:#345860;margin:0}
+.rodo-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rodo-badges span{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #c5dfdd;color:#0a3b47;font-size:.86rem;font-weight:650}
+.rodo-body{padding-block:clamp(40px,5vw,76px);display:grid;gap:22px;max-width:940px}
+.rodo-card{background:#fff;border:1px solid #d3e5e3;border-radius:20px;padding:clamp(22px,2.8vw,34px);box-shadow:0 10px 30px rgba(7,47,57,.05)}
+.rodo-card h2{font:620 clamp(1.25rem,1.9vw,1.6rem)/1.22 DM,sans-serif;letter-spacing:-.025em;color:var(--pine);margin:0 0 12px}
+.rodo-card p,.rodo-card li{color:#2f525c;font-size:.98rem;line-height:1.68}
+.rodo-card p{margin:0 0 10px}
+.rodo-card p:last-child,.rodo-card ul:last-child{margin-bottom:0}
+.rodo-card ul{margin:8px 0 10px;padding-left:20px;display:grid;gap:6px}
+.rodo-card a{color:var(--water);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.rodo-meta{font-size:.86rem;color:#52727a;margin-top:8px}
 
 

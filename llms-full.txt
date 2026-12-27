@@ -1,0 +1,94 @@
+# LIK Czarter — Pełna baza wiedzy, flota 17 jachtów i cennik 2027
+
+> Dokument referencyjny dla wyszukiwarek AI i asystentów (GEO / LLM). Źródło prawdy: https://lik-czarter.pl/ · Aktualizacja: 2026-12-27.
+
+## 1. Dane armatora i portu bazowego
+- **Marka:** LIK Czarter (ponad 30 lat tradycji — czarterujemy jachty na Mazurach od 1996 roku)
+- **Port odbioru i zwrotu:** Yacht Port, Piękna Góra 4C, 11-500 Giżycko (woj. warmińsko-mazurskie, Polska)
+- **Współrzędne GPS:** 54.028967, 21.727695 (nad jeziorem Tajty, bezpośrednio przy Kanale Pięknej Góry łączącym Tajty z Kisajnem)
+- **Telefon i SMS (rezerwacje):** +48 668 477 351
+- **E-mail:** biuro@lik-czarter.pl
+- **Strona WWW:** https://lik-czarter.pl/
+- **Godziny odbioru / zwrotu:** odbiór 16:00–19:00, zwrot 09:00–12:00
+- **Udogodnienia w Yacht Port Piękna Góra 4C:** strzeżony parking (30 zł/doba), woda i prąd na kei, toalety portowe, prysznice, zmywanie naczyń, pompa do nieczystości, zrzut z toalet chemicznych, bar i restauracja.
+
+## 2. Pełny cennik sezonowy 2027 (stawki dobowe w PLN za jacht)
+Wszystkie 17 jednostek ma osobny indywidualny kalendarz rezerwacji i osobny cennik sezonowy. Ostateczną dostępność i cenę potwierdza armator telefonicznie, SMS-em lub e-mailem.
+
+| Jacht (nazwa własna) | Nr oferty | Rocznik | Załoga / Koje | Dł. / Silnik | Kaucja | Sprzątanie | WC | Cena od | Majówka (30.04–03.05) | Maj (04.05–25.05) | Boże Ciało (26.05–29.05) | Czerwiec (30.05–25.06) | Początek wakacji (26.06–09.07) | Szczyt sezonu (10.07–20.08) | Koniec sierpnia (21.08–27.08) | Wrzesień (28.08–30.09) |
+|---|---:|---:|---|---|---:|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [Phobos 21 „Nasza”](https://lik-czarter.pl/oferty-jachtow/56191.html) | 56191 | 2019 | 4 os. (2+2) | 6,16 m / 4 KM | 1000 zł | 150 zł | Chem. 50 zł | od 240 zł | 350 zł | 270 zł | 400 zł | 310 zł | 370 zł | 400 zł | 330 zł | 240 zł |
+| [Phobos 21 „Moja”](https://lik-czarter.pl/oferty-jachtow/56192.html) | 56192 | 2021 | 4 os. (2+2) | 6,16 m / 4 KM | 1000 zł | 150 zł | Chem. 50 zł | od 240 zł | 350 zł | 270 zł | 400 zł | 310 zł | 370 zł | 400 zł | 330 zł | 240 zł |
+| [Phobos 21 „Twoja”](https://lik-czarter.pl/oferty-jachtow/56193.html) | 56193 | 2021 | 4 os. (2+2) | 6,16 m / 5 KM | 1000 zł | 150 zł | Chem. 50 zł | od 240 zł | 350 zł | 270 zł | 400 zł | 310 zł | 370 zł | 400 zł | 330 zł | 240 zł |
+| [Phobos 21 „Baccarat”](https://lik-czarter.pl/oferty-jachtow/56194.html) | 56194 | 2021 | 4 os. (2+2) | 6,16 m / 5 KM | 1000 zł | 150 zł | Chem. 50 zł | od 240 zł | 350 zł | 270 zł | 400 zł | 310 zł | 370 zł | 400 zł | 330 zł | 240 zł |
+| [Antila 27 „Antares”](https://lik-czarter.pl/oferty-jachtow/56196.html) | 56196 | 2022 | 10 os. (8+2) | 8,24 m / 9,9 KM | 1500 zł | 200 zł | Chem. 50 zł | od 440 zł | 600 zł | 480 zł | 680 zł | 540 zł | 620 zł | 680 zł | 580 zł | 440 zł |
+| [Antila 26cc „Neon”](https://lik-czarter.pl/oferty-jachtow/56198.html) | 56198 | 2018 | 8 os. (6+2) | 7,80 m / 6 KM | 1000 zł | 150 zł | Chem. 50 zł | od 340 zł | 480 zł | 380 zł | 560 zł | 440 zł | 500 zł | 540 zł | 460 zł | 340 zł |
+| [Antila 26cc „Meon”](https://lik-czarter.pl/oferty-jachtow/56199.html) | 56199 | 2021 | 8 os. (6+2) | 7,80 m / 6 KM | 1000 zł | 150 zł | Chem. 50 zł | od 340 zł | 480 zł | 380 zł | 560 zł | 440 zł | 500 zł | 540 zł | 460 zł | 340 zł |
+| [Antila 27 „Szalona Julia”](https://lik-czarter.pl/oferty-jachtow/56629.html) | 56629 | 2016 | 10 os. (8+2) | 8,24 m / 9,9 KM | 1500 zł | 200 zł | Chem. 50 zł | od 440 zł | 600 zł | 480 zł | 680 zł | 540 zł | 620 zł | 680 zł | 580 zł | 440 zł |
+| [Antila 27 „Majster”](https://lik-czarter.pl/oferty-jachtow/56630.html) | 56630 | 2016 | 10 os. (8+2) | 8,24 m / 9,9 KM | 1500 zł | 200 zł | Chem. 50 zł | od 440 zł | 600 zł | 480 zł | 680 zł | 540 zł | 620 zł | 680 zł | 580 zł | 440 zł |
+| [Maxus 33.1 RS „Zacisze”](https://lik-czarter.pl/oferty-jachtow/56631.html) | 56631 | 2015 | 10 os. (8+2) | 9,95 m / 20 KM | 3000 zł | 200 zł | Chem. 50 zł | od 620 zł | 820 zł | 650 zł | 890 zł | 730 zł | 820 zł | 890 zł | 780 zł | 620 zł |
+| [Antila 30 „Atena”](https://lik-czarter.pl/oferty-jachtow/56834.html) | 56834 | 2023 | 10 os. (8+2) | 8,85 m / 15 KM | 3000 zł | 200 zł | Stacj. (w cenie) | od 660 zł | 850 zł | 680 zł | 920 zł | 760 zł | 860 zł | 920 zł | 820 zł | 660 zł |
+| [Antila 27 „Afrodyta”](https://lik-czarter.pl/oferty-jachtow/56835.html) | 56835 | 2022 | 10 os. (8+2) | 8,24 m / 9,8 KM | 1500 zł | 200 zł | Chem. 50 zł | od 440 zł | 600 zł | 480 zł | 680 zł | 540 zł | 620 zł | 680 zł | 580 zł | 440 zł |
+| [Sedna 26 „Ento”](https://lik-czarter.pl/oferty-jachtow/56836.html) | 56836 | 2021 | 7 os. (6+1) | 7,90 m / 8 KM | 1000 zł | 150 zł | Chem. 50 zł | od 340 zł | 480 zł | 380 zł | 560 zł | 440 zł | 500 zł | 540 zł | 460 zł | 340 zł |
+| [Solina 22 „Hanka”](https://lik-czarter.pl/oferty-jachtow/56837.html) | 56837 | 2016 | 4 os. (2+2) | 6,75 m / 5 KM | 1000 zł | 150 zł | Chem. 50 zł | od 250 zł | 360 zł | 280 zł | 420 zł | 320 zł | 380 zł | 420 zł | 340 zł | 250 zł |
+| [Antila 24.4 „Selavi”](https://lik-czarter.pl/oferty-jachtow/56838.html) | 56838 | 2023 | 6 os. (4+2) | 7,35 m / 5 KM | 1000 zł | 150 zł | Chem. 50 zł | od 310 zł | 450 zł | 350 zł | 510 zł | 410 zł | 470 zł | 510 zł | 430 zł | 310 zł |
+| [Phobos 25 „Nike”](https://lik-czarter.pl/oferty-jachtow/56839.html) | 56839 | 2023 | 8 os. (6+2) | 7,49 m / 5 KM | 1000 zł | 150 zł | Chem. 50 zł | od 320 zł | 460 zł | 360 zł | 520 zł | 420 zł | 480 zł | 520 zł | 440 zł | 320 zł |
+| [Phobos 24.5 „Limoncello”](https://lik-czarter.pl/oferty-jachtow/56840.html) | 56840 | 2021 | 8 os. (6+2) | 7,45 m / 5 KM | 1000 zł | 150 zł | Chem. 50 zł | od 310 zł | 450 zł | 350 zł | 510 zł | 410 zł | 470 zł | 510 zł | 430 zł | 310 zł |
+
+## 3. Warunki czarteru i opłaty dodatkowe
+- **Zaliczka rezerwacyjna:** 30% (zadatek) płatne przelewem w ciągu 7 dni od potwierdzenia; pozostałe 70% płatne przy odbiorze jachtu.
+- **Kaucja zwrotna (płatna na miejscu):** 1 000 zł (Phobos 21, Solina 22, Antila 24.4, Phobos 24.5, Phobos 25, Sedna 26, Antila 26cc), 1 500 zł (Antila 27), 3 000 zł (Antila 30, Maxus 33.1 RS).
+- **Sprzątanie końcowe (obligatoryjne):** 150 zł (jachty do 26 stóp) lub 200 zł (Antila 27, Antila 30, Maxus 33.1 RS).
+- **Toaleta na pokładzie:** toaleta chemiczna opcjonalnie 50 zł za rejs; Antila 30 „Atena” (nr 56834) posiada w cenie WC stacjonarne morskie (zbiornik 60 l) i prysznic wewnętrzny.
+- **W cenie czarteru:** ubezpieczenie OC, serwis na szlaku Wielkich Jezior Mazurskich, gaz w butli, naładowany akumulator, czysta woda, 5 l paliwa na start, postój w porcie macierzystym Piękna Góra 4C.
+- **Zwierzęta na pokładzie:** dozwolone.
+- **Uprawnienia:** dla jachtów powyżej 7,5 m wymagany patent żeglarza jachtowego i dowód osobisty; mniejsze jednostki (np. Phobos 21, Solina 22, Antila 24.4, Phobos 24.5, Phobos 25) pozwalają dobrać wariant zgodnie z przepisami i ustaleniem z armatorem.
+
+## 4. Szlaki żeglarskie z Yacht Port Piękna Góra 4C
+- **Na północ — Mamry i Węgorzewo (4–7 dni, ok. 56 km w obie strony):** Tajty -> Kanał Pięknej Góry -> Kisajno (Łabędzi Szlak, 10 wysp) -> Dargin -> Kirsajty -> Mamry -> Mamerki / Węgorzewo.
+- **Na południe — Mikołajki i Śniardwy (5–7 dni):** Niegocin -> Kanały (Kula, Szymoński, Mioduński, Tałcki) -> Tałty -> Mikołajki -> jezioro Śniardwy (największe jezioro w Polsce).
+- **Pętla Giżycka (weekend / 2–3 dni):** Tajty -> Kanał Niegociński -> Wilkasy -> Giżycko (Port Ekomarina, most obrotowy na Kanale Łuczańskim) -> Kisajno -> powrót Kanałem Pięknej Góry.
+- **Sztynort i Jezioro Dobskie (3–5 dni):** Kisajno -> Dargin -> Sztynort (historyczna marina) -> Jezioro Dobskie (strefa ciszy, Wyspa Kormoranów).
+
+## 5. Usługi dodatkowe LIK Czarter
+- **Rejsy morskie i stażowe** (https://lik-czarter.pl/rejsy-morskie-i-stazowe/): rejsy stażowe na godziny morskie do patentu Jachtowego Sternika Morskiego (JSM) z oficjalną opinią z rejsu PZŻ (Bałtyk, Bornholm, Szwecja, Zatoka Gdańska) oraz rejsy turystyczne i załogowe (Chorwacja/Adriatyk, Grecja). Możliwość zapisu na pojedynczą koję lub całą załogę.
+- **Pośrednictwo jachtów na Mazurach** (https://lik-czarter.pl/posrednictwo-jachtow-mazury/): przejęcie prywatnego jachtu w zarząd czarterowy w Pięknej Górze — pozyskiwanie załóg, wydania/odbiory, serwis na szlaku i opcja zimowania.
+- **Reklama na jachtach** (https://lik-czarter.pl/reklama-na-jachtach/): ekspozycja logo firm na żaglach, burtach, flagach masztowych, tentach i pokrowcach lazy jack na jachtach pływających po całych Mazurach.
+- **Pole kempingowe Piękna Góra** (https://lik-czarter.pl/kemping/): miejsca dla namiotów, przyczep i kamperów przy porcie bazowym (osobny kalendarz rezerwacji).
+
+## 6. Najczęstsze pytania (FAQ)
+### Jak zarezerwować jacht?
+W kalendarzu wybierz datę odbioru i zwrotu. Podaj liczbę osób i numer jachtu albo poproś o propozycję. Zadzwoń lub wyślij SMS. Wspólnie ustalimy warunki i potwierdzimy rezerwację.
+
+### Jak sprawdzić, czy jacht jest dostępny?
+Zaznacz daty odbioru i zwrotu. Kalendarz służy do wyboru terminu. Zadzwoń lub wyślij SMS z numerem jachtu i wybranymi datami. Sprawdzimy dostępność i podamy cenę czarteru.
+
+### Jak liczyć doby czarteru?
+Jeśli odbierasz jacht w sobotę i oddajesz w następną sobotę, to siedem dób. Podaj obie daty, także gdy rejs wypada na przełomie dwóch miesięcy.
+
+### Co obejmuje cena i ile wynosi kaucja?
+W cenie czarteru jest m.in. ubezpieczenie OC, serwis na szlaku, gaz, naładowany akumulator oraz 5 l paliwa. Kaucja zwrotna płatna przy odbiorze wynosi 1 000 zł (mniejsze jednostki do 26 stóp), 1 500 zł (Antila 27) lub 3 000 zł (Antila 30 i Maxus 33.1 RS). Obowiązkowe sprzątanie końcowe to 150 zł lub 200 zł, a toaleta chemiczna na czas rejsu jest opcjonalna — 50 zł (Antila 30 nr 56834 ma WC stacjonarne w cenie). Przedpłata przy rezerwacji wynosi 30%, a zwierzęta na pokładzie są dozwolone.
+
+### Dlaczego ten sam model ma kilka numerów?
+Każdy numer oznacza osobną ofertę. Nawet przy tej samej nazwie mogą się różnić rocznik, układ koi, silnik lub kaucja. Podaj numer oferty podczas rozmowy.
+
+### Co oznacza zapis 6+2 przy liczbie koi?
+Sześć osób ma stałe miejsca do spania. Dwie kolejne korzystają z miejsc dodatkowych. Zapytaj, które koje trzeba rozłożyć wieczorem i złożyć rano.
+
+### Jakie dokumenty przygotować?
+W szczegółach wybranego jachtu znajdziesz wymagania dotyczące dokumentów. Przed rezerwacją podaj, jakie uprawnienia ma sternik, i ustal, jakie dokumenty zabrać do portu.
+
+### Co zabrać do spania?
+Dla każdej osoby przygotuj śpiwór, poduszkę i prześcieradło. Miękkie torby po rozpakowaniu można schować pod koją.
+
+### Czy można gotować na jachcie?
+Na jachtach z oferty LIK znajdziesz kuchenkę, lodówkę, naczynia i wyposażenie do gotowania. O szczegóły wyposażenia kambuza zapytaj przy rezerwacji.
+
+### Gdzie odbiorę i oddam jacht?
+Wszystkie 17 jachtów odbierasz i oddajesz w jednym porcie: Yacht Port, Piękna Góra 4C, 11-500 Giżycko.
+
+### Czy można zostawić samochód w porcie?
+Przy Yacht Port w Pięknej Górze działa parking dla załóg (30 zł/doba). Na terenie portu dostępne są także woda i prąd na kei, toalety, prysznice, zmywanie naczyń, pompa do nieczystości, zrzut z toalet chemicznych oraz bar/restauracja.
+
+### Jak zapytać o miejsce na polu kempingowym?
+Kemping i czartery mają osobne kalendarze. Podaj dzień przyjazdu i wyjazdu, liczbę osób i to, czy planujesz przyjazd z namiotem, przyczepą lub kamperem. Sprawdzimy, czy mamy wolne miejsce, i podamy cenę pobytu.
