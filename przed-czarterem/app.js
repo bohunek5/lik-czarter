@@ -1093,8 +1093,10 @@
     const smsText = buildEscalationSms(issue);
     const preview = $('#pc-sms-preview');
     const smsBtn = $('#pc-send-sms');
+    const mailBtn = $('#pc-send-mail');
     if (preview) preview.value = smsText;
     if (smsBtn) smsBtn.href = buildSmsHref(DATA.OWNER.smsNumber, smsText);
+    if (mailBtn) mailBtn.href = 'mailto:biuro@lik-czarter.pl?subject=' + encodeURIComponent('Zgłoszenie usterki — ' + issue.title) + '&body=' + encodeURIComponent(smsText);
   }
 
   function renderDiagnosticWizard() {
@@ -1169,7 +1171,10 @@
 
         <div class="pc-escalate-actions">
           <a class="pc-btn-sm pc-btn-gold" href="${DATA.OWNER.phoneHref}">Zadzwoń · ${DATA.OWNER.phoneShort}</a>
-          <a class="pc-btn-sm pc-btn-ok" id="pc-send-sms" href="${DATA.OWNER.phoneHref}">Wyślij gotowy SMS</a>
+          <div class="lk-split-cta lk-split-pill" style="flex:1 1 280px" role="group" aria-label="Wyślij zgłoszenie SMS lub e-mail">
+            <a class="lk-split-half lk-split-sms" id="pc-send-sms" href="${DATA.OWNER.phoneHref}" style="min-height:44px;font-size:.88rem">Wyślij SMS</a>
+            <a class="lk-split-half lk-split-mail" id="pc-send-mail" href="mailto:biuro@lik-czarter.pl" style="min-height:44px;font-size:.88rem">Wyślij e-mail</a>
+          </div>
           <button type="button" class="pc-btn-sm pc-btn-ghost" id="pc-copy-sms">Kopiuj treść</button>
         </div>
         <span class="pc-status-line" id="pc-diag-status" role="status"></span>

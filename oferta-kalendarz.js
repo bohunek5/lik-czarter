@@ -55,8 +55,11 @@
     </div>
     <div class="oc-info"><p class="oc-hint" role="status" aria-live="polite"></p><button id="oc-clear-btn" type="button" hidden>Wyczyść</button></div>
     <div class="oc-actions">
-      <button id="oc-sms-btn" class="btn gold" type="button"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Zapytaj SMS-em</button>
-      <a href="tel:+48668477351" aria-label="Zadzwoń pod numer 668 477 351"><svg class="lk-ico lk-ico-phone" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><path fill="url(#lk-sea)" d="M12.5 9h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C22 44.3 8.2 30.5 6.8 13.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="url(#lk-mint)" d="M10.5 7h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C20 42.3 6.2 28.5 4.8 11.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="none" stroke="url(#lk-sun)" stroke-width="3.6" stroke-linecap="round" d="M28.5 11.5a9.5 9.5 0 0 1 9.5 9.5"/><path fill="none" stroke="url(#lk-coral)" stroke-width="3.4" stroke-linecap="round" d="M28.5 4.5a16.5 16.5 0 0 1 16.5 16.5"/></g></svg>668 477 351</a>
+      <div class="lk-split-cta" role="group" aria-label="Wyślij zapytanie o jacht przez SMS lub e-mail">
+        <button id="oc-sms-btn" class="lk-split-half lk-split-sms" type="button"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Zapytaj SMS</button>
+        <button id="oc-mail-btn" class="lk-split-half lk-split-mail" type="button"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg>Wyślij e-mail</button>
+      </div>
+      <a class="oc-call" href="tel:+48668477351" aria-label="Zadzwoń pod numer 668 477 351"><svg class="lk-ico lk-ico-phone" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><path fill="url(#lk-sea)" d="M12.5 9h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C22 44.3 8.2 30.5 6.8 13.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="url(#lk-mint)" d="M10.5 7h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C20 42.3 6.2 28.5 4.8 11.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="none" stroke="url(#lk-sun)" stroke-width="3.6" stroke-linecap="round" d="M28.5 11.5a9.5 9.5 0 0 1 9.5 9.5"/><path fill="none" stroke="url(#lk-coral)" stroke-width="3.4" stroke-linecap="round" d="M28.5 4.5a16.5 16.5 0 0 1 16.5 16.5"/></g></svg>Zadzwoń: 668 477 351</a>
     </div>
     <p class="oc-note">${noteText}</p>`;
 
@@ -184,10 +187,11 @@
   select.onchange = () => { active = Number(select.value); show(); };
   reset.onclick = () => { from = to = conflictMsg = ''; update(); grid.querySelector('button:not(:disabled)')?.focus({ preventScroll: true }); };
 
-  function openInquiry() {
-    document.getElementById('ask').dispatchEvent(new CustomEvent('lik-offer-inquiry', { detail: { id, from, to, crew } }));
+  function openInquiry(channel = 'sms', autoSubmit = false) {
+    document.getElementById('ask').dispatchEvent(new CustomEvent('lik-offer-inquiry', { detail: { id, from, to, crew, channel, autoSubmit } }));
   }
-  box.querySelector('#oc-sms-btn').onclick = openInquiry;
-  for (const button of document.querySelectorAll('[data-ask="oferta-' + id + '"]')) button.onclick = openInquiry;
+  box.querySelector('#oc-sms-btn').onclick = () => openInquiry('sms', !!(from && to));
+  box.querySelector('#oc-mail-btn').onclick = () => openInquiry('mail', !!(from && to));
+  for (const button of document.querySelectorAll('[data-ask="oferta-' + id + '"]')) button.onclick = () => openInquiry('sms', false);
   show();
 })();

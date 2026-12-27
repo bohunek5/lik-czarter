@@ -377,8 +377,10 @@ input.b2b-range {
   background: rgba(255, 255, 255, 0.08); color: #fff;
   font-family: inherit; font-size: 0.84rem; line-height: 1.48; resize: vertical;
 }
-.b2b-res-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.b2b-res-actions .b2b-btn { flex: 1 1 160px; min-height: 46px; padding: 10px 18px; }
+.b2b-res-actions { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.b2b-res-actions .lk-split-cta { border-radius: 999px; border-color: rgba(255, 255, 255, 0.2); }
+.b2b-res-actions .b2b-btn { width: 100%; min-height: 46px; padding: 10px 18px; }
+.b2b-cta-card .lk-split-cta { flex: 1 0 100%; border-radius: 999px; border-color: rgba(255, 255, 255, 0.22); }
 .b2b-status-msg {
   font-size: 0.82rem; font-weight: 700; color: #95f6e6; min-height: 1.2em; margin: 0;
 }
@@ -533,6 +535,20 @@ input.b2b-range {
   background: var(--b2b-surface); border: 1px solid var(--b2b-line);
   border-radius: 16px; padding: 0 20px;
 }
+.b2b-faq details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+.b2b-faq details:not([open])::details-content {
+  block-size: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .b2b-faq details::details-content {
+    transition: block-size 0.28s ease, content-visibility 0.28s ease;
+    transition-behavior: allow-discrete;
+  }
+}
 .b2b-faq summary {
   padding: 18px 0; font-weight: 700; font-size: 1rem; color: var(--b2b-navy);
   list-style: none; cursor: pointer;
@@ -600,6 +616,8 @@ input.b2b-range {
   .b2b-btn { white-space: normal; text-align: center; }
   .b2b-hero-actions .b2b-btn { width: 100%; }
   .b2b-res-actions .b2b-btn { width: 100%; }
+  .b2b-res-rows div { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .b2b-res-rows strong { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .b2b-btn, .b2b-card, .b2b-boat-card, .b2b-swatch, .ad-zone-hit { transition: none !important; }

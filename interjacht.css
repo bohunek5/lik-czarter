@@ -254,9 +254,10 @@
 .oc-info{min-height:52px;color:#0c5659;font-size:.96rem;font-weight:610;line-height:1.35}
 .oc-info .oc-hint{margin:0}
 .oc-info button{text-decoration:underline;text-underline-offset:3px;font-size:.87rem;font-weight:550;color:#43636c}
-.oc-actions{display:grid;grid-template-columns:1.14fr 1fr}
-.oc-actions .btn,.oc-actions a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:13px;font-size:1rem;line-height:1.2;letter-spacing:-.02em;gap:8px;font-weight:700;white-space:nowrap;padding:0 6px}
-.oc-actions a{background:#e8f4f3;color:#0c5659}
+.oc-actions{display:grid;grid-template-columns:1fr;gap:10px}
+.oc-actions .lk-split-cta{border-radius:13px}
+.oc-actions .btn,.oc-actions a.oc-call{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:13px;font-size:1rem;line-height:1.2;letter-spacing:-.02em;gap:8px;font-weight:700;white-space:nowrap;padding:0 12px}
+.oc-actions a.oc-call{background:#e8f4f3;color:#0c5659;width:100%}
 .oc-actions .i{width:19px;height:19px;flex-shrink:0}
 .ij-avail-section .oc-note{font-size:.87rem;line-height:1.45;color:#476570;margin:13px 0 0;text-align:center;text-wrap:pretty}
 .fc.ij .ij-detail .ij-info{display:block;border-top:0;margin:clamp(24px,3vw,46px) 0 0;padding:0}

@@ -548,7 +548,7 @@
     fields.to.min = shift(from || today, 1);
   }
   document.querySelectorAll('[data-ask]').forEach(btn => btn.addEventListener('click', prefill));
-  get('sms').onclick = () => {
+  function triggerPlanInquiry(channel) {
     if (!from || !to) {
       pickingEnd = !!from;
       refresh();
@@ -559,8 +559,11 @@
     document.getElementById('copied').textContent = '';
     document.getElementById('ask').showModal();
     prefill();
+    request.dataset.channel = channel;
     request.requestSubmit();
-  };
+  }
+  get('sms').onclick = () => triggerPlanInquiry('sms');
+  if (get('mail')) get('mail').onclick = () => triggerPlanInquiry('mail');
   request.addEventListener('submit', () => {
     const matches = offers.filter(o => o.dataset.model === fields.boat.value);
     if (matches.length === 1) fields.boat.value = matches[0].value;

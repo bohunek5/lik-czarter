@@ -383,11 +383,12 @@ function inquiries(){
  const ask=$('#ask'),form=$('#request'),fields=form.elements;
  const {boat,crew,from,to,extra}=fields;
  const draft=$('#draft'),letter=$('#letter'),error=$('.error'),sms=$('#write-sms');
+ let preferredChannel='sms';
  let mail=$('#write-mail');
  if(!mail&&sms&&sms.parentElement){
   mail=document.createElement('a');
   mail.id='write-mail';
-  mail.className='btn navy';
+  mail.className='lk-split-half lk-split-mail';
   mail.textContent='Wyślij e-mail';
   sms.insertAdjacentElement('afterend',mail);
  }
@@ -414,6 +415,8 @@ function inquiries(){
  if(inline)prefill();
  ask.addEventListener('lik-offer-inquiry', ({detail})=>{
   openForm();
+  preferredChannel=detail.channel==='mail'?'mail':'sms';
+  form.dataset.channel=preferredChannel;
   boat.value=numbered(detail.id)?.value||'';
   crew.value=/^([1-9]|10)$/.test(detail.crew)?detail.crew:'';
   from.value=valid(detail.from)?detail.from:'';
@@ -421,9 +424,15 @@ function inquiries(){
   setMin();
   letter.value='';sms.removeAttribute('href');if(mail)mail.removeAttribute('href');
   ask.showModal();
-  boat.focus({preventScroll:true});
+  if(detail.autoSubmit&&from.value&&to.value){
+   requestAnimationFrame(()=>form.requestSubmit());
+  }else{
+   boat.focus({preventScroll:true});
+  }
  });
  all('[data-ask]').forEach(btn=>btn.onclick=()=>{
+  preferredChannel='sms';
+  delete form.dataset.channel;
   openForm();
   if(inline)ask.scrollIntoView({block:'center'});
   else {prefill(btn.dataset.ask);ask.showModal()}
@@ -431,6 +440,8 @@ function inquiries(){
  });
  form.onsubmit=e=>{
   e.preventDefault();
+  const ch=(e.submitter&&e.submitter.value)?e.submitter.value:(form.dataset.channel||preferredChannel||'sms');
+  delete form.dataset.channel;
   const max=boat.selectedOptions[0].dataset.max;
   if(max&&+crew.value>+max){
    error.textContent=`Ten model mieści do ${max} osób. Wybierz inny jacht lub poproś o propozycję.`;
@@ -445,8 +456,10 @@ function inquiries(){
   letter.value=['Dzień dobry, proszę o cenę i dostępność czarteru.', 'Jacht: '+yacht, 'Termin: '+when, 'Liczba osób: '+(crew.value||'do ustalenia'),extra.value.trim()].filter(Boolean).join('\n');
   sms.href=smsDraft(letter.value);
   if(mail)mail.href=mailDraft('Zapytanie o czarter — '+yacht+' ('+when+')',letter.value);
+  sms.classList.toggle('is-chosen',ch==='sms');
+  if(mail)mail.classList.toggle('is-chosen',ch==='mail');
   draft.hidden=false;form.hidden=true;if(inline)ask.scrollIntoView({block:'center'});else ask.scrollTop=0;
-  sms.focus({preventScroll:true});
+  (ch==='mail'&&mail?mail:sms).focus({preventScroll:true});
  };
  $('#edit').onclick=()=>{openForm();boat.focus()};
  $('#copy').onclick=async()=>{

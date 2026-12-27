@@ -15,7 +15,7 @@
 }
 .mz :is(p,figcaption){color:var(--mz-paragraph);text-wrap:pretty}
 .mz figure{margin:0;min-width:0}
-.mz img{width:100%;height:100%;object-fit:cover}
+.mz img,.mz video.mz-back{width:100%;height:100%;object-fit:cover}
 .mz :is(h1,h2,h3){font-family:var(--mz-serif);font-weight:500;line-height:1.02;letter-spacing:-.043em;color:var(--mz-ink);text-wrap:balance}
 .mz h2{font-size:clamp(3.1rem,5.1vw,5.9rem)}
 .mz h3{font-size:clamp(2rem,2.85vw,3.3rem)}

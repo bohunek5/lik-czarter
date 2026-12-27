@@ -649,17 +649,17 @@
  box-shadow:0 4px 14px rgba(5,44,56,.07);
  transition:transform .22s cubic-bezier(.2,.85,.25,1),box-shadow .22s ease,border-color .2s ease,background-color .2s ease,color .2s ease;
 }
-#gora #jump-fleet a:nth-child(-n+2){
- grid-column:span 3;
+#gora #jump-fleet a:nth-child(-n+3){
+ grid-column:span 2;
  flex-direction:row;
  align-items:center;
  justify-content:space-between;
- gap:12px;
- padding:13px 20px;
+ gap:10px;
+ padding:13px 18px;
  background:#e3f3f0;
  border-color:#bedbd7;
  color:#074f57;
- font-size:1.02rem;
+ font-size:1rem;
  font-weight:760;
  min-height:52px;
  border-radius:14px;
@@ -669,6 +669,11 @@
  background:#ffda89;
  border-color:#f3c462;
  color:#083240;
+}
+#gora #jump-fleet a.lk-sea-banner{
+ background:linear-gradient(135deg,#073342 0%,#0e6170 100%);
+ border-color:#0e6170;
+ color:#ffffff;
 }
 #gora #jump-fleet a[data-boat-link] .lk-boat-media{
  display:block;
@@ -791,6 +796,7 @@
  #gora #nav.expanded #jump-fleet::before{display:none}
  #gora #nav.expanded #jump-fleet a{grid-column:auto;font-size:.94rem;border-radius:14px}
  #gora #nav.expanded #jump-fleet a:nth-child(-n+2){grid-column:auto;gap:6px;padding:10px 12px;justify-content:center;white-space:normal;min-height:46px;font-size:.9rem}
+ #gora #nav.expanded #jump-fleet a.lk-sea-banner{grid-column:1 / -1;gap:8px;padding:11px 14px;justify-content:space-between;min-height:46px;font-size:.92rem}
  #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-media{height:auto;aspect-ratio:16/10}
  #gora #nav.expanded #jump-fleet img{min-height:0;width:100%;height:100%}
  #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-body{padding:9px 10px 10px;gap:3px}
@@ -808,7 +814,7 @@
  #gora #nav.expanded .lk-tab{gap:14px}
  #gora #nav.expanded #jump-fleet:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding:12px}
  #gora #nav.expanded #jump-fleet a{grid-column:span 2}
- #gora #nav.expanded #jump-fleet a:nth-child(-n+2){grid-column:span 3}
+ #gora #nav.expanded #jump-fleet a:nth-child(-n+3){grid-column:span 2}
  #gora #nav.expanded #jump-fleet a[data-boat-link] .lk-boat-meta::after{display:inline}
 }
 @media(max-width:380px){
@@ -1162,4 +1168,277 @@ dialog .call .lk-ico{width:23px;height:23px}
  .step-lanes>a:is(:hover,:focus-visible) span .lk-ico{transform:translateX(5px) scale(1.08)}
  #gora #jump-fleet a:is(:hover,:focus-visible) .lk-ico{transform:translateX(4px) scale(1.08)}
 }
+
+/* ═══ WIDEO W TLE PODSTRON I KADRÓW (rejs.mp4 · MWG lazy + reduced motion) ═══ */
+.origin-shot>video,
+.coast-photo>video,
+.shore-direct>video{
+ width:100%;
+ height:auto;
+ object-fit:cover;
+ display:block;
+ background:#0b3c4b;
+}
+.origin-shot>video{
+ aspect-ratio:1.24;
+ object-position:54% center;
+ border-radius:10px 10px 40% 10px;
+}
+.coast-photo>video{
+ aspect-ratio:1.52;
+ border-radius:46% 12px 12px 12px;
+}
+.shore-direct>video{
+ width:100%;
+ aspect-ratio:1.58;
+ border-radius:16px;
+ margin-top:24px;
+ box-shadow:0 16px 38px rgba(6,43,56,.14);
+}
+.hk-price .shore-direct>video{
+ aspect-ratio:1.68;
+ margin-top:22px;
+ border-radius:14px;
+}
+.lk-ambient-vid{
+ object-fit:cover;
+ pointer-events:none;
+}
+@media(min-width:961px) and (max-width:1180px){
+ .origin-shot>video{aspect-ratio:.96}
+}
+@media(max-width:960px){
+ .origin-shot>video{aspect-ratio:.8}
+}
+@media(max-width:767px){
+ .origin-shot>video,.coast-photo>video{aspect-ratio:1.43}
+ .coast-photo>video{aspect-ratio:1.95;border-radius:12px 12px 34% 12px}
+ .hk-price .shore-direct>video{display:none}
+}
+
+/* ═══ PODZIELONY PRZYCISK 50/50: SMS | E-MAIL (.lk-split-cta) ═══ */
+.lk-split-cta{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ width:100%;
+ border-radius:14px;
+ overflow:hidden;
+ box-shadow:0 10px 24px rgba(6,43,56,.16);
+ border:1px solid rgba(6,43,56,.14);
+ isolation:isolate;
+}
+.lk-split-cta.lk-split-pill{
+ border-radius:999px;
+}
+.lk-split-half{
+ display:inline-flex;
+ align-items:center;
+ justify-content:center;
+ gap:8px;
+ min-height:52px;
+ min-width:0;
+ width:100%;
+ padding:10px 14px;
+ border:0;
+ border-radius:0;
+ margin:0;
+ font:700 .95rem/1.15 DM,Arial,sans-serif;
+ letter-spacing:-.015em;
+ text-decoration:none;
+ white-space:nowrap;
+ cursor:pointer;
+ transition:filter .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.lk-split-half svg{
+ width:20px;
+ height:20px;
+ flex:none;
+ pointer-events:none;
+}
+.lk-split-half .lk-ico{
+ width:21px;
+ height:21px;
+ flex:none;
+}
+.lk-split-sms{
+ background:linear-gradient(135deg,#ffd56a 0%,#eb9f28 100%);
+ color:#062834;
+ border-right:1px solid rgba(6,40,52,.18);
+}
+.lk-split-mail{
+ background:linear-gradient(135deg,#0d6270 0%,#062c3a 100%);
+ color:#ffffff;
+}
+.lk-split-half:hover{
+ filter:brightness(1.07);
+ text-decoration:none;
+}
+.lk-split-half:focus-visible{
+ outline:2px solid #ffcb57;
+ outline-offset:-3px;
+ z-index:2;
+}
+.lk-split-half.is-chosen{
+ box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.78);
+}
+.lk-split-sms.is-chosen{
+ box-shadow:inset 0 0 0 2.5px rgba(6,40,52,.45);
+}
+
+/* Dopasowanie 50/50 w formularzach, dialogu #ask/#draft, kempingu i o-nas */
+#request .lk-split-cta,
+#camp-form .lk-split-cta{
+ margin-top:4px;
+}
+#draft .actions{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:10px 14px;
+}
+#draft .actions .lk-split-cta{
+ flex:1 0 100%;
+}
+#camp-result .shore-links .lk-split-cta{
+ flex:1 0 100%;
+}
+.mz-actions .lk-split-cta{
+ width:auto;
+ min-width:min(100%,320px);
+ flex:0 1 340px;
+}
+.owner-direct .lk-split-cta{
+ margin-top:8px;
+ max-width:360px;
+}
+.owner-direct .lk-split-half{
+ min-height:46px;
+ font-size:.9rem;
+}
+
+/* Baner Rejsy morskie i stażowe na stronie głównej */
+.sea-promo{
+ padding-block:clamp(42px,5vw,76px) clamp(24px,3vw,42px);
+}
+.sea-promo-card{
+ position:relative;
+ overflow:hidden;
+ border-radius:28px;
+ background:#062936;
+ color:#fff;
+ display:grid;
+ grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);
+ align-items:stretch;
+ box-shadow:0 24px 62px rgba(6,40,52,.18);
+ border:1px solid rgba(11,109,120,.22);
+}
+.sea-promo-copy{
+ padding:clamp(28px,3.8vw,52px);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ gap:14px;
+ position:relative;
+ z-index:2;
+}
+.sea-promo-copy .eyebrow{
+ color:#ffcf63;
+ margin:0;
+}
+.sea-promo-copy h2{
+ font-family:Display,Georgia,serif;
+ font-size:clamp(2.1rem,3.6vw,3.55rem);
+ line-height:1.03;
+ letter-spacing:-.04em;
+ color:#fff;
+ margin:0;
+ font-weight:500;
+}
+.sea-promo-copy h2 em{
+ color:#ffda85;
+ font-family:inherit;
+}
+.sea-promo-copy p:not(.eyebrow){
+ color:rgba(235,247,250,.88);
+ font-size:1.02rem;
+ line-height:1.58;
+ max-width:48ch;
+ margin:0;
+}
+.sea-promo-chips{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ margin:4px 0 6px;
+}
+.sea-promo-chips span{
+ padding:6px 12px;
+ border-radius:999px;
+ background:rgba(255,255,255,.11);
+ border:1px solid rgba(255,255,255,.22);
+ font-size:.82rem;
+ font-weight:650;
+ color:#dff8f4;
+}
+.sea-promo-actions{
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ gap:12px 18px;
+ margin-top:4px;
+}
+.sea-promo-actions .call{
+ color:#fff;
+ font-weight:700;
+}
+.sea-promo-media{
+ position:relative;
+ min-height:290px;
+ overflow:hidden;
+}
+.sea-promo-media img{
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:center 48%;
+ transition:transform .55s ease;
+}
+.sea-promo-card:hover .sea-promo-media img{
+ transform:scale(1.035);
+}
+.sea-promo-media::after{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,#062936 0%,rgba(6,41,54,.24) 24%,transparent 55%);
+ pointer-events:none;
+}
+
+/* (Styl lk-sea-banner zintegrowany w 3-kolumnowym górnym pasku #jump-fleet powyżej) */
+
+@media(max-width:900px){
+ .sea-promo-card{grid-template-columns:1fr}
+ .sea-promo-media{min-height:230px;order:-1}
+ .sea-promo-media::after{background:linear-gradient(0deg,#062936 0%,rgba(6,41,54,.2) 34%,transparent 65%)}
+}
+@media(max-width:440px){
+ .lk-split-half{
+  padding:8px 8px;
+  gap:5px;
+  font-size:.86rem;
+  min-height:48px;
+ }
+ .lk-split-half svg,.lk-split-half .lk-ico{
+  width:17px;
+  height:17px;
+ }
+ .mz-actions .lk-split-cta{min-width:100%;flex:1 0 100%}
+ #gora #jump-fleet a.lk-sea-banner{flex-wrap:wrap;padding:10px 14px;font-size:.88rem}
+}
+@media(prefers-reduced-motion:reduce){
+ .sea-promo-media img,.lk-split-half{transition:none!important}
+}
+
 

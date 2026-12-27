@@ -125,18 +125,22 @@
   a.oninput=b.oninput=sync;sync();
   form.onsubmit=ev=>{
    ev.preventDefault();if(!sync()){form.reportValidity();return}
+   const ch=ev.submitter?.value==='mail'?'mail':'sms';
    text.value=['Dzień dobry, proszę o dostępność, cenę i dojazd na pole kempingowe.',c('place').value+', '+c('crew').value+' os.',format(a.value)+' – '+format(b.value)+' ('+c('days').textContent+')',c('extra').value.trim()].filter(Boolean).join('\n');
    c('sms').href=smsDraft(text.value);
    let cMail=c('mail');
    if(!cMail&&c('sms')&&c('sms').parentElement){
     cMail=document.createElement('a');
     cMail.id='camp-mail';
-    cMail.className='btn navy';
+    cMail.className='lk-split-half lk-split-mail';
     cMail.textContent='Wyślij e-mail';
     c('sms').insertAdjacentElement('afterend',cMail);
    }
    if(cMail)cMail.href=mailDraft('Zapytanie o pole kempingowe — Piękna Góra 4C ('+format(a.value)+' – '+format(b.value)+')',text.value);
-   form.hidden=true;draft.hidden=false;c('alert').textContent='';c('sms').focus();
+   c('sms').classList.toggle('is-chosen',ch==='sms');
+   if(cMail)cMail.classList.toggle('is-chosen',ch==='mail');
+   form.hidden=true;draft.hidden=false;c('alert').textContent='';
+   (ch==='mail'&&cMail?cMail:c('sms')).focus();
   };
   c('edit').onclick=()=>{form.hidden=false;draft.hidden=true;a.focus()};
   c('copy').onclick=async()=>{
@@ -238,9 +242,8 @@
 (() => {
   const alt = new Map([
     ['Szukaj jachtu', 'Pokaż oferty'],
-    ['Zapytaj o termin', 'Przygotuj SMS'],
-    ['Zapytaj SMS-em', 'Przygotuj SMS'],
-    ['Przygotuj SMS', 'Pokaż treść'],
+    ['Zapytaj o termin', 'SMS lub e-mail'],
+    ['Zapytaj SMS-em', 'SMS lub e-mail'],
     ['Zobacz 18 ofert', 'Wybierz jacht'],
     ['Zastosuj', 'Ustaw daty'],
     ['Szczegóły', 'Zobacz jacht'],
@@ -261,7 +264,7 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   function prepareActions() {
     if (!fine.matches) return;
-    const actions = document.querySelectorAll('.btn, .explore, .ij-end strong, .gcard strong');
+    const actions = document.querySelectorAll('.btn:not(.lk-split-half), .explore, .ij-end strong, .gcard strong');
     for (const action of actions) {
       if (action.querySelector('.lk-turn')) continue;
       const text = [...action.childNodes].find(n => n.nodeType===3 && alt.has(n.data.trim()));
@@ -430,4 +433,70 @@
   new MutationObserver(()=>{
     if (!menu.classList.contains('expanded')) toggle.setAttribute('aria-label','Menu');
   }).observe(menu,{attributes:true,attributeFilter:['class']});
+})();
+
+// Płynne wideo-tła podstron (rejs.mp4 · MWG lazy + IntersectionObserver + prefers-reduced-motion)
+;(() => {
+  const videos = Array.from(document.querySelectorAll('video[data-ambient-video]'));
+  if (!videos.length) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const saveData = !!navigator.connection?.saveData;
+
+  function seekStart(v) {
+    const start = parseFloat(v.dataset.start || '0');
+    if (!start || v.dataset.seeked === '1') return;
+    try {
+      if (v.seekable && v.seekable.length && v.seekable.end(v.seekable.length - 1) > start) {
+        v.currentTime = start;
+        v.dataset.seeked = '1';
+      }
+    } catch {}
+  }
+
+  function playSafe(v) {
+    if (reduced.matches || saveData || document.hidden) {
+      v.pause();
+      return;
+    }
+    v.muted = true;
+    if (v.dataset.src && !v.getAttribute('src')) {
+      v.src = v.dataset.src;
+      v.load();
+    }
+    if (v.readyState >= 1) seekStart(v);
+    v.play().catch(() => {});
+  }
+
+  const visibleSet = new WeakSet();
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const v = entry.target;
+          if (entry.isIntersecting) {
+            visibleSet.add(v);
+            playSafe(v);
+          } else {
+            visibleSet.delete(v);
+            v.pause();
+          }
+        }
+      }, { rootMargin: '120px 0px' })
+    : null;
+
+  for (const v of videos) {
+    v.muted = true;
+    v.playsInline = true;
+    v.addEventListener('loadedmetadata', () => seekStart(v), { once: true });
+    if (io) io.observe(v);
+    else playSafe(v);
+  }
+
+  function syncAll() {
+    for (const v of videos) {
+      if (reduced.matches || saveData || document.hidden) v.pause();
+      else if (!io || visibleSet.has(v)) playSafe(v);
+    }
+  }
+  document.addEventListener('visibilitychange', syncAll);
+  reduced.addEventListener('change', syncAll);
 })();
