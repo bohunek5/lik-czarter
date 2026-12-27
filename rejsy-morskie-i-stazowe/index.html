@@ -27,14 +27,14 @@
  <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="preload" href="../assets/morskie-hero.webp" as="image" fetchpriority="high">
  <link rel="stylesheet" href="../port.css?v=lik2027v4">
- <link rel="stylesheet" href="../brzeg.css?v=lik2027v23">
- <link rel="stylesheet" href="../oferta-b2b.css?v=lik2027v8">
+ <link rel="stylesheet" href="../brzeg.css?v=lik2027v24">
+ <link rel="stylesheet" href="../oferta-b2b.css?v=lik2027v9">
  <script defer src="../port.js?v=lik2027v12"></script>
  <script defer src="../brzeg.js?v=lik2027v16"></script>
 <script defer src="../lik-translate.js?v=lik2027v2"></script>
 <link rel="stylesheet" href="../lik-theme.css?v=lik2027v5">
 <script defer src="../lik-theme.js?v=lik2027v1"></script>
- <script defer src="../rejsy-morskie.js?v=lik2027v2"></script>
+ <script defer src="../rejsy-morskie.js?v=lik2027v3"></script>
 </head>
 <body class="inner inner-morskie">
  <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -109,26 +109,28 @@
             </select>
           </div>
 
-          <div class="b2b-field">
-            <label for="sea-region">Preferowany akwen</label>
-            <select id="sea-region" class="b2b-select">
-              <option value="baltyk" selected>Bałtyk · Bornholm, Szwecja, Zatoka Gdańska</option>
-              <option value="chorwacja">Chorwacja · Adriatyk, Dalmacja, Kornaty</option>
-              <option value="grecja">Grecja · Cyklady lub Morze Jońskie</option>
-              <option value="plywy">Wody pływowe · Morze Północne / Kanary</option>
-              <option value="dowolny">Dowolny — dopasuję się do terminu</option>
-            </select>
-          </div>
+          <div class="b2b-pair">
+            <div class="b2b-field">
+              <label for="sea-region">Preferowany akwen</label>
+              <select id="sea-region" class="b2b-select">
+                <option value="baltyk" selected>Bałtyk · Bornholm, Szwecja</option>
+                <option value="chorwacja">Chorwacja · Adriatyk, Kornaty</option>
+                <option value="grecja">Grecja · Cyklady / Jońskie</option>
+                <option value="plywy">Wody pływowe · Północne / Kanary</option>
+                <option value="dowolny">Dowolny — pod termin</option>
+              </select>
+            </div>
 
-          <div class="b2b-field">
-            <label for="sea-season">Preferowany termin</label>
-            <select id="sea-season" class="b2b-select">
-              <option value="wiosna" selected>Wiosna · kwiecień – czerwiec</option>
-              <option value="lato">Lato · lipiec – sierpień</option>
-              <option value="jesien">Jesień · wrzesień – październik</option>
-              <option value="zima">Poza sezonem · ciepłe morza (XI–III)</option>
-              <option value="elastyczny">Elastyczny termin — czekam na propozycje</option>
-            </select>
+            <div class="b2b-field">
+              <label for="sea-season">Preferowany termin</label>
+              <select id="sea-season" class="b2b-select">
+                <option value="wiosna" selected>Wiosna · IV – VI</option>
+                <option value="lato">Lato · VII – VIII</option>
+                <option value="jesien">Jesień · IX – X</option>
+                <option value="zima">Poza sezonem · XI – III</option>
+                <option value="elastyczny">Elastyczny termin</option>
+              </select>
+            </div>
           </div>
 
           <div class="b2b-field">
@@ -142,33 +144,44 @@
           <div class="b2b-field">
             <span class="b2b-field-title">Twój cel i doświadczenie</span>
             <div class="b2b-check-grid">
-              <label class="b2b-check-pill"><input id="sea-opt-jsm" type="checkbox" checked> Zbieram godziny do JSM</label>
-              <label class="b2b-check-pill"><input id="sea-opt-opinion" type="checkbox" checked> Potrzebuję opinii z rejsu</label>
+              <label class="b2b-check-pill"><input id="sea-opt-jsm" type="checkbox" checked> Godziny do JSM</label>
+              <label class="b2b-check-pill"><input id="sea-opt-opinion" type="checkbox" checked> Opinia z rejsu PZŻ</label>
               <label class="b2b-check-pill"><input id="sea-opt-first" type="checkbox"> Pierwszy rejs morski</label>
             </div>
           </div>
 
           <div class="b2b-field">
-            <label for="sea-note">Dodatkowe pytania lub konkretny tydzień (opcjonalnie)</label>
+            <label for="sea-note">Uwagi lub konkretny tydzień (opcjonalnie)</label>
             <input id="sea-note" class="b2b-input" type="text" maxlength="120" placeholder="Np. brakuje mi 90 h do egzaminu, wolne terminy w czerwcu">
           </div>
         </div>
 
         <div class="b2b-result-box" aria-live="polite">
-          <p class="b2b-res-eyebrow">Profil wybranego rejsu</p>
-          <p class="b2b-res-big" id="sea-profile-big">7–14 dni · ok. 80–160 h stażu</p>
-          <div class="b2b-res-rows" id="sea-res-rows"></div>
-          <label class="b2b-res-eyebrow" for="sea-sms-text" style="margin-top:4px;">Gotowe zapytanie (wyślij SMS lub e-mail)</label>
-          <textarea id="sea-sms-text" class="b2b-sms-preview" rows="5"></textarea>
-          <div class="b2b-res-actions">
-            <div class="lk-split-cta lk-split-pill" role="group" aria-label="Wyślij zapytanie przez SMS lub e-mail">
-              <a id="sea-sms-link" class="lk-split-half lk-split-sms" href="sms:+48668477351"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg> Wyślij SMS</a>
-              <a id="sea-mail-link" class="lk-split-half lk-split-mail" href="mailto:biuro@lik-czarter.pl"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg> Wyślij e-mail</a>
-            </div>
-            <button id="sea-copy-btn" class="b2b-btn b2b-btn-glass" type="button">Kopiuj treść zapytania</button>
+          <div>
+            <p class="b2b-res-eyebrow">Profil wybranego rejsu</p>
+            <p class="b2b-res-big" id="sea-profile-big">7–14 dni · ok. 80–160 h stażu</p>
           </div>
-          <p style="font-size:.86rem;color:#95f6e6;margin:0;">Wolisz porozmawiać od razu? Zadzwoń: <a href="tel:+48668477351" style="color:#ffda85;font-weight:800;text-decoration:underline;">+48 668 477 351</a></p>
-          <p id="sea-copy-status" class="b2b-status-msg" role="status"></p>
+          <div class="b2b-res-rows" id="sea-res-rows"></div>
+          <details class="b2b-draft-box">
+            <summary>Podgląd i edycja wiadomości</summary>
+            <div class="b2b-draft-inner">
+              <textarea id="sea-sms-text" class="b2b-sms-preview" rows="5" aria-label="Treść zapytania SMS lub e-mail"></textarea>
+            </div>
+          </details>
+          <div class="b2b-res-foot">
+            <div class="b2b-res-actions">
+              <div class="lk-split-cta lk-split-pill" role="group" aria-label="Wyślij zapytanie przez SMS lub e-mail">
+                <a id="sea-sms-link" class="lk-split-half lk-split-sms" href="sms:+48668477351"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg> Wyślij SMS</a>
+                <a id="sea-mail-link" class="lk-split-half lk-split-mail" href="mailto:biuro@lik-czarter.pl"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg> Wyślij e-mail</a>
+              </div>
+            </div>
+            <div class="b2b-util-bar">
+              <a href="tel:+48668477351">Tel. +48 668 477 351</a>
+              <button id="sea-copy-btn" class="b2b-util-copy" type="button">Kopiuj treść</button>
+              <a class="b2b-util-rodo" href="../polityka-prywatnosci/">RODO</a>
+            </div>
+            <p id="sea-copy-status" class="b2b-status-msg" role="status"></p>
+          </div>
         </div>
       </div>
     </div>
@@ -468,7 +481,7 @@
    <label>Dodatkowe pytania <small>(opcjonalnie)</small><textarea name="extra" rows="2" maxlength="400" placeholder="Np. czy w tym terminie można zabrać psa?"></textarea></label>
    <p class="error" role="alert"></p>
    <div class="lk-split-cta" role="group" aria-label="Przygotuj zapytanie przez SMS lub e-mail"><button type="submit" name="channel" value="sms" class="lk-split-half lk-split-sms"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Przygotuj SMS</button><button type="submit" name="channel" value="mail" class="lk-split-half lk-split-mail"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg>Wyślij e-mail</button></div>
-  <p class="lk-rodo-note">Bez automatycznej wysyłki — otworzysz swój SMS lub e-mail. <a href="../polityka-prywatnosci/">RODO i prywatność</a></p>
+  <p class="lk-rodo-note">Otworzysz swój SMS lub e-mail · <a href="../polityka-prywatnosci/">RODO</a></p>
   </form>
   <div id="draft" hidden>
    <label>Odbiorca <strong>LIK Czarter · 668 477 351 · biuro@lik-czarter.pl</strong><textarea id="letter" rows="6" readonly></textarea></label>

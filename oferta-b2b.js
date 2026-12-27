@@ -64,10 +64,9 @@
 
       if (revRows) {
         revRows.innerHTML =
-          `<div><span>Klasa jednostki</span><strong>${bClass.options[bClass.selectedIndex].text.split(/[·(]/)[0].trim()}</strong></div>` +
-          `<div><span>Szacowana liczba dób w sezonie</span><strong>${w * 7} dób (V–IX)</strong></div>` +
-          `<div><span>Średnia stawka tygodniowa</span><strong>${fmt(cfg.low)} – ${fmt(cfg.high)}</strong></div>` +
-          `<div><span>Port bazowy i wydania</span><strong>Yacht Port Piękna Góra 4C</strong></div>`;
+          `<div><span>Doby w sezonie</span><strong>${w * 7} dób (V–IX)</strong></div>` +
+          `<div><span>Stawka tygodniowa</span><strong>${fmt(cfg.low)} – ${fmt(cfg.high)}</strong></div>` +
+          `<div><span>Port wydań</span><strong>Yacht Port Piękna Góra 4C</strong></div>`;
       }
 
       const customModel = (modelInput && modelInput.value.trim()) || cfg.label;
@@ -167,10 +166,8 @@
 
       if (resRows) {
         resRows.innerHTML =
-          `<div><span>Wybrane nośniki (${activeKeys.length}/5)</span><strong>${activeKeys.length ? activeKeys.map(k => ZONES[k].name.split(' ')[0]).join(', ') : 'brak'}</strong></div>` +
-          `<div><span>Skala ekspozycji</span><strong>${state.yachts} szt. · ${totalDays} dni na wodzie</strong></div>` +
-          `<div><span>Zasięg geograficzny</span><strong>Giżycko · Mamry · Mikołajki · Śniardwy</strong></div>` +
-          `<div><span>Obsługa od A do Z</span><strong>Projekt, montaż i zdjęcia z wody</strong></div>`;
+          `<div><span>Nośniki (${activeKeys.length}/5)</span><strong>${activeKeys.length ? activeKeys.map(k => ZONES[k].name.split(' ')[0]).join(', ') : 'brak'}</strong></div>` +
+          `<div><span>Skala ekspozycji</span><strong>${state.yachts} szt. · ${totalDays} dni · WJM</strong></div>`;
       }
 
       const activeNames = activeKeys.map(k => ZONES[k].name).join(', ') || 'do ustalenia';

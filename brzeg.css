@@ -1835,6 +1835,9 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
 .b2b-result-box .lk-rodo-note{color:rgba(218,240,245,.78);margin-top:2px}
 .b2b-result-box .lk-rodo-note a{color:#ffdc88}
 .plan-contact .lk-rodo-note{margin-top:2px;font-size:.78rem}
+.camp-box select,.camp-box select::picker(select){appearance:base-select}
+.camp-box select{display:inline-flex;align-items:center;justify-content:space-between;padding-inline:14px}
+.camp-box select::picker-icon{margin-inline-start:auto;color:var(--water)}
 
 .rodo-hero{background:linear-gradient(112deg,#e5f4f2,#f8f6e8);padding-block:clamp(42px,5.2vw,84px)}
 .rodo-hero h1{color:var(--pine);font:500 clamp(2.4rem,4.6vw,4.5rem)/1.03 Display,Georgia,serif;letter-spacing:-.045em;margin:10px 0 14px}

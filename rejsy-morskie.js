@@ -82,11 +82,9 @@
 
     bigEl.textContent = profile.headline;
     rowsEl.innerHTML =
-      `<div><span>Rodzaj rejsu</span><strong>${profile.label}</strong></div>` +
-      `<div><span>Wybrany akwen</span><strong>${region}</strong></div>` +
-      `<div><span>Liczba miejsc</span><strong>${pluralPeople(crew)}</strong></div>` +
       `<div><span>Jednostka</span><strong>${profile.yacht}</strong></div>` +
-      `<div><span>Dokumenty / praktyka</span><strong>${profile.hours}</strong></div>`;
+      `<div><span>Dokumenty</span><strong>${profile.hours}</strong></div>` +
+      `<div><span>Załoga</span><strong>${pluralPeople(crew)}</strong></div>`;
 
     const lines = [
       'Dzień dobry, pytam o wolne terminy na rejs morski / stażowy w LIK Czarter.',

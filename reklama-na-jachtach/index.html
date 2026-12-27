@@ -27,14 +27,14 @@
  <link rel="alternate icon" type="image/webp" href="../assets/logo-lik.webp?v=lik2027v4">
  <link rel="preload" href="../assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
  <link rel="stylesheet" href="../port.css?v=lik2027v4">
- <link rel="stylesheet" href="../brzeg.css?v=lik2027v23">
- <link rel="stylesheet" href="../oferta-b2b.css?v=lik2027v8">
+ <link rel="stylesheet" href="../brzeg.css?v=lik2027v24">
+ <link rel="stylesheet" href="../oferta-b2b.css?v=lik2027v9">
  <script defer src="../port.js?v=lik2027v12"></script>
  <script defer src="../brzeg.js?v=lik2027v16"></script>
 <script defer src="../lik-translate.js?v=lik2027v2"></script>
 <link rel="stylesheet" href="../lik-theme.css?v=lik2027v5">
 <script defer src="../lik-theme.js?v=lik2027v1"></script>
- <script defer src="../oferta-b2b.js?v=lik2027v5"></script>
+ <script defer src="../oferta-b2b.js?v=lik2027v6"></script>
 </head>
 <body class="inner inner-reklama">
  <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -97,7 +97,7 @@
         <p class="b2b-sub">Wpisz nazwę swojej firmy, wybierz kolor marki i kliknij strefy bezpośrednio na jachcie lub poniżej. System na żywo zaktualizuje podgląd, orientacyjny zasięg i gotowy brief do wyceny.</p>
       </div>
 
-      <div class="b2b-studio-shell">
+      <div class="b2b-studio-shell is-ad-stage">
         <div class="ad-stage-card">
           <div class="ad-stage-top">
             <span>Kliknij dowolny element jachtu, aby włączyć lub wyłączyć nośnik</span>
@@ -236,50 +236,66 @@
         </div>
 
         <div class="b2b-ctrl-col">
-          <div class="b2b-field">
-            <label for="ad-brand-name">Nazwa Twojej marki / firmy (na podglądzie)</label>
-            <input id="ad-brand-name" class="b2b-input" type="text" maxlength="18" value="TWOJA MARKA" placeholder="Wpisz nazwę firmy">
-          </div>
+          <div class="b2b-pair">
+            <div class="b2b-field">
+              <label for="ad-brand-name">Nazwa marki (na podglądzie)</label>
+              <input id="ad-brand-name" class="b2b-input" type="text" maxlength="18" value="TWOJA MARKA" placeholder="Wpisz nazwę firmy">
+            </div>
 
-          <div class="b2b-field">
-            <span class="b2b-field-title">Kolor akcentu marki</span>
-            <div class="b2b-swatches" role="group" aria-label="Wybierz kolor brandingu">
-              <button type="button" class="b2b-swatch" data-ad-color="#df8816" aria-pressed="true" aria-label="Bursztynowy złoty" style="background:#df8816;"></button>
-              <button type="button" class="b2b-swatch" data-ad-color="#0b3c52" aria-pressed="false" aria-label="Głęboki granat" style="background:#0b3c52;"></button>
-              <button type="button" class="b2b-swatch" data-ad-color="#d64531" aria-pressed="false" aria-label="Koralowa czerwień" style="background:#d64531;"></button>
-              <button type="button" class="b2b-swatch" data-ad-color="#0a8580" aria-pressed="false" aria-label="Mazurski turkus" style="background:#0a8580;"></button>
-              <button type="button" class="b2b-swatch" data-ad-color="#1e2730" aria-pressed="false" aria-label="Antracyt premium" style="background:#1e2730;"></button>
+            <div class="b2b-field">
+              <span class="b2b-field-title">Kolor akcentu</span>
+              <div class="b2b-swatches" role="group" aria-label="Wybierz kolor brandingu">
+                <button type="button" class="b2b-swatch" data-ad-color="#df8816" aria-pressed="true" aria-label="Bursztynowy złoty" style="background:#df8816;"></button>
+                <button type="button" class="b2b-swatch" data-ad-color="#0b3c52" aria-pressed="false" aria-label="Głęboki granat" style="background:#0b3c52;"></button>
+                <button type="button" class="b2b-swatch" data-ad-color="#d64531" aria-pressed="false" aria-label="Koralowa czerwień" style="background:#d64531;"></button>
+                <button type="button" class="b2b-swatch" data-ad-color="#0a8580" aria-pressed="false" aria-label="Mazurski turkus" style="background:#0a8580;"></button>
+                <button type="button" class="b2b-swatch" data-ad-color="#1e2730" aria-pressed="false" aria-label="Antracyt premium" style="background:#1e2730;"></button>
+              </div>
             </div>
           </div>
 
-          <div class="b2b-field">
-            <div class="b2b-range-row">
-              <label for="ad-fleet-count">Liczba obrandowanych jachtów</label>
-              <strong id="ad-fleet-out">3 jachty</strong>
+          <div class="b2b-pair">
+            <div class="b2b-field">
+              <div class="b2b-range-row">
+                <label for="ad-fleet-count">Liczba jachtów</label>
+                <strong id="ad-fleet-out">3 jachty</strong>
+              </div>
+              <input id="ad-fleet-count" class="b2b-range" type="range" min="1" max="18" step="1" value="3">
             </div>
-            <input id="ad-fleet-count" class="b2b-range" type="range" min="1" max="18" step="1" value="3">
-          </div>
 
-          <div class="b2b-field">
-            <label for="ad-seasons">Okres ekspozycji kampanii</label>
-            <select id="ad-seasons" class="b2b-select">
-              <option value="1" selected>1 sezon · maj – wrzesień</option>
-              <option value="2">2 sezony · ciągła obecność marki</option>
-              <option value="3">3 sezony · partner floty LIK</option>
-            </select>
+            <div class="b2b-field">
+              <label for="ad-seasons">Okres kampanii</label>
+              <select id="ad-seasons" class="b2b-select">
+                <option value="1" selected>1 sezon · V – IX</option>
+                <option value="2">2 sezony · ciągła obecność</option>
+                <option value="3">3 sezony · partner floty</option>
+              </select>
+            </div>
           </div>
 
           <div class="b2b-result-box" aria-live="polite">
-            <p class="b2b-res-eyebrow">Szacunkowy zasięg na wodzie i w portach</p>
-            <p class="b2b-res-big" id="ad-reach-big">ok. 78 tys. kontaktów</p>
-            <div class="b2b-res-rows" id="ad-res-rows"></div>
-            <label class="b2b-res-eyebrow" for="ad-sms-text" style="margin-top:4px;">Gotowe zapytanie (SMS lub e-mail)</label>
-            <textarea id="ad-sms-text" class="b2b-sms-preview" rows="4"></textarea>
-            <div class="b2b-res-actions">
-              <div class="lk-split-cta lk-split-pill" role="group" aria-label="Wyślij zapytanie SMS lub e-mail"><a id="ad-sms-link" class="lk-split-half lk-split-sms" href="sms:+48668477351"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Wyślij SMS</a><a id="ad-mail-link" class="lk-split-half lk-split-mail" href="mailto:biuro@lik-czarter.pl"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg>Wyślij e-mail</a></div>
-              <button id="ad-copy-btn" class="b2b-btn b2b-btn-glass" type="button">Kopiuj brief</button>
+            <div>
+              <p class="b2b-res-eyebrow">Szacunkowy zasięg na wodzie i w portach</p>
+              <p class="b2b-res-big" id="ad-reach-big">ok. 78 tys. kontaktów</p>
             </div>
-            <p id="ad-copy-status" class="b2b-status-msg" role="status"></p>
+            <div class="b2b-res-rows" id="ad-res-rows"></div>
+            <details class="b2b-draft-box">
+              <summary>Podgląd i edycja briefu</summary>
+              <div class="b2b-draft-inner">
+                <textarea id="ad-sms-text" class="b2b-sms-preview" rows="4" aria-label="Treść briefu SMS lub e-mail"></textarea>
+              </div>
+            </details>
+            <div class="b2b-res-foot">
+              <div class="b2b-res-actions">
+                <div class="lk-split-cta lk-split-pill" role="group" aria-label="Wyślij zapytanie SMS lub e-mail"><a id="ad-sms-link" class="lk-split-half lk-split-sms" href="sms:+48668477351"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Wyślij SMS</a><a id="ad-mail-link" class="lk-split-half lk-split-mail" href="mailto:biuro@lik-czarter.pl"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg>Wyślij e-mail</a></div>
+              </div>
+              <div class="b2b-util-bar">
+                <a href="tel:+48668477351">Tel. +48 668 477 351</a>
+                <button id="ad-copy-btn" class="b2b-util-copy" type="button">Kopiuj brief</button>
+                <a class="b2b-util-rodo" href="../polityka-prywatnosci/">RODO</a>
+              </div>
+              <p id="ad-copy-status" class="b2b-status-msg" role="status"></p>
+            </div>
           </div>
         </div>
       </div>
@@ -634,7 +650,7 @@
    <label>Dodatkowe pytania <small>(opcjonalnie)</small><textarea name="extra" rows="2" maxlength="400" placeholder="Np. czy w tym terminie można zabrać psa?"></textarea></label>
    <p class="error" role="alert"></p>
    <div class="lk-split-cta" role="group" aria-label="Przygotuj zapytanie przez SMS lub e-mail"><button type="submit" name="channel" value="sms" class="lk-split-half lk-split-sms"><svg class="lk-ico lk-ico-chat" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><path fill="url(#lk-sun)" d="M14 23q0-12 15-12t16 14q0 7-4.8 10.6L42 43l-10.4-3.8Q14 41 14 23Z"/><g class="lk-move"><path fill="url(#lk-sea)" d="M3 19.5Q3 6 20 6t17.5 13.5q0 13.5-19.5 13.5L6.5 39l2-8.8Q3 26.5 3 19.5Z"/><path fill="url(#lk-mint)" d="M3 17.5Q3 4 20 4t17.5 13.5q0 13.5-19.5 13.5L6.5 37l2-8.8Q3 24.5 3 17.5Z"/><path d="M12.5 17.5h.1m7.4 0h.1m7.4 0h.1" stroke="#fff" stroke-width="4.6" stroke-linecap="round"/></g></svg>Przygotuj SMS</button><button type="submit" name="channel" value="mail" class="lk-split-half lk-split-mail"><svg class="lk-ico lk-ico-mail" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><rect x="5" y="11" width="38" height="28" rx="6" fill="url(#lk-sea)"/><rect x="4" y="9" width="38" height="28" rx="6" fill="url(#lk-shell)"/><path fill="url(#lk-mint)" d="M6 12.5 23 25l17-12.5a5 5 0 0 0-3.5-3.5h-27A5 5 0 0 0 6 12.5Z"/><path fill="none" stroke="url(#lk-sea)" stroke-width="2.4" stroke-linejoin="round" d="m6 13 17 12.5L40 13"/><circle cx="38" cy="11" r="6" fill="url(#lk-sun)"/></g></svg>Wyślij e-mail</button></div>
-  <p class="lk-rodo-note">Bez automatycznej wysyłki — otworzysz swój SMS lub e-mail. <a href="../polityka-prywatnosci/">RODO i prywatność</a></p>
+  <p class="lk-rodo-note">Otworzysz swój SMS lub e-mail · <a href="../polityka-prywatnosci/">RODO</a></p>
   </form>
   <div id="draft" hidden>
    <label>Odbiorca <strong>LIK Czarter · 668 477 351 · biuro@lik-czarter.pl</strong><textarea id="letter" rows="6" readonly></textarea></label>
