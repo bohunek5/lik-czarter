@@ -321,11 +321,46 @@
 .ij #offer-search.ij-glass-bar .ij-reset-btn{background:transparent;color:#fff;border:1px solid #ffffff73;font-weight:600;box-shadow:none}
 .ij #offer-search.ij-glass-bar .ij-reset-btn:hover{background:#ffffff24}
 
-/* Karty w katalogu: skrót opłat (kaucja, sprzątanie, WC) */
-.ij-costs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed #d5e5e5}
-.ij-costs span{display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;background:#eef7f6;color:#0c4d55;font-size:.8rem;font-weight:630;line-height:1.25;font-variant-numeric:tabular-nums}
-.ij-costs span.is-wc{background:#fff4d8;color:#6c4308}
-.ij-costs span.is-wc-incl{background:#e3f6ee;color:#0c583c}
+/* Karty w katalogu: czysty układ z nazwą pod zdjęciem, parametrami pośrodku, kosztami nad stopką i 3 akcjami w 1 rzędzie (Modern Web Guidance: container-type) */
+.fc.ij .ij-card{container-type:inline-size;display:flex;flex-direction:column}
+.fc.ij .ij-card>a{display:flex;flex-direction:column;flex:1;border-radius:18px 18px 0 0}
+.fc.ij .ij-body{display:flex;flex-direction:column;flex:1;padding:12px clamp(14px,1.35vw,20px) 14px;gap:11px}
+.fc.ij .ij-name{margin:0;align-items:baseline;gap:8px}
+.fc.ij .ij-name h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0;font-size:clamp(1.36rem,1.8vw,1.9rem);font-weight:660;line-height:1.12;letter-spacing:-.035em}
+.fc.ij .ij-boat-name{font-size:.58em;font-weight:650;letter-spacing:.01em;color:#0e6469;background:#e4f6f4;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.fc.ij .ij-name>span{color:var(--muted);font-weight:600;font-size:.94rem;flex:none}
+.fc.ij .ij-data{display:flex;flex-wrap:wrap;align-items:center;font-size:.92rem;line-height:1.38;color:#3d5d67;font-weight:520;gap:4px 0;margin:0}
+.fc.ij .ij-costs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:11px;border-top:1px dashed #d3e5e5}
+.fc.ij .ij-costs span{display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;background:#eef7f6;color:#0c4d55;font-size:.79rem;font-weight:640;line-height:1.25;font-variant-numeric:tabular-nums}
+.fc.ij .ij-costs span.is-wc{background:#fff4d8;color:#6c4308}
+.fc.ij .ij-costs span.is-wc-incl{background:#e3f6ee;color:#0c583c}
+
+/* Dolny pasek akcji karty: [Termin] [Szczegóły →] [Porównaj] w jednym równym rzędzie */
+.fc.ij .ij-card .fc-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px clamp(12px,1.2vw,18px);border-top:1px solid #e0eceb;margin-top:0}
+.fc.ij .ij-card .fc-tools .fc-date,
+.fc.ij .ij-card .fc-tools .fc-compare{padding:4px 12px;border-radius:12px;font-size:.89rem;white-space:nowrap}
+.fc.ij .ij-card .fc-tools .fc-details{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:4px 10px;border-radius:10px;font-size:.9rem;font-weight:680;color:var(--sea);white-space:nowrap;margin-inline:auto;transition:background-color .18s ease,color .18s ease}
+.fc.ij .ij-card .fc-tools .fc-details svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
+.fc.ij .ij-card .fc-tools .fc-details:is(:hover,:focus-visible){background:#e9f6f5;color:#074b52;text-decoration:none}
+.fc.ij .ij-card .fc-tools .fc-details:is(:hover,:focus-visible) svg{transform:translateX(4px)}
+@container (max-width:345px){
+ .fc.ij .ij-body{padding:11px 13px 12px;gap:9px}
+ .fc.ij .ij-card .fc-tools{padding:9px 10px;gap:4px}
+ .fc.ij .ij-card .fc-tools .fc-date,
+ .fc.ij .ij-card .fc-tools .fc-compare{padding:4px 9px;font-size:.82rem;gap:5px}
+ .fc.ij .ij-card .fc-tools .fc-details{padding:4px 7px;font-size:.83rem;gap:4px}
+ .fc.ij .ij-card .fc-tools .lk-ico{width:17px;height:17px}
+ .fc.ij .ij-costs span{font-size:.75rem;padding:3px 7px}
+}
+
+/* Galeria wielu zdjęć na stronach konkretnych ofert (.ij-boat .gallery) */
+.ij-boat .gallery{position:static}
+.ij-boat .gallery .stage{aspect-ratio:1000/660;border-radius:18px;box-shadow:0 12px 30px #06384410}
+.ij-boat .gallery .fc-caption{margin-top:10px;font-size:.88rem}
+.ij-boat .gallery .thumbs{display:flex;gap:8px;overflow-x:auto;padding:5px 4px;margin:8px -4px 0;scroll-snap-type:x proximity;scrollbar-width:thin}
+.ij-boat .gallery .thumbs button{width:92px;flex:0 0 92px;aspect-ratio:1.5;border-radius:9px;scroll-snap-align:start;padding:0;border:0;overflow:hidden}
+.fc .thumbs{scroll-snap-type:x proximity;scrollbar-width:thin}
+.fc .thumbs button{scroll-snap-align:start}
 
 /* Strona oferty: pasek kluczowych kosztów w pierwszym widoku */
 .ij-cost-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:10px;border-radius:14px;background:#f0f9f8;border:1px solid #cde4e2}

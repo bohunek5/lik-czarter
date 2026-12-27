@@ -513,4 +513,4 @@ if(offerRoot){
  $('main.fc').addEventListener('tripchange',updateOffers);
 }
 if($('.rose'))compass();
-if($('.product'))gallery();
+if($('#zoom')&&$('[data-show]'))gallery();

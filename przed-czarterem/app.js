@@ -286,7 +286,7 @@
       if (boat) {
         return `Dla ${boat.model} (nr ${boat.id}): kaucja zwrotna ${boat.deposit} zł + obowiązkowe sprzątanie ${boat.cleaning} zł.`;
       }
-      return 'Kaucja zwrotna: 1 000 zł (mniejsze jachty do 26 stóp), 1 500 zł (Antila 27) lub 2 000 zł (Antila 30 / Maxus 33.1 RS) + obowiązkowe sprzątanie 150–200 zł.';
+      return 'Kaucja zwrotna: 1 000 zł (mniejsze jachty do 26 stóp), 1 500 zł (Antila 27) lub 3 000 zł (Antila 30 / Maxus 33.1 RS) + obowiązkowe sprzątanie 150–200 zł.';
     }
     if (item.tipDynamic === 'wc') {
       if (boat && boat.wcType === 'marine') {
