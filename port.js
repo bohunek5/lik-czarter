@@ -33,7 +33,7 @@ const state={
 function query(list=false){
  const q=new URLSearchParams();
  const opt=modelOption(state.model);
- const model=list?(opt&&!opt.hasAttribute('data-catalog')?opt.text:''):state.model;
+ const model=list?(opt&&!opt.hasAttribute('data-catalog')?opt.text.split(' · ')[0]:''):state.model;
  for(const [k,v] of Object.entries({od:state.from,do:state.to,osoby:state.crew,model,oferta:list?'':state.offer,typ:state.filter==='all'||list?'':state.filter})){
    if(v)q.set(k,v);
  }
@@ -56,7 +56,7 @@ function syncLinks(){
    if(/\/oferty-jachtow\/\d+\.html$/.test(u.pathname)){
     u.searchParams.delete('oferta');u.searchParams.delete('model');
    }
-   if(u.pathname.endsWith('/jachty-zaglowe/')&&state.model&&!numbered(state.offer)&&!all('a[data-boat-link]').some(a=>slugify(a.textContent)===state.model))u.searchParams.delete('model');
+   if(u.pathname.endsWith('/jachty-zaglowe/')&&state.model&&!numbered(state.offer)&&!all('a[data-boat-link]').some(a=>(a.dataset.boatSlug||slugify(a.textContent))===state.model))u.searchParams.delete('model');
   }
   if(a.href!==u.href)a.href=u.href;
  });

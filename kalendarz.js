@@ -109,7 +109,8 @@
     boat.replaceChildren(new Option(matching.length ? 'Dowolny jacht' : 'Do ustalenia', ''));
     for (const o of matching) {
       const d = o.dataset;
-      const title = model.value ? 'Nr ' + o.value + ' · ' + d.year + ' · ' + d.max + ' os.' : o.text;
+      const proper = fleet?.OFFERS?.[o.value]?.proper;
+      const title = model.value ? 'Nr ' + o.value + (proper ? ' · ' + proper : '') + ' · ' + d.year + ' · ' + d.max + ' os.' : o.text;
       boat.add(new Option(title, o.value));
     }
     boat.value = id || (matching.length === 1 ? matching[0].value : '');
@@ -141,7 +142,7 @@
       if (a.pathname.endsWith('/interjacht.html')) {
         linkData.delete('oferta');
         if (boat.disabled) linkData.delete('model');
-        else if (model.value) linkData.set('model', model.selectedOptions[0].text);
+        else if (model.value) linkData.set('model', model.selectedOptions[0].text.split(' · ')[0]);
       }
       a.search = linkData.toString();
     }
@@ -216,7 +217,7 @@
           ${pillHtml}
         </a>
         <div class="pa-body">
-          <div class="pa-top"><h3>${o.name}</h3><span>Nr ${o.id} · ${o.year}</span></div>
+          <div class="pa-top"><h3>${o.name}${o.proper ? ` <span class="ij-boat-name">${o.proper}</span>` : ''}</h3><span>Nr ${o.id} · ${o.year}</span></div>
           <p class="pa-specs">${o.crew} os. · koje ${o.berths} · ${o.length} · ${o.hp}</p>
           <div class="pa-foot">
             ${priceHtml}
@@ -276,7 +277,8 @@
       const img = link.querySelector('img');
       const path = '../oferty-jachtow/' + option.value + '.jpg';
       if (img.getAttribute('src') !== path) img.src = path;
-      link.querySelector('strong').textContent = model.selectedOptions[0].text + ' · ' + option.value;
+      const offerObj = fleet?.OFFERS?.[option.value];
+      link.querySelector('strong').textContent = (offerObj ? offerObj.name + (offerObj.proper ? ' · ' + offerObj.proper : '') : model.selectedOptions[0].text) + ' · ' + option.value;
       get('specs').textContent = [d.length, d.max + ' os.', 'koje ' + d.berths].join(' · ');
       get('port').textContent = d.port;
       get('hours').textContent = 'Odbiór ' + d.start + ' · Zwrot ' + d.end;

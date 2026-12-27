@@ -308,7 +308,7 @@
   const mouse = matchMedia('(min-width:961px) and (hover:hover) and (pointer:fine)');
   const hasPopover = typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function';
 
-  // Przebudowa kart modeli w dropdownie na salonowe kafle bez zmiany textContent (kompatybilne ze slugify w port.js).
+  // Przebudowa kart modeli w dropdownie na salonowe kafle bez zmiany dopasowania slug w port.js.
   const boatSpecs = {
     'antila-30': '9,45 m · do 10 os.',
     'antila-27-familii': '8,24 m · do 10 os.',
@@ -320,12 +320,25 @@
     'phobos-24-5': '7,45 m · do 8 os.',
     'solina-22': '6,75 m · do 4 os.'
   };
+  const boatProperNames = {
+    'aquantic-25t': 'Asteria',
+    'phobos-25ex': 'Aptis',
+    'phobos-24-5': 'Ampera'
+  };
   if (models) {
     models.querySelectorAll('a[data-boat-link]').forEach(link => {
       if (link.querySelector('.lk-boat-media')) return;
       const img = link.querySelector('img');
-      const title = link.textContent.trim();
-      const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      const existingBadge = link.querySelector('.ij-boat-name');
+      const modelTitle = [...link.childNodes]
+        .filter(n => n.nodeType === 3)
+        .map(n => n.textContent)
+        .join('')
+        .trim() || link.textContent.trim();
+      const rawSlug = (link.dataset.boatSlug || modelTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''));
+      const slug = rawSlug === 'aquatic-25t' ? 'aquantic-25t' : rawSlug;
+      link.dataset.boatSlug = slug;
+      const proper = existingBadge ? existingBadge.textContent.trim() : (boatProperNames[slug] || '');
       const media = document.createElement('span');
       media.className = 'lk-boat-media';
       if (img) {
@@ -337,7 +350,13 @@
       body.className = 'lk-boat-body';
       const name = document.createElement('span');
       name.className = 'lk-boat-name';
-      name.textContent = title;
+      name.append(document.createTextNode(modelTitle));
+      if (proper) {
+        const badge = document.createElement('span');
+        badge.className = 'ij-boat-name';
+        badge.textContent = proper;
+        name.append(' ', badge);
+      }
       const meta = document.createElement('span');
       meta.className = 'lk-boat-meta';
       meta.setAttribute('aria-hidden', 'true');

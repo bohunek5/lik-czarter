@@ -59,7 +59,7 @@
       const match = (!filters.model || filters.model === row.name)
         && Number(row.guests) >= Number(filters.crew || 0)
         && tags.every(tag => row.tags.split('|').includes(tag))
-        && normalize(row.name + ' ' + row.id).includes(normalize(filters.q || ''));
+        && normalize(row.name + ' ' + (row.proper || '') + ' ' + row.id).includes(normalize(filters.q || ''));
       card.hidden = !match;
       if (match) visible++;
     }
