@@ -1,66 +1,65 @@
 'use strict';
-// Dynamiczny cennik armatora na podstronie /cennik-czarter-jachtow-mazury/
-// Pokazuje tabelę stawek (MWG @container + sticky headers) wyłącznie gdy armator wprowadził ceny w LIK_FLEET.
+// Cennik ogólny całej floty (17 indywidualnych jednostek) na /cennik-czarter-jachtow-mazury/
+// Każda łódka ma własny wiersz z nazwą własną, numerem oferty, ceną "od" i stawkami w okresach sezonu.
 (() => {
   const fleet = window.LIK_FLEET;
   if (!fleet || !fleet.hasAnyRates) return;
-  const pln = new Intl.NumberFormat('pl-PL');
+  const fmtPln = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+  const pln = { format: fmtPln };
   const shortDate = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '';
 
   const pricedOffers = Object.values(fleet.OFFERS).filter(o => o.rates && o.rates.length);
   if (!pricedOffers.length) return;
 
-  // Zbierz unikalne przedziały dat posortowane chronologicznie
+  const periodsMeta = Array.isArray(fleet.PERIODS) ? fleet.PERIODS : [];
   const periodMap = new Map();
   for (const o of pricedOffers) {
     for (const [from, to] of o.rates) {
       const key = from + '..' + to;
-      if (!periodMap.has(key)) periodMap.set(key, { key, from, to });
+      if (!periodMap.has(key)) {
+        const meta = periodsMeta.find(p => p.from === from && p.to === to);
+        periodMap.set(key, { key, from, to, label: meta ? meta.label : '' });
+      }
     }
   }
   const periods = [...periodMap.values()].sort((a, b) => a.from.localeCompare(b.from) || a.to.localeCompare(b.to));
-
-  // Grupuj identyczne stawki tego samego modelu, jeśli wszystkie jednostki modelu mają ten sam cennik
-  const byModel = new Map();
-  for (const o of pricedOffers) {
-    const sig = JSON.stringify(o.rates);
-    const key = o.model + '|' + sig;
-    if (!byModel.has(key)) byModel.set(key, { name: o.name, model: o.model, offers: [o], rates: o.rates });
-    else byModel.get(key).offers.push(o);
-  }
-  const rows = [...byModel.values()];
 
   const mount = document.getElementById('live-rates-mount');
   if (mount) {
     const updatedLabel = fleet.UPDATED_AT
       ? 'Aktualizacja armatora: ' + fleet.UPDATED_AT.slice(0, 10).split('-').reverse().join('.')
-      : 'Aktualny cennik armatora';
+      : 'Sezon 2027 · Indywidualne cenniki 17 jednostek';
 
     const headCells = periods.map(p => {
       const m = Number(p.from.slice(5, 7));
-      const peak = m === 7 || m === 8 ? ' class="col-peak"' : '';
-      return `<th scope="col"${peak}>${shortDate(p.from)}–${shortDate(p.to)}<small>${p.from.slice(0, 4)}</small></th>`;
+      const peak = m === 7 || m === 8 || p.label === 'Boże Ciało' ? ' class="col-peak"' : '';
+      return `<th scope="col"${peak}>${p.label ? `<b>${p.label}</b><br>` : ''}${shortDate(p.from)}–${shortDate(p.to)}</th>`;
     }).join('');
 
-    const bodyRows = rows.map(row => {
-      const firstOffer = row.offers[0];
-      const href = row.offers.length === 1
-        ? `../oferty-jachtow/${firstOffer.id}.html`
-        : `../kalendarz/?model=${encodeURIComponent(row.model)}`;
-      const meta = row.offers.length === 1
-        ? `nr ${firstOffer.id} · ${firstOffer.year} · ${firstOffer.crew} os.`
-        : `${row.offers.length} jachty · do ${Math.max(...row.offers.map(x => x.crew))} os.`;
+    const bodyRows = pricedOffers.map(o => {
+      const bounds = fleet.rateBounds(o.id);
+      const href = `../oferty-jachtow/${o.id}.html`;
+      const calHref = `../kalendarz/?oferta=${o.id}`;
+      const properHtml = o.proper ? ` <span class="ij-boat-name notranslate" translate="no">${o.proper}</span>` : '';
+      const meta = `nr ${o.id} · ${o.year} · ${o.crew} os. · ${o.length}`;
 
       const cells = periods.map(p => {
-        const match = row.rates.find(([a, b]) => a === p.from && b === p.to)
-          || row.rates.find(([a, b]) => a <= p.from && p.to <= b);
+        const match = o.rates.find(([a, b]) => a === p.from && b === p.to)
+          || o.rates.find(([a, b]) => a <= p.from && p.to <= b);
         const m = Number(p.from.slice(5, 7));
-        const peak = m === 7 || m === 8 ? ' class="col-peak"' : '';
-        const lbl = `${shortDate(p.from)}–${shortDate(p.to)} (${p.from.slice(0, 4)})`;
+        const peak = m === 7 || m === 8 || p.label === 'Boże Ciało' ? ' class="col-peak"' : '';
+        const lbl = `${p.label ? p.label + ' ' : ''}${shortDate(p.from)}–${shortDate(p.to)}`;
         return `<td${peak} data-label="${lbl}">${match ? pln.format(match[2]) + ' zł' : '—'}</td>`;
       }).join('');
 
-      return `<tr><th scope="row"><a href="${href}">${row.name}</a><small>${meta}</small></th>${cells}</tr>`;
+      return `<tr>
+        <th scope="row">
+          <a href="${href}">${o.name}${properHtml}</a>
+          <small>${meta} · <a class="c27-cal-link" href="${calHref}">Kalendarz →</a></small>
+        </th>
+        <td class="col-from" data-label="Cena od"><strong>od ${bounds ? pln.format(bounds.min) : '—'} zł</strong></td>
+        ${cells}
+      </tr>`;
     }).join('');
 
     mount.hidden = false;
@@ -69,21 +68,28 @@
         <div class="c27-head">
           <div>
             <p class="eyebrow">${updatedLabel}</p>
-            <h2 id="c27-live-title">Cennik czarterów <em>na żywo</em></h2>
+            <h2 id="c27-live-title">Cennik ogólny floty <em>2027</em></h2>
           </div>
-          <p class="c27-note">Ceny za dobę w złotych, wprowadzone bezpośrednio przez armatora. Dokładny koszt rejsu policzysz też po wyborze dat w formularzu poniżej lub w <a href="../kalendarz/">kalendarzu floty</a>.</p>
+          <p class="c27-note">Ceny za dobę (PLN) dla każdej z 17 jednostek z osobna — <strong>każda łódka ma własny cennik i indywidualny kalendarz rezerwacji</strong>. Kliknij wybrany jacht, aby zobaczyć jego szczegóły i terminy. Ostateczną wycenę potwierdza armator.</p>
         </div>
         <div tabindex="0" role="region" aria-labelledby="c27-live-title" class="table-wrapper">
           <table class="rate-table">
-            <thead><tr><th scope="col">Jacht</th>${headCells}</tr></thead>
+            <thead><tr><th scope="col">Jacht · nazwa · nr</th><th scope="col">Cena od</th>${headCells}</tr></thead>
             <tbody>${bodyRows}</tbody>
           </table>
+        </div>
+        <div class="c27-fees-bar">
+          <span><strong>Kaucja zwrotna:</strong> 1 000 zł (do 26 stóp) · 1 500 zł (Antila 27) · 3 000 zł (Antila 30, Maxus 33.1 RS)</span>
+          <span><strong>Sprzątanie końcowe:</strong> 150 zł / 200 zł (oblig.)</span>
+          <span><strong>Toaleta chemiczna:</strong> opcjonalnie 50 zł (WC stacjonarne na Antili 30 w cenie)</span>
+          <span><strong>W cenie:</strong> 5 l paliwa, gaz, ubezpieczenie, port bazowy Piękna Góra 4C</span>
         </div>
       </div>`;
     const tbl = mount.querySelector('table.rate-table');
     if (tbl) {
+      tbl.style.setProperty('--label-2', '"Cena od"');
       periods.forEach((p, idx) => {
-        tbl.style.setProperty(`--label-${idx + 2}`, `"${shortDate(p.from)}–${shortDate(p.to)} (${p.from.slice(0, 4)})"`);
+        tbl.style.setProperty(`--label-${idx + 3}`, `"${p.label ? p.label + ' ' : ''}${shortDate(p.from)}–${shortDate(p.to)}"`);
       });
     }
   }

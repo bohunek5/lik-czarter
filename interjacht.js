@@ -101,20 +101,47 @@
   if (resetAll) resetAll.onclick = () => { form.reset(); form.elements.q?.focus(); };
   apply(false);
 
-  // Wybór dat na karcie katalogu.
+  // Indywidualny kalendarz i ceny "od" każdej łódki na karcie katalogu (bez mieszania rezerwacji).
   if (!fleet) return;
+  const pln = new Intl.NumberFormat('pl-PL');
+
+  // Wstaw stawkę "od XXX zł/doba" po prawej stronie nagłówka każdej karty na podstawie indywidualnego cennika łódki
+  cards.forEach(card => {
+    const id = card.dataset.id;
+    const bounds = fleet.rateBounds(id);
+    if (!bounds) return;
+    const nameRow = card.querySelector('.ij-name');
+    if (!nameRow || nameRow.querySelector('.ij-price-from')) return;
+    const yearEl = nameRow.querySelector(':scope > span');
+    const rightWrap = document.createElement('div');
+    rightWrap.className = 'ij-name-right';
+    const priceEl = document.createElement('strong');
+    priceEl.className = 'ij-price-from';
+    priceEl.innerHTML = `od ${pln.format(bounds.min)} zł<small>/doba</small>`;
+    if (yearEl) {
+      yearEl.replaceWith(rightWrap);
+      rightWrap.append(priceEl, yearEl);
+    } else {
+      rightWrap.append(priceEl);
+      nameRow.append(rightWrap);
+    }
+  });
 
   function buildCardCalendar(card) {
     const id = card.dataset.id;
     const offer = fleet.OFFERS[id];
     if (!offer) return null;
+    const hasBoatBooked = !!(fleet.hasAnyBooked || (offer.booked && offer.booked.length));
+    const hasBoatRates = !!(offer.rates && offer.rates.length);
 
     const panel = document.createElement('div');
     panel.className = 'ij-cal-panel';
-    panel.setAttribute('aria-label', 'Wybierz daty czarteru ' + offer.name + ' nr ' + id);
+    const boatTitle = offer.proper ? `${offer.name} · ${offer.proper}` : offer.name;
+    panel.setAttribute('aria-label', 'Indywidualny kalendarz: ' + boatTitle + ' nr ' + id);
 
     let pickFrom = valid(qFrom) ? qFrom : '';
     let pickTo = hasRange ? qTo : '';
+    let warnMsg = '';
     const currentMonth = +today.slice(5, 7);
     let year = pickFrom ? +pickFrom.slice(0, 4) : +today.slice(0, 4) + (currentMonth >= 10 ? 1 : 0);
     let month = pickFrom ? +pickFrom.slice(5, 7) : currentMonth >= 10 || currentMonth < 4 ? 5 : currentMonth;
@@ -203,8 +230,27 @@
         if (d === 1) btn.style.gridColumnStart = String(startCol);
         const wd = (new Date(isoDate + 'T12:00:00Z').getUTCDay() + 6) % 7;
         if (wd === 5) btn.classList.add('sat');
-        btn.disabled = !valid(isoDate);
-        btn.setAttribute('aria-label', format(isoDate));
+        const isDayValid = valid(isoDate);
+        let disabled = !isDayValid;
+        let statusTxt = '';
+        if (isDayValid && hasBoatBooked) {
+          const st = fleet.dayStatus(id, isoDate);
+          if (st !== 'unknown') {
+            btn.classList.add('st-' + st);
+            if (st === 'busy') {
+              disabled = true;
+              statusTxt = ', zajęty';
+            } else if (st === 'turn-out') {
+              statusTxt = ', rotacja (odbiór wolny)';
+            } else if (st === 'turn-in') {
+              statusTxt = ', rotacja (zwrot wolny)';
+            } else {
+              statusTxt = ', wolny';
+            }
+          }
+        }
+        btn.disabled = disabled;
+        btn.setAttribute('aria-label', format(isoDate) + statusTxt);
         btn.setAttribute('aria-pressed', String(isoDate === pickFrom || isoDate === pickTo));
 
         if (pickFrom && isoDate === pickFrom) btn.classList.add('sel-start');
@@ -212,10 +258,24 @@
         if (pickFrom && pickTo && isoDate > pickFrom && isoDate < pickTo) btn.classList.add('sel-mid');
 
         btn.onclick = () => {
+          warnMsg = '';
           if (!pickFrom || pickTo || isoDate <= pickFrom) {
+            if (hasBoatBooked) {
+              const st = fleet.dayStatus(id, isoDate);
+              if (st === 'busy' || st === 'turn-in') {
+                warnMsg = 'Ten dzień jest zajęty dla tej łódki. Wybierz inny odbiór.';
+                render();
+                return;
+              }
+            }
             pickFrom = isoDate;
             pickTo = '';
           } else {
+            if (hasBoatBooked && !fleet.rangeAvailable(id, pickFrom, isoDate)) {
+              warnMsg = 'Termin zahacza o rezerwację tej łódki. Wybierz wolny przedział.';
+              render();
+              return;
+            }
             pickTo = isoDate;
           }
           render();
@@ -226,10 +286,19 @@
 
       const foot = document.createElement('div');
       foot.className = 'ij-cal-foot';
+      if (warnMsg) {
+        const w = document.createElement('p');
+        w.className = 'ij-cal-warn';
+        w.textContent = warnMsg;
+        foot.append(w);
+      }
       if (pickFrom && pickTo) {
+        const est = hasBoatRates ? fleet.estimateCharter(id, pickFrom, pickTo) : null;
         const info = document.createElement('div');
         info.className = 'ij-cal-picked';
-        info.innerHTML = `<strong>${format(pickFrom)} – ${format(pickTo)}</strong> · O cenę i dostępność zapytaj telefonicznie lub SMS-em.`;
+        info.innerHTML = est
+          ? `<strong>${format(pickFrom)} – ${format(pickTo)}</strong> · ok. <strong>${pln.format(est.total)} zł</strong> (${est.nights} dób · śr. ${pln.format(est.avgRate)} zł/doba)`
+          : `<strong>${format(pickFrom)} – ${format(pickTo)}</strong> · Indywidualny kalendarz nr ${id}.`;
         const actions = document.createElement('div');
         actions.className = 'ij-cal-cta';
         const askBtn = document.createElement('button');
@@ -245,7 +314,11 @@
       } else {
         const leg = document.createElement('div');
         leg.className = 'ij-cal-legend';
-        leg.textContent = 'O cenę i dostępność zapytaj telefonicznie lub SMS-em.';
+        if (hasBoatBooked) {
+          leg.innerHTML = '<span><i class="dot-free"></i>Wolny</span><span><i class="dot-busy"></i>Zajęty</span><span><i class="dot-turn"></i>Rotacja</span>';
+        } else {
+          leg.textContent = `Indywidualny kalendarz: ${boatTitle} (nr ${id}).`;
+        }
         const fullLink = document.createElement('a');
         fullLink.className = 'ij-cal-full';
         fullLink.href = `kalendarz/?oferta=${id}` + (pickFrom ? `&od=${pickFrom}` : '');

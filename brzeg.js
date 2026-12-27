@@ -308,27 +308,34 @@
   const mouse = matchMedia('(min-width:961px) and (hover:hover) and (pointer:fine)');
   const hasPopover = typeof HTMLElement !== 'undefined' && typeof HTMLElement.prototype.showPopover === 'function';
 
-  // Przebudowa kart modeli w dropdownie na salonowe kafle bez zmiany dopasowania slug w port.js.
+  // Przebudowa kart wszystkich 12 modeli w dropdownie na salonowe kafle (bez cen w menu górnym).
   const boatSpecs = {
-    'antila-30': '9,45 m · do 10 os.',
-    'antila-27-familii': '8,24 m · do 10 os.',
-    'sedna-26': '7,65 m · do 7 os.',
+    'maxus-33-1-rs': '9,95 m · do 10 os.',
+    'antila-30': '8,85 m · do 10 os.',
+    'antila-27-familii': '8,24 m · do 10 os. · 4 szt.',
+    'antila-26cc': '7,80 m · do 8 os. · 2 szt.',
+    'sedna-26': '7,90 m · do 7 os.',
     'aquantic-25t': '7,49 m · do 8 os.',
     'phobos-25ex': '7,49 m · do 7 os.',
     'antila-24-4': '7,35 m · do 6 os.',
     'phobos-25': '7,49 m · do 8 os.',
     'phobos-24-5': '7,45 m · do 8 os.',
-    'solina-22': '6,75 m · do 4 os.'
+    'solina-22': '6,75 m · do 4 os.',
+    'phobos-21': '6,16 m · do 4 os. · 4 szt.'
   };
   const boatProperNames = {
+    'maxus-33-1-rs': 'Zacisze',
     'antila-30': 'Atena',
+    'antila-27-familii': '4 jachty',
+    'antila-26cc': 'Neon · Meon',
     'sedna-26': 'Ento',
     'aquantic-25t': 'Asteria',
     'phobos-25ex': 'Aptis',
     'antila-24-4': 'Selavi',
     'phobos-25': 'Nike',
     'phobos-24-5': 'Limoncello',
-    'solina-22': 'Hanka'
+    'solina-22': 'Hanka',
+    'phobos-21': '4 jachty'
   };
   if (models) {
     models.querySelectorAll('a[data-boat-link]').forEach(link => {
@@ -458,6 +465,68 @@
   new MutationObserver(()=>{
     if (!menu.classList.contains('expanded')) toggle.setAttribute('aria-label','Menu');
   }).observe(menu,{attributes:true,attributeFilter:['class']});
+
+  // Pływające menu górne (headroom): chowa się przy przewijaniu w dół, natychmiast wraca przy ruchu w górę.
+  if (header) {
+    let lastY = Math.max(0, window.scrollY || 0);
+    let ticking = false;
+    let accum = 0;
+
+    function isHeaderLockedOpen() {
+      const langMenu = document.getElementById('lk-lang-menu');
+      const langOpen = !!(langMenu && (langMenu.hasAttribute('popover') ? langMenu.matches(':popover-open') : !langMenu.hidden));
+      return menu.classList.contains('expanded')
+        || (models && !models.hidden)
+        || langOpen
+        || header.matches(':focus-within');
+    }
+
+    function updateFloatingHeader() {
+      ticking = false;
+      const y = Math.max(0, window.scrollY || 0);
+      const dy = y - lastY;
+      lastY = y;
+
+      const atTop = y <= 36;
+      const pastBar = y > Math.max(115, (header.offsetHeight || 100) + 16);
+
+      if (atTop) {
+        accum = 0;
+        header.classList.remove('is-head-floating', 'is-head-hidden');
+        syncFleetTop();
+        return;
+      }
+
+      header.classList.add('is-head-floating');
+
+      if (isHeaderLockedOpen()) {
+        accum = 0;
+        header.classList.remove('is-head-hidden');
+        syncFleetTop();
+        return;
+      }
+
+      if ((dy > 0 && accum < 0) || (dy < 0 && accum > 0)) accum = 0;
+      accum += dy;
+
+      if (pastBar && accum > 18) {
+        header.classList.add('is-head-hidden');
+        accum = 0;
+      } else if (accum < -6) {
+        header.classList.remove('is-head-hidden');
+        accum = 0;
+        syncFleetTop();
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateFloatingHeader);
+      }
+    }, { passive: true });
+    updateFloatingHeader();
+  }
 })();
 
 // Płynne wideo-tła podstron (rejs.mp4 · MWG lazy + IntersectionObserver + prefers-reduced-motion)

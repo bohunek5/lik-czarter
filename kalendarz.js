@@ -40,10 +40,8 @@
         '<span><i class="pl-sel"></i>Twój termin</span>';
     } else {
       legend.innerHTML =
-        '<span><i class="pl-free"></i>Dużo wolnych</span>' +
-        '<span><i class="pl-low"></i>Ostatnie wolne</span>' +
-        '<span><i class="pl-busy"></i>Brak wolnych</span>' +
-        '<span><i class="pl-sel"></i>Twój termin</span>';
+        '<span><i class="pl-sel"></i>Twój termin</span>' +
+        '<span class="pl-note-indiv">Każda łódka ma osobny kalendarz — wybierz konkretną jednostkę.</span>';
     }
   }
 
@@ -106,7 +104,7 @@
   function listBoats(id) {
     const matching = offers.filter(o => !model.value || o.dataset.model === model.value);
     boat.disabled = !matching.length;
-    boat.replaceChildren(new Option(matching.length ? 'Dowolny jacht' : 'Do ustalenia', ''));
+    boat.replaceChildren(new Option(matching.length ? 'Wybierz konkretną łódkę' : 'Do ustalenia', ''));
     for (const o of matching) {
       const d = o.dataset;
       const proper = fleet?.OFFERS?.[o.value]?.proper;
@@ -374,17 +372,6 @@
           } else {
             statusLabel = ', wolny';
           }
-        }
-      } else if (isValidDay && hasBooked && !boat.value && matchingIds.length) {
-        const sum = fleet.fleetDaySummary(date, matchingIds);
-        if (sum) {
-          const cls = sum.free === 0 ? 'fl-busy' : sum.free <= Math.min(3, Math.ceil(sum.total / 3)) ? 'fl-low' : 'fl-free';
-          b.classList.add(cls);
-          statusLabel = `, wolnych jachtów: ${sum.free} z ${sum.total}`;
-          const cap = document.createElement('em');
-          cap.className = 'day-cap';
-          cap.textContent = sum.free + '/' + sum.total;
-          b.append(document.createTextNode(String(i + 1)), cap);
         }
       }
 

@@ -325,8 +325,12 @@
 .fc.ij .ij-card{container-type:inline-size;display:flex;flex-direction:column}
 .fc.ij .ij-card>a{display:flex;flex-direction:column;flex:1;border-radius:18px 18px 0 0}
 .fc.ij .ij-body{display:flex;flex-direction:column;flex:1;padding:12px clamp(14px,1.35vw,20px) 14px;gap:11px}
-.fc.ij .ij-name{margin:0;align-items:baseline;gap:8px}
-.fc.ij .ij-name h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0;font-size:clamp(1.36rem,1.8vw,1.9rem);font-weight:660;line-height:1.12;letter-spacing:-.035em}
+.fc.ij .ij-name{margin:0;align-items:flex-start;gap:10px}
+.fc.ij .ij-name h2{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;font-size:clamp(1.32rem,1.72vw,1.82rem);font-weight:660;line-height:1.14;letter-spacing:-.035em;min-width:0}
+.fc.ij .ij-name-right{display:flex;flex-direction:column;align-items:flex-end;gap:2px;flex:none;text-align:right}
+.fc.ij .ij-price-from{display:inline-flex;align-items:baseline;gap:2px;padding:3px 9px;border-radius:8px;background:#fff1cc;color:#6c4308;font-size:.9rem;font-weight:780;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fc.ij .ij-price-from small{font-size:.76em;font-weight:620;opacity:.88}
+.fc.ij .ij-name-right>span{color:var(--muted);font-weight:600;font-size:.82rem;line-height:1.1}
 .fc.ij .ij-boat-name{font-size:.58em;font-weight:650;letter-spacing:.01em;color:#0e6469;background:#e4f6f4;padding:2px 8px;border-radius:999px;vertical-align:middle}
 .fc.ij .ij-name>span{color:var(--muted);font-weight:600;font-size:.94rem;flex:none}
 .fc.ij .ij-data{display:flex;flex-wrap:wrap;align-items:center;font-size:.92rem;line-height:1.38;color:#3d5d67;font-weight:520;gap:4px 0;margin:0}
@@ -430,5 +434,34 @@
  .ij-cost-item small{font-size:.75rem}
  .fc.ij .ij-info .fc-terms .ij-terms-grid>div{flex-direction:column;gap:2px}
  .fc.ij .ij-info .fc-terms .ij-terms-grid dd{text-align:left;max-width:100%}
- .ij-costs span{font-size:.76rem}
+.ij-costs span{font-size:.76rem}
+}
+
+/* Indywidualny cennik sezonowy na stronie konkretnego jachtu + pigułka ceny "od" */
+.oc-top h2{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.oc-from-badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:#fff1cc;color:#6c4308;font-family:DM,system-ui,sans-serif;font-size:.84rem;font-weight:760;letter-spacing:0;line-height:1.2}
+.oc-pl-lead{margin:0 0 14px!important;font-weight:450!important;font-size:.95rem;color:#274c57;line-height:1.55}
+.oc-pl-lead a{color:var(--sea);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.oc-pl-scroll{overflow-x:auto;border:1px solid #d4e6e5;border-radius:14px;background:#fff}
+.oc-pl-table{width:100%;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums;min-width:460px}
+.oc-pl-table th,.oc-pl-table td{padding:10px 14px;text-align:left;border-bottom:1px solid #e5f0ef}
+.oc-pl-table thead th{background:#eef8f7;color:#0b4b54;font-size:.8rem;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
+.oc-pl-table tbody tr:last-child th,.oc-pl-table tbody tr:last-child td{border-bottom:0}
+.oc-pl-table tbody th{font-weight:680;color:#092e39}
+.oc-pl-table tbody tr.is-peak{background:#fffaf0}
+.oc-pl-table tbody tr.is-peak th{color:#7a4804}
+.oc-pl-price{white-space:nowrap}
+.oc-pl-price strong{font-size:1.02rem;color:#092e39;white-space:nowrap}
+.oc-pl-price span{font-size:.82rem;color:#4a6b74;margin-left:2px}
+.oc-pl-mob-week{display:none;font-size:.74rem;font-weight:560;color:#476871;margin-top:2px}
+.oc-pl-week{color:#2f5560;font-weight:600;white-space:nowrap}
+.oc-pl-week small{font-weight:500;color:#5a7a82}
+.oc-pl-note{margin:12px 0 0!important;font-size:.87rem!important;font-weight:480!important;color:#41626b;line-height:1.5}
+@media(max-width:560px){
+ .oc-pl-table{min-width:0;font-size:.86rem}
+ .oc-pl-table th,.oc-pl-table td{padding:9px 10px}
+ .oc-pl-table th:nth-child(4),.oc-pl-table td:nth-child(4){display:none}
+ .oc-pl-price{text-align:right}
+ .oc-pl-table thead th:nth-child(3){text-align:right}
+ .oc-pl-mob-week{display:block}
 }

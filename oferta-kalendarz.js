@@ -27,6 +27,8 @@
     return name.charAt(0).toUpperCase() + name.slice(1);
   };
 
+  const offerObj = fleet.OFFERS[id];
+  const properTitle = offerObj.proper ? `${offerObj.name} · ${offerObj.proper}` : offerObj.name;
   const bounds = hasRates ? fleet.rateBounds(id) : null;
   const legendHtml = hasBooked
     ? `<div class="oc-legend" aria-label="Legenda terminów">
@@ -37,13 +39,11 @@
        </div>`
     : '';
   const noteText = bounds
-    ? `Stawki armatora: od ${pln.format(bounds.min)} zł/doba${bounds.max > bounds.min ? ' do ' + pln.format(bounds.max) + ' zł/doba' : ''}.`
-    : hasBooked
-      ? 'Dostępność aktualizowana przez armatora. Cenę potwierdzimy telefonicznie lub SMS-em.'
-      : 'Termin i cenę potwierdzimy telefonicznie lub SMS-em.';
+    ? `Indywidualny kalendarz jednostki ${properTitle} (nr ${id}). Stawki sezonowe: od ${pln.format(bounds.min)} zł/doba${bounds.max > bounds.min ? ' do ' + pln.format(bounds.max) + ' zł/doba' : ''}.`
+    : `Indywidualny kalendarz jednostki ${properTitle} (nr ${id}). Termin i cenę potwierdzimy telefonicznie lub SMS-em.`;
 
   box.innerHTML = `
-    <div class="oc-top"><h2>Termin czarteru</h2><a class="oc-all" href="../kalendarz/">Cała flota <span aria-hidden="true">↗</span></a></div>
+    <div class="oc-top"><h2>Termin czarteru${bounds ? `<small class="oc-from-badge">od ${pln.format(bounds.min)} zł/doba</small>` : ''}</h2><a class="oc-all" href="../kalendarz/?oferta=${id}">Pełny kalendarz <span aria-hidden="true">↗</span></a></div>
     <div class="oc-month">
       <div class="oc-nav">
         <button type="button" class="oc-arrow" aria-label="Poprzedni miesiąc"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
@@ -194,4 +194,43 @@
   box.querySelector('#oc-mail-btn').onclick = () => openInquiry('mail', !!(from && to));
   for (const button of document.querySelectorAll('[data-ask="oferta-' + id + '"]')) button.onclick = () => openInquiry('sms', false);
   show();
+
+  // Indywidualny cennik sezonowy tego konkretnego jachtu ("kiedy i ile za dobę")
+  if (offerObj.rates && offerObj.rates.length) {
+    const infoRoot = document.querySelector('.ij-info');
+    if (infoRoot && !document.getElementById('oc-indiv-prices')) {
+      const fmtPln = n => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0');
+      const periodsMeta = Array.isArray(fleet.PERIODS) ? fleet.PERIODS : [];
+      const shortD = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) : '';
+      const rowsHtml = offerObj.rates.map(([rFrom, rTo, rPrice]) => {
+        const pm = periodsMeta.find(p => p.from === rFrom && p.to === rTo);
+        const lbl = pm ? pm.label : (rFrom.slice(5, 7) === '07' || rFrom.slice(5, 7) === '08' ? 'Sezon wysoki' : 'Sezon');
+        const isPeak = (rFrom.slice(5, 7) === '07' || rFrom.slice(5, 7) === '08' || lbl === 'Boże Ciało' || lbl === 'Szczyt sezonu');
+        return `<tr${isPeak ? ' class="is-peak"' : ''}>
+          <th scope="row">${lbl}</th>
+          <td>${shortD(rFrom)}–${shortD(rTo)}.${rFrom.slice(0, 4)}</td>
+          <td class="oc-pl-price"><strong>${fmtPln(rPrice)}\u00a0zł</strong><span>/doba</span><small class="oc-pl-mob-week">${fmtPln(rPrice * 7)}\u00a0zł / 7 dób</small></td>
+          <td class="oc-pl-week">${fmtPln(rPrice * 7)}\u00a0zł <small>(7 dób)</small></td>
+        </tr>`;
+      }).join('');
+      const section = document.createElement('section');
+      section.id = 'oc-indiv-prices';
+      section.className = 'ij-box oc-pricelist';
+      section.innerHTML = `
+        <details open>
+          <summary>Cennik indywidualny · ${properTitle} (nr ${id}) <svg aria-hidden="true" class="i i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></summary>
+          <div class="oc-pl-body">
+            <p class="oc-pl-lead">Stawki dobowe dla konkretnej jednostki <strong>${properTitle} (nr ${id})</strong>. Wybierz daty w kalendarzu powyżej, aby przeliczyć koszt rejsu. <a href="../cennik-czarter-jachtow-mazury/">Zobacz cennik ogólny całej floty →</a></p>
+            <div class="oc-pl-scroll" tabindex="0" role="region" aria-label="Cennik sezonowy ${properTitle}">
+              <table class="oc-pl-table">
+                <thead><tr><th scope="col">Okres</th><th scope="col">Termin</th><th scope="col">Cena za dobę</th><th scope="col">Tydzień (7 dób)</th></tr></thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+            <p class="oc-pl-note">Kaucja zwrotna: <strong>${fmtPln(offerObj.deposit)}\u00a0zł</strong> · Sprzątanie końcowe: <strong>${fmtPln(offerObj.cleaning)}\u00a0zł</strong> · ${offerObj.wcType === 'marine' ? 'WC stacjonarne w cenie' : 'Toaleta chemiczna opcjonalnie: ' + offerObj.wcFee + '\u00a0zł'} · 5 l paliwa w cenie. Ostateczną cenę potwierdza armator.</p>
+          </div>
+        </details>`;
+      infoRoot.prepend(section);
+    }
+  }
 })();
