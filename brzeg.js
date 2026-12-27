@@ -321,9 +321,14 @@
     'solina-22': '6,75 m · do 4 os.'
   };
   const boatProperNames = {
+    'antila-30': 'Atena',
+    'sedna-26': 'Ento',
     'aquantic-25t': 'Asteria',
     'phobos-25ex': 'Aptis',
-    'phobos-24-5': 'Ampera'
+    'antila-24-4': 'Selavi',
+    'phobos-25': 'Nike',
+    'phobos-24-5': 'Limoncello',
+    'solina-22': 'Hanka'
   };
   if (models) {
     models.querySelectorAll('a[data-boat-link]').forEach(link => {
@@ -353,7 +358,8 @@
       name.append(document.createTextNode(modelTitle));
       if (proper) {
         const badge = document.createElement('span');
-        badge.className = 'ij-boat-name';
+        badge.className = 'ij-boat-name notranslate';
+        badge.setAttribute('translate', 'no');
         badge.textContent = proper;
         name.append(' ', badge);
       }
