@@ -68,8 +68,11 @@
 .b2b-kicker {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: 0.78rem; font-weight: 800; letter-spacing: 0.13em;
-  text-transform: uppercase; color: var(--b2b-gold-bright);
+  text-transform: uppercase; color: var(--b2b-teal);
   margin: 0 0 14px;
+}
+.b2b-hero .b2b-kicker {
+  color: var(--b2b-gold-bright);
 }
 .b2b-kicker::before {
   content: ''; width: 28px; height: 2px; border-radius: 2px;

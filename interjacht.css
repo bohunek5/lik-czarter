@@ -186,10 +186,13 @@
 .ij-cal-cta a{color:#0e5963;font-weight:700;font-size:.8rem}
 
 @media(max-width:960px){
- .ij #offer-search.ij-glass-bar{grid-template-columns:1fr 1fr;gap:8px;padding:12px}
+ .ij #offer-search.ij-glass-bar{grid-template-columns:1.38fr 1fr;gap:8px;padding:10px}
  .ij #offer-search.ij-glass-bar .field:first-child{grid-column:1 / -1}
  .ij #offer-search.ij-glass-bar .field+.field{border-left:0}
- .ij #offer-search.ij-glass-bar .field{background:#ffffff10;border-radius:10px;padding:8px 12px}
+ .ij #offer-search.ij-glass-bar .field{background:#ffffff14;border-radius:10px;padding:8px 10px;gap:7px}
+ .ij #offer-search.ij-glass-bar .field>.lk-ico{width:22px;height:22px}
+ .ij #offer-search.ij-glass-bar .field>span{font-size:.76rem}
+ .ij #offer-search.ij-glass-bar .gp-trigger,.ij #offer-search.ij-glass-bar select{font-size:.9rem}
  .ij #offer-search.ij-glass-bar .ij-reset-btn{grid-column:1 / -1;margin-left:0;width:100%}
  .ij-bar-title{order:3;flex-basis:100%;font-size:1.15rem}
 }

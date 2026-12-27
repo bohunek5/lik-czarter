@@ -318,6 +318,10 @@
 .wjm-map-shell{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;border:1px solid #bcd7d4;background:#d6ecea;box-shadow:0 16px 42px #09354217;min-block-size:540px}
 #wjm-map{flex:1;width:100%;min-block-size:500px;z-index:1}
 .wjm-map-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:white;border-top:1px solid #d4e6e4}
+@media(max-width:560px){
+ .wjm-map-bar{flex-wrap:nowrap;gap:8px;padding:10px 12px}
+ .wjm-map-bar .wjm-action-btn{flex:1;justify-content:center;padding:0 10px;font-size:.84rem;white-space:nowrap}
+}
 .wjm-action-btn{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 16px;border-radius:999px;background:#0e5963;color:white;font-size:.9rem;font-weight:650}
 .wjm-action-btn:hover{background:#092e39}
 .wjm-action-btn.ghost{background:#eef7f6;color:#0e5963}

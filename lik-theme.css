@@ -1,0 +1,1093 @@
+/* ==========================================================================
+   LIK Czarter 2027 — Tryb Dzień / Noc ("Noc nad Kisajnem")
+   Modern Web Guidance: color-scheme: light dark + <meta> mapping + light-dark()
+   ========================================================================== */
+
+:root {
+  color-scheme: light dark;
+  --lk-accent-light: #0a6b73;
+  --lk-accent-dark: #4ee1d4;
+  --lk-accent: var(--lk-accent-light);
+  --lk-surface-light: #ffffff;
+  --lk-surface-dark: #0e2430;
+  --lk-bg-light: #f8fbfb;
+  --lk-bg-dark: #07171f;
+  --lk-elev-light: #eef6f5;
+  --lk-elev-dark: #143241;
+  --lk-border-light: #d3e5e4;
+  --lk-border-dark: #214a5c;
+  --lk-ink-light: #092e39;
+  --lk-ink-dark: #edf6f8;
+  --lk-muted-light: #476570;
+  --lk-muted-dark: #a6c4cd;
+  --lk-gold-light: #ffca54;
+  --lk-gold-dark: #ffcf74;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --lk-accent: light-dark(var(--lk-accent-light), var(--lk-accent-dark));
+    accent-color: var(--lk-accent);
+  }
+}
+
+/* Płynne przejście wyłącznie w momencie kliknięcia przełącznika (bez animowania scrollbar-color) */
+html.lk-theme-anim,
+html.lk-theme-anim body,
+html.lk-theme-anim header,
+html.lk-theme-anim main,
+html.lk-theme-anim section,
+html.lk-theme-anim article,
+html.lk-theme-anim footer,
+html.lk-theme-anim .head,
+html.lk-theme-anim .ij-card,
+html.lk-theme-anim .card,
+html.lk-theme-anim .plan-sheet,
+html.lk-theme-anim .table-wrapper {
+  transition: background-color 0.28s ease, color 0.24s ease, border-color 0.24s ease !important;
+}
+
+/* ═══ PRZEŁĄCZNIK DZIEŃ / NOC (żeglarska kapsułka Słońce <-> Księżyc) ═══ */
+.lk-theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  min-height: 44px;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  flex: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.lk-theme-btn:focus-visible {
+  outline: 3px solid #12989a;
+  outline-offset: 3px;
+}
+.landing #gora .lk-theme-btn:focus-visible {
+  outline-color: #ffdc87;
+}
+.lk-theme-track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 60px;
+  height: 34px;
+  padding: 3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #bfefff 0%, #7ad3ec 55%, #4eb3d6 100%);
+  border: 1px solid rgba(9, 46, 57, 0.22);
+  box-shadow: inset 0 2px 5px rgba(4, 42, 58, 0.16), 0 3px 10px rgba(4, 34, 46, 0.12);
+  overflow: hidden;
+  transition: background 0.34s ease, border-color 0.26s ease, box-shadow 0.26s ease;
+}
+.lk-theme-btn:hover .lk-theme-track {
+  border-color: #f0b94b;
+  box-shadow: inset 0 2px 5px rgba(4, 42, 58, 0.18), 0 5px 14px rgba(4, 34, 46, 0.2);
+}
+.lk-theme-clouds,
+.lk-theme-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.34s ease;
+}
+.lk-theme-clouds i {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+}
+.lk-theme-clouds i:first-child {
+  right: 9px;
+  top: 9px;
+  width: 14px;
+  height: 5px;
+}
+.lk-theme-clouds i:last-child {
+  right: 14px;
+  bottom: 8px;
+  width: 10px;
+  height: 4px;
+  opacity: 0.72;
+}
+.lk-theme-stars {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.lk-theme-stars i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #ffea9e;
+  box-shadow: 0 0 4px #ffe58c;
+}
+.lk-theme-stars i:nth-child(1) { left: 10px; top: 8px; width: 3px; height: 3px; }
+.lk-theme-stars i:nth-child(2) { left: 18px; top: 15px; width: 2.2px; height: 2.2px; opacity: 0.85; }
+.lk-theme-stars i:nth-child(3) { left: 12px; bottom: 7px; width: 2.5px; height: 2.5px; opacity: 0.9; }
+
+.lk-theme-knob {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(150deg, #fff5be 0%, #ffc84a 60%, #e78a22 100%);
+  color: #6d3a04;
+  box-shadow: 0 2px 6px rgba(133, 72, 7, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  transform: translateX(0);
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, color 0.26s ease, box-shadow 0.3s ease;
+}
+.lk-theme-knob svg {
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  transition: opacity 0.24s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lk-theme-knob .lk-ico-sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+.lk-theme-knob .lk-ico-moon {
+  opacity: 0;
+  transform: rotate(-70deg) scale(0.5);
+}
+.lk-theme-sr-night { display: none; }
+
+/* Stan NOC na przełączniku (zarówno przez <meta> jak i media query gdy light dark) */
+:root[data-theme="dark"] .lk-theme-track,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-track {
+  background: linear-gradient(135deg, #071e2b 0%, #0f3649 60%, #174c61 100%);
+  border-color: rgba(255, 212, 118, 0.45);
+  box-shadow: inset 0 2px 6px rgba(0, 8, 14, 0.65), 0 3px 12px rgba(0, 12, 20, 0.36);
+}
+:root[data-theme="dark"] .lk-theme-clouds,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-clouds {
+  opacity: 0;
+  transform: translateY(6px);
+}
+:root[data-theme="dark"] .lk-theme-stars,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-stars {
+  opacity: 1;
+  transform: translateY(0);
+}
+:root[data-theme="dark"] .lk-theme-knob,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-knob {
+  transform: translateX(26px);
+  background: linear-gradient(150deg, #25586e 0%, #103242 70%, #09212c 100%);
+  color: #ffdc7a;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48), inset 0 1px 1px rgba(255, 226, 148, 0.4);
+}
+:root[data-theme="dark"] .lk-theme-knob .lk-ico-sun,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-knob .lk-ico-sun {
+  opacity: 0;
+  transform: rotate(70deg) scale(0.5);
+}
+:root[data-theme="dark"] .lk-theme-knob .lk-ico-moon,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-knob .lk-ico-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+:root[data-theme="dark"] .lk-theme-sr-day,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-sr-day { display: none; }
+:root[data-theme="dark"] .lk-theme-sr-night,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-sr-night { display: inline; }
+
+/* Mobilna kompaktowa wersja przełącznika (okrągły guzik 36px — mieści się na 375px i 390px!) */
+@media (max-width: 960px) {
+  .lk-theme-btn {
+    min-height: 38px;
+  }
+  .lk-theme-track {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    background: linear-gradient(145deg, #fff5c8 0%, #ffd570 100%);
+    border-color: rgba(11, 52, 65, 0.18);
+  }
+  .landing #gora .lk-theme-track {
+    background: rgba(12, 54, 66, 0.72);
+    border-color: rgba(255, 220, 130, 0.42);
+  }
+  .lk-theme-clouds,
+  .lk-theme-stars {
+    display: none;
+  }
+  .lk-theme-knob {
+    width: 30px;
+    height: 30px;
+    transform: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #9e5906;
+  }
+  .landing #gora .lk-theme-knob {
+    color: #ffdb7d;
+  }
+  .lk-theme-knob svg {
+    width: 20px;
+    height: 20px;
+  }
+  :root[data-theme="dark"] .lk-theme-track,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-track {
+    background: linear-gradient(145deg, #13394a 0%, #09222d 100%);
+    border-color: rgba(255, 212, 118, 0.45);
+  }
+  :root[data-theme="dark"] .lk-theme-knob,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-theme-knob {
+    color: #ffdc7a;
+  }
+}
+@media (max-width: 440px) {
+  .lk-theme-btn { min-height: 36px; }
+  .lk-theme-track { width: 34px; height: 34px; }
+  .lk-theme-knob svg { width: 18px; height: 18px; }
+  #gora .head-links .call .lk-tel-cc { display: none; }
+}
+
+/* ==========================================================================
+   PALETA NOCNA ("Noc nad Kisajnem")
+   Aktywna przy jawnym dark lub gdy OS ma dark i <meta> to "light dark".
+   ========================================================================== */
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  --bg: #07171f;
+  --paper: #07171f;
+  --sand: #0d222c;
+  --soft: #0d222c;
+  --navy: #ecf6f8;
+  --pine: #ecf6f8;
+  --ink: #e4f1f4;
+  --muted: #a4c3cc;
+  --line: #204657;
+  --rule: #204657;
+  --ocean: #4ee1d4;
+  --water: #4ee1d4;
+  --sea: #4ee1d4;
+  --foam: #123845;
+  --wave: #091d27;
+  --depth: #edf7f9;
+  --gold: #ffcf74;
+  --sun: #ffcf74;
+  --shadow: 0 14px 40px rgba(0, 8, 14, 0.56), 0 2px 8px rgba(0, 8, 14, 0.34);
+  --brand-ink: #ffffff;
+  --brand-sub: #ffda82;
+  --brand-sail2: url(#lk-shell);
+  --brand-sail2-op: 0.94;
+  --brand-hull: url(#lk-hull-light);
+  --brand-glow-op: 0.3;
+}
+
+/* Podstawowe powierzchnie i typografia w trybie Noc */
+:root[data-theme="dark"] body,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body {
+  background: #07171f;
+  color: #e4f1f4;
+}
+:root[data-theme="dark"] header#gora,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) header#gora {
+  --tab-ink: #ecf7f9;
+  --tab-line: rgba(114, 210, 214, 0.24);
+  --tab-bg: linear-gradient(162deg, #133645, #0a232f);
+  background: #081c26;
+  border-bottom-color: #1c4152;
+}
+:root[data-theme="dark"] .landing #gora,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing #gora {
+  background: transparent;
+  --tab-ink: #ffffff;
+  --tab-line: rgba(255, 255, 255, 0.34);
+  --tab-bg: linear-gradient(162deg, rgba(16, 56, 68, 0.84), rgba(5, 28, 38, 0.84));
+}
+:root[data-theme="dark"] #gora .head,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora .head {
+  color: #eef7f9;
+}
+:root[data-theme="dark"] #gora.is-head-floating .head,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora.is-head-floating .head {
+  background: rgba(8, 28, 38, 0.92);
+  border-color: rgba(108, 216, 216, 0.26);
+  box-shadow: 0 18px 44px rgba(0, 6, 12, 0.62);
+}
+:root[data-theme="dark"] #gora #nav .lk-tab,
+:root[data-theme="dark"] #gora #nav .flyout,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav .lk-tab,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav .flyout {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 2px 0 #04131a, 0 5px 12px rgba(0, 8, 14, 0.36);
+}
+:root[data-theme="dark"] #gora #nav .lk-tab.lk-here:not(.lk-yachts),
+:root[data-theme="dark"] #gora #nav .flyout:has(.lk-yachts.lk-here),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav .lk-tab.lk-here:not(.lk-yachts),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav .flyout:has(.lk-yachts.lk-here) {
+  background: linear-gradient(160deg, #1b6b78, #0c4452);
+  border-color: #4ee1d4;
+  color: #ffffff;
+}
+:root[data-theme="dark"] #gora .head-links .btn,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora .head-links .btn {
+  background: #ffcf74;
+  color: #072834;
+  border-color: #ffe29e;
+}
+:root[data-theme="dark"] #gora .head-links .btn:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora .head-links .btn:hover {
+  background: #ffe097;
+  color: #05202a;
+}
+:root[data-theme="dark"] #gora .head-links .call,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora .head-links .call {
+  color: #f0f8fa;
+}
+:root[data-theme="dark"] #gora .head-links .call:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora .head-links .call:hover {
+  color: #ffcf74;
+}
+:root[data-theme="dark"] .lk-lang-btn,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-btn {
+  background: rgba(17, 50, 64, 0.92);
+  color: #eef7f9;
+  border-color: rgba(114, 210, 214, 0.32);
+}
+:root[data-theme="dark"] .lk-lang-menu,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-menu {
+  background: #0d2530;
+  color: #eef7f9;
+  border-color: #234f61;
+  box-shadow: 0 24px 56px rgba(0, 6, 12, 0.72);
+}
+:root[data-theme="dark"] .lk-lang-item,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-item {
+  color: #e4f1f4;
+}
+:root[data-theme="dark"] .lk-lang-item small,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-item small {
+  color: #8eb4be;
+}
+:root[data-theme="dark"] .lk-lang-item:hover,
+:root[data-theme="dark"] .lk-lang-item:focus-visible,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-item:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-item:focus-visible {
+  background: #173d4e;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .lk-lang-item.is-active,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lk-lang-item.is-active {
+  background: #1c6270;
+  color: #ffffff;
+}
+
+/* Rozwinięte menu mobilne + dropdown 12 modeli w trybie Noc */
+:root[data-theme="dark"] #gora #nav.expanded,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav.expanded {
+  background: #081e28;
+  color: #eef7f9;
+  --tab-ink: #eef7f9;
+  --tab-line: #235064;
+  --tab-bg: linear-gradient(162deg, #133645, #0b2430);
+  border-bottom: 1px solid #1f4859;
+  box-shadow: 0 24px 54px rgba(0, 6, 12, 0.72);
+}
+:root[data-theme="dark"] #gora #nav.expanded .flyout > .lk-tab,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav.expanded .flyout > .lk-tab {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+:root[data-theme="dark"] #gora #nav.expanded #jump-fleet:not([hidden]),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav.expanded #jump-fleet:not([hidden]) {
+  background: #091d27;
+}
+:root[data-theme="dark"] #gora #jump-fleet:not([hidden]),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet:not([hidden]) {
+  background: #0a202b;
+  color: #eef7f9;
+  border-color: #214c5e;
+  box-shadow: 0 28px 72px rgba(0, 6, 12, 0.78);
+}
+:root[data-theme="dark"] #gora #jump-fleet a,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a {
+  background: #112d3b;
+  color: #eef7f9;
+  border-color: #224d60;
+}
+:root[data-theme="dark"] #gora #jump-fleet a:first-child,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a:first-child {
+  background: #ffcf74;
+  border-color: #ffe29e;
+  color: #072733;
+}
+:root[data-theme="dark"] #gora #jump-fleet a:nth-child(2),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a:nth-child(2) {
+  background: #143c4c;
+  border-color: #2a6678;
+  color: #eef9fb;
+}
+:root[data-theme="dark"] #gora #jump-fleet a[data-boat-link] .lk-boat-meta,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a[data-boat-link] .lk-boat-meta {
+  color: #9ec0ca;
+}
+:root[data-theme="dark"] #gora #jump-fleet a[data-boat-link] .lk-boat-go,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a[data-boat-link] .lk-boat-go {
+  color: #4ee1d4;
+}
+:root[data-theme="dark"] #gora #jump-fleet a:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a:hover {
+  border-color: #4ee1d4;
+  background: #163b4d;
+}
+:root[data-theme="dark"] #gora #jump-fleet a:first-child:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #jump-fleet a:first-child:hover {
+  background: #ffe097;
+  color: #06212c;
+}
+:root[data-theme="dark"] .ij-boat-name,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-boat-name {
+  background: #144351 !important;
+  color: #79f0e4 !important;
+}
+
+/* Strona główna + podstrony .fc / .ij / .plan — nadpisanie lokalnych zmiennych --sea/--depth/--wave/--foam */
+:root[data-theme="dark"] .fc,
+:root[data-theme="dark"] .fc-detail,
+:root[data-theme="dark"] .plan,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-detail,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan {
+  --sea: #53e4d7;
+  --depth: #edf7f9;
+  --wave: #081c26;
+  --foam: #133948;
+  --sun: #ffcf74;
+  --rule: #214a5c;
+  background: linear-gradient(180deg, #081c26, #07171f 68%);
+  color: #e6f3f6;
+}
+:root[data-theme="dark"] .fleet-rail,
+:root[data-theme="dark"] .lake-days,
+:root[data-theme="dark"] .trip-steps,
+:root[data-theme="dark"] .sea-promo,
+:root[data-theme="dark"] .origin,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fleet-rail,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lake-days,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .trip-steps,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sea-promo,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .origin {
+  background: #081c26;
+  color: #e6f3f6;
+}
+:root[data-theme="dark"] .fleet-rail,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fleet-rail {
+  background: linear-gradient(180deg, #0a202b, #07171f);
+}
+:root[data-theme="dark"] .fleet-rail h2,
+:root[data-theme="dark"] .lake-days h2,
+:root[data-theme="dark"] .trip-steps h2,
+:root[data-theme="dark"] .origin h2,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fleet-rail h2,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lake-days h2,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .trip-steps h2,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .origin h2 {
+  color: #eef7f9;
+}
+:root[data-theme="dark"] .fleet-rail .round,
+:root[data-theme="dark"] .sail-steps .round,
+:root[data-theme="dark"] .oc-arrow,
+:root[data-theme="dark"] .stage .round,
+:root[data-theme="dark"] .fc-enlarge .round,
+:root[data-theme="dark"] .plan-nav .round,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fleet-rail .round,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sail-steps .round,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-arrow,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .stage .round,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-enlarge .round,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-nav .round {
+  background: #133545;
+  color: #eef7f9;
+  border-color: #27566b;
+}
+:root[data-theme="dark"] .ij-hero-meta,
+:root[data-theme="dark"] #plan-clear,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-hero-meta,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #plan-clear {
+  color: #a9cad3;
+}
+:root[data-theme="dark"] #plan-total,
+:root[data-theme="dark"] .oc-all,
+:root[data-theme="dark"] .fc .ij-crumb,
+:root[data-theme="dark"] .fc .back,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #plan-total,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-all,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .ij-crumb,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .back {
+  color: #53e4d7;
+}
+:root[data-theme="dark"] .fc-panorama:after,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-panorama:after {
+  background: linear-gradient(94deg, rgba(7, 23, 31, 0.94) 1%, rgba(7, 23, 31, 0.84) 30%, rgba(7, 23, 31, 0.42) 68%, rgba(7, 23, 31, 0.22) 100%);
+}
+:root[data-theme="dark"] .fc-lead,
+:root[data-theme="dark"] .fc .ij-count,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-lead,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .ij-count {
+  color: #b7d5de;
+}
+:root[data-theme="dark"] .fc-switch,
+:root[data-theme="dark"] .fc-lake,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-switch,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-lake {
+  background: #0e2835;
+  color: #eef7f9;
+  border-color: #245063;
+}
+:root[data-theme="dark"] .fc-switch span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-switch span {
+  background: #ffcf74;
+  color: #072834;
+}
+:root[data-theme="dark"] .fc .catalog-top :is(#search, #offer-search),
+:root[data-theme="dark"] #search,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .catalog-top :is(#search, #offer-search),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #search {
+  background: #0d2531;
+  color: #eef7f9;
+  border: 1px solid #224b5d;
+  box-shadow: 0 14px 36px rgba(0, 8, 14, 0.56);
+}
+:root[data-theme="dark"] .landing #search,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .landing #search {
+  background: rgba(7, 27, 36, 0.86);
+  border-color: rgba(114, 210, 214, 0.34);
+}
+:root[data-theme="dark"] #search .field > span,
+:root[data-theme="dark"] #search .field select,
+:root[data-theme="dark"] .fc #search .field span,
+:root[data-theme="dark"] .fc #search .field select,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #search .field > span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #search .field select,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc #search .field span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc #search .field select {
+  color: #eef7f9;
+}
+:root[data-theme="dark"] #search .field > span > span,
+:root[data-theme="dark"] .fc #search .field span span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #search .field > span > span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc #search .field span span {
+  color: #9ec0ca;
+}
+:root[data-theme="dark"] #search .field:not(:first-child),
+:root[data-theme="dark"] .fc #search .field:not(:first-child),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #search .field:not(:first-child),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc #search .field:not(:first-child) {
+  border-color: #214a5c;
+}
+:root[data-theme="dark"] #search .btn,
+:root[data-theme="dark"] .fc #search .btn,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #search .btn,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc #search .btn {
+  background: #ffcf74;
+  color: #072834;
+}
+
+/* Karty jachtów, oferty, ceny "od", kaucje, przyciski akcji */
+:root[data-theme="dark"] .fc .card,
+:root[data-theme="dark"] .fc .ij-card,
+:root[data-theme="dark"] .fc-tile,
+:root[data-theme="dark"] .sail-choice,
+:root[data-theme="dark"] .archive,
+:root[data-theme="dark"] .extra-card,
+:root[data-theme="dark"] .step-lanes > a,
+:root[data-theme="dark"] .gcard,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .ij-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-tile,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sail-choice,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .archive,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .extra-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .step-lanes > a,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .gcard {
+  background: #0d2430;
+  border: 1px solid #1e4556;
+  color: #e6f3f6;
+  box-shadow: 0 10px 30px rgba(0, 8, 14, 0.45);
+}
+:root[data-theme="dark"] .fc .ij-data,
+:root[data-theme="dark"] .fc .card-caption p,
+:root[data-theme="dark"] .sail-choice p,
+:root[data-theme="dark"] .sail-spec,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .ij-data,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .card-caption p,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sail-choice p,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sail-spec {
+  color: #a7c7d0;
+}
+:root[data-theme="dark"] .fc.ij .ij-costs,
+:root[data-theme="dark"] .fc.ij .ij-card .fc-tools,
+:root[data-theme="dark"] .fc-tools,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-costs,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-card .fc-tools,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-tools {
+  border-color: #1f4859;
+}
+:root[data-theme="dark"] .fc.ij .ij-costs span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-costs span {
+  background: #133645;
+  color: #c7e6ec;
+}
+:root[data-theme="dark"] .fc.ij .ij-costs span.is-wc,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-costs span.is-wc {
+  background: #3d2e11;
+  color: #ffdc8e;
+}
+:root[data-theme="dark"] .fc.ij .ij-costs span.is-wc-incl,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-costs span.is-wc-incl {
+  background: #113c34;
+  color: #84f0c5;
+}
+:root[data-theme="dark"] .ij-price-from,
+:root[data-theme="dark"] .model-price-from,
+:root[data-theme="dark"] .oc-from-badge,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-price-from,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .model-price-from,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-from-badge {
+  background: #3f2f10;
+  color: #ffdc85;
+  border: 1px solid rgba(255, 207, 116, 0.32);
+}
+:root[data-theme="dark"] .fc-tools .fc-date,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-tools .fc-date {
+  background: #ffcf74;
+  color: #072834;
+}
+:root[data-theme="dark"] .fc .fc-compare,
+:root[data-theme="dark"] .fc-amenities button,
+:root[data-theme="dark"] .fc .filters button,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .fc-compare,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-amenities button,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .filters button {
+  background: #133646;
+  color: #d6eff2;
+  border-color: #245367;
+}
+:root[data-theme="dark"] .fc-amenities button[aria-pressed="true"],
+:root[data-theme="dark"] .fc .filters button[aria-pressed="true"],
+:root[data-theme="dark"] .fc-compare[aria-pressed="true"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-amenities button[aria-pressed="true"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .filters button[aria-pressed="true"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-compare[aria-pressed="true"] {
+  background: #4ee1d4;
+  color: #062530;
+  border-color: #4ee1d4;
+}
+:root[data-theme="dark"] .fc .ij-photo span,
+:root[data-theme="dark"] .fc .card .like,
+:root[data-theme="dark"] .fc-preview,
+:root[data-theme="dark"] .sail-image > span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .ij-photo span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .card .like,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-preview,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sail-image > span {
+  background: rgba(7, 26, 35, 0.9);
+  color: #eef7f9;
+  border: 1px solid rgba(114, 210, 214, 0.3);
+}
+
+/* Kalendarz w karcie, kalendarz oferty i strona /kalendarz/ w trybie Noc */
+:root[data-theme="dark"] .ij-cal-panel,
+:root[data-theme="dark"] .ij-avail-section,
+:root[data-theme="dark"] .plan-sheet,
+:root[data-theme="dark"] .plan-picker,
+:root[data-theme="dark"] .plan-summary,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-panel,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-avail-section,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-sheet,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-picker,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-summary {
+  background: #0d2430;
+  color: #e8f4f6;
+  border-color: #214a5c;
+}
+:root[data-theme="dark"] .plan-summary,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-summary {
+  background: #102c3a;
+}
+:root[data-theme="dark"] .plan,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan {
+  background: #07171f;
+}
+:root[data-theme="dark"] .plan-dates > button:not(.link),
+:root[data-theme="dark"] .ij-cal-head button,
+:root[data-theme="dark"] .ij-cal-months button,
+:root[data-theme="dark"] .oc-grid button,
+:root[data-theme="dark"] .oc-actions a.oc-call,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-dates > button:not(.link),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-head button,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-months button,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-grid button,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-actions a.oc-call {
+  background: #133443;
+  color: #e8f5f7;
+  border-color: #255266;
+}
+:root[data-theme="dark"] .ij-cal-grid button:not(:disabled):hover,
+:root[data-theme="dark"] .oc-grid button:not(:disabled):hover,
+:root[data-theme="dark"] .plan-days button:not(:disabled):hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-grid button:not(:disabled):hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-grid button:not(:disabled):hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .plan-days button:not(:disabled):hover {
+  background: #1d4e62;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .ij-cal-head strong,
+:root[data-theme="dark"] .ij-cal-picked,
+:root[data-theme="dark"] .oc-info,
+:root[data-theme="dark"] .oc-note,
+:root[data-theme="dark"] .ij-avail-section .oc-note,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-head strong,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-picked,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-info,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-note,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-avail-section .oc-note {
+  color: #d7edf1;
+}
+:root[data-theme="dark"] .ij-cal-full,
+:root[data-theme="dark"] .ij-cal-cta a,
+:root[data-theme="dark"] .pl-note-indiv,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-full,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cal-cta a,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pl-note-indiv {
+  color: #4ee1d4;
+}
+
+/* Strona oferty (kafelki kosztów, indywidualny cennik sezonowy, wyposażenie, akordeony) */
+:root[data-theme="dark"] .ij-cost-strip,
+:root[data-theme="dark"] .ij-equip-col,
+:root[data-theme="dark"] .fc.ij .ij-info p.ij-desc,
+:root[data-theme="dark"] .oc-pl-scroll,
+:root[data-theme="dark"] .fc-model,
+:root[data-theme="dark"] .fc .ij-facts,
+:root[data-theme="dark"] .fc .specs,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cost-strip,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-equip-col,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info p.ij-desc,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-scroll,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-model,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .ij-facts,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc .specs {
+  background: #0d2430;
+  border-color: #214a5c;
+  color: #dceef2;
+}
+:root[data-theme="dark"] .ij-cost-item,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cost-item {
+  background: #12303f;
+  border-color: #255265;
+}
+:root[data-theme="dark"] .ij-cost-item strong,
+:root[data-theme="dark"] .fc.ij .ij-info .fc-terms .ij-terms-grid dd,
+:root[data-theme="dark"] .fc.ij .ij-info .ij-equip-col li,
+:root[data-theme="dark"] .ij-port-head,
+:root[data-theme="dark"] .oc-pl-table tbody th,
+:root[data-theme="dark"] .oc-pl-price strong,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cost-item strong,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info .fc-terms .ij-terms-grid dd,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info .ij-equip-col li,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-port-head,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-table tbody th,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-price strong {
+  color: #eef7f9;
+}
+:root[data-theme="dark"] .ij-cost-item span,
+:root[data-theme="dark"] .ij-cost-item small,
+:root[data-theme="dark"] .fc.ij .ij-info .fc-terms .ij-terms-grid dt,
+:root[data-theme="dark"] .oc-pl-lead,
+:root[data-theme="dark"] .oc-pl-note,
+:root[data-theme="dark"] .oc-pl-week,
+:root[data-theme="dark"] .oc-pl-week small,
+:root[data-theme="dark"] .oc-pl-price span,
+:root[data-theme="dark"] .oc-pl-mob-week,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cost-item span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-cost-item small,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info .fc-terms .ij-terms-grid dt,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-lead,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-note,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-week,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-week small,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-price span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-mob-week {
+  color: #a6c5ce;
+}
+:root[data-theme="dark"] .oc-pl-table thead th,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-table thead th {
+  background: #133646;
+  color: #93ebe2;
+}
+:root[data-theme="dark"] .oc-pl-table th,
+:root[data-theme="dark"] .oc-pl-table td,
+:root[data-theme="dark"] .fc.ij .ij-detail .ij-info .ij-box,
+:root[data-theme="dark"] .fc.ij .ij-info .fc-terms .ij-terms-grid > div,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-table th,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-table td,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-detail .ij-info .ij-box,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info .fc-terms .ij-terms-grid > div {
+  border-color: #1f4758;
+}
+:root[data-theme="dark"] .oc-pl-table tbody tr.is-peak,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-table tbody tr.is-peak {
+  background: rgba(255, 207, 116, 0.11);
+}
+:root[data-theme="dark"] .oc-pl-table tbody tr.is-peak th,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .oc-pl-table tbody tr.is-peak th {
+  color: #ffdc88;
+}
+:root[data-theme="dark"] .fc.ij .ij-info .ij-included-list li,
+:root[data-theme="dark"] .fc.ij .ij-info .ij-port-tags li,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info .ij-included-list li,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc.ij .ij-info .ij-port-tags li {
+  background: #133944;
+  color: #cceced;
+}
+:root[data-theme="dark"] .ij-subhead,
+:root[data-theme="dark"] .ij-equip-col h3,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-subhead,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .ij-equip-col h3 {
+  color: #5ee6d8;
+}
+
+/* Cennik ogólny floty 2027 (17 jednostek) + sekcje .cennik-2027 */
+:root[data-theme="dark"] .cennik-2027,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .cennik-2027 {
+  background: #07171f;
+}
+:root[data-theme="dark"] .c27-note,
+:root[data-theme="dark"] .c27-extras-head p:not(.eyebrow),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .c27-note,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .c27-extras-head p:not(.eyebrow) {
+  color: #aac8d1;
+}
+:root[data-theme="dark"] .table-wrapper,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .table-wrapper {
+  background: #0d2430;
+  border-color: #214b5d;
+}
+:root[data-theme="dark"] .rate-table tbody th,
+:root[data-theme="dark"] .rate-table tbody td,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody th,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody td {
+  background: #0d2430;
+  color: #e4f2f5;
+  border-color: #1d4455;
+}
+:root[data-theme="dark"] .rate-table tbody th a,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody th a {
+  color: #eef8fa;
+}
+:root[data-theme="dark"] .rate-table tbody th small,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody th small {
+  color: #9ec0ca;
+}
+:root[data-theme="dark"] .rate-table tbody td.col-from,
+:root[data-theme="dark"] .rate-table tbody td.col-peak,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody td.col-from,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody td.col-peak {
+  background: #232a1d !important;
+  color: #ffdf85 !important;
+}
+:root[data-theme="dark"] .rate-table tbody tr,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody tr {
+  background: #0d2430;
+  border-color: #214b5d;
+}
+:root[data-theme="dark"] .rate-table tbody td::before,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody td::before {
+  color: #a9cad3 !important;
+}
+:root[data-theme="dark"] .rate-table tbody td.col-peak::before,
+:root[data-theme="dark"] .rate-table tbody td.col-from::before,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody td.col-peak::before,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody td.col-from::before {
+  color: #ffcf74 !important;
+}
+:root[data-theme="dark"] .rate-table tbody tr:hover th,
+:root[data-theme="dark"] .rate-table tbody tr:hover td,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody tr:hover th,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody tr:hover td {
+  background: #143647;
+}
+:root[data-theme="dark"] .rate-table tbody tr:hover td.col-peak,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .rate-table tbody tr:hover td.col-peak {
+  background: rgba(255, 207, 116, 0.2);
+}
+:root[data-theme="dark"] .c27-fees-bar,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .c27-fees-bar {
+  background: #0e2835;
+  border-color: #214d60;
+  color: #b7d4dc;
+}
+:root[data-theme="dark"] .c27-fees-bar strong,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .c27-fees-bar strong {
+  color: #ffdc85;
+}
+:root[data-theme="dark"] .budget-extras,
+:root[data-theme="dark"] .extra-pill,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .budget-extras,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .extra-pill {
+  background: #112d3b;
+  border-color: #235063;
+  color: #e4f2f5;
+}
+
+/* Sekcje ogólne (home, port-i-trasy, o-nas, kontakt, kemping, poradnik, faq) */
+:root[data-theme="dark"] .origin,
+:root[data-theme="dark"] .coast-hero,
+:root[data-theme="dark"] .shore-card,
+:root[data-theme="dark"] .lake-day,
+:root[data-theme="dark"] .band,
+:root[data-theme="dark"] .sail-band,
+:root[data-theme="dark"] .camp-box,
+:root[data-theme="dark"] .wjm-card,
+:root[data-theme="dark"] .wjm-map-shell,
+:root[data-theme="dark"] .wjm-detail-card,
+:root[data-theme="dark"] .wjm-tabs,
+:root[data-theme="dark"] .wjm-layer-switch,
+:root[data-theme="dark"] .pack-panel,
+:root[data-theme="dark"] .faq-shell,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .origin,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .coast-hero,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .shore-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .lake-day,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .band,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .sail-band,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .camp-box,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-map-shell,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-detail-card,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-tabs,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-layer-switch,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .pack-panel,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .faq-shell {
+  background: #0b202a;
+  color: #e6f3f6;
+  border-color: #20495b;
+}
+:root[data-theme="dark"] .wjm-action-btn.ghost,
+:root[data-theme="dark"] .wjm-meta span,
+:root[data-theme="dark"] .wjm-tab,
+:root[data-theme="dark"] .wjm-map-bar,
+:root[data-theme="dark"] .wjm-panel,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-action-btn.ghost,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-meta span,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-tab,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-map-bar,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-panel {
+  background: #102a38;
+  color: #dcf0f4;
+  border-color: #245367;
+}
+:root[data-theme="dark"] .wjm-panel > p,
+:root[data-theme="dark"] .wjm-stop-btn small,
+:root[data-theme="dark"] .wjm-stops-head,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-panel > p,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-stop-btn small,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-stops-head {
+  color: #a6c5ce;
+}
+:root[data-theme="dark"] .wjm-stop-btn strong,
+:root[data-theme="dark"] .wjm-meta strong,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-stop-btn strong,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-meta strong {
+  color: #eef7f9;
+}
+:root[data-theme="dark"] .wjm-stop-btn:hover,
+:root[data-theme="dark"] .wjm-tabs [role="tab"][aria-selected="true"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-stop-btn:hover,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-tabs [role="tab"][aria-selected="true"] {
+  background: #163b4d;
+  color: #ffffff;
+}
+:root[data-theme="dark"] .wjm-tip,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-tip {
+  background: rgba(255, 207, 116, 0.12);
+  color: #ffe39e !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  :root[data-theme="dark"] #gora #nav > .lk-tab:not(.lk-inquiry):hover,
+  :root[data-theme="dark"] #gora #nav .flyout:hover,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav > .lk-tab:not(.lk-inquiry):hover,
+  :root:has(> head > meta[name="color-scheme"][content="dark"]) #gora #nav .flyout:hover {
+    color: #062834;
+    background: linear-gradient(160deg, #ffe49e, #ffcf68);
+    border-color: #ffe8b0;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 3px 0 #b87e22, 0 10px 24px rgba(0, 6, 12, 0.5);
+  }
+}
+:root[data-theme="dark"] .wjm-layer-switch button:not([aria-pressed="true"]),
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .wjm-layer-switch button:not([aria-pressed="true"]) {
+  color: #cce5eb;
+}
+
+/* Podstrony B2B: Rejsy morskie, Pośrednictwo, Reklama na jachtach w trybie Noc */
+:root[data-theme="dark"] .b2b-page,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .b2b-page {
+  --b2b-cream: #07171f;
+  --b2b-cream-2: #0b202b;
+  --b2b-surface: #0e2633;
+  --b2b-ink: #eaf5f7;
+  --b2b-muted: #a6c4cd;
+  --b2b-line: rgba(114, 210, 214, 0.22);
+  --b2b-line-strong: rgba(114, 210, 214, 0.36);
+  --b2b-mint-soft: #133947;
+  --b2b-gold-soft: #36290f;
+  --b2b-teal: #4ee1d4;
+}
+:root[data-theme="dark"] .b2b-page .b2b-kicker,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .b2b-page .b2b-kicker {
+  color: #ffcf74;
+}
+
+/* Formularze, inputy, selecty i modale <dialog> w trybie Noc */
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) input,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) select,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) textarea {
+  background: #102d3b;
+  color: #eef7f9;
+  border-color: #27586c;
+}
+:root[data-theme="dark"] dialog,
+:root[data-theme="dark"] #fc-compare,
+:root[data-theme="dark"] .fc-toolbar,
+:root[data-theme="dark"] .fc-matrix thead,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) dialog,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #fc-compare,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-toolbar,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .fc-matrix thead {
+  background: #0d2430;
+  color: #eaf5f7;
+  border: 1px solid #245064;
+}
+:root[data-theme="dark"] dialog::backdrop,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) dialog::backdrop {
+  background: rgba(2, 12, 18, 0.8);
+}
+
+/* Stopka w trybie Noc — jeszcze głębszy morski akcent oddzielony linią */
+:root[data-theme="dark"] footer,
+:root[data-theme="dark"] .marina-foot,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) footer,
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .marina-foot {
+  background: #041016;
+  border-top: 1px solid #1b3e4f;
+}
