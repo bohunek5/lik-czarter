@@ -1,4 +1,4 @@
-/* Katalog 18 jednostek. Kolory, typografia i szerokość kolumn pochodzą z port.css. */
+/* Katalog 17 jednostek. Kolory, typografia i szerokość kolumn pochodzą z port.css. */
 .ij{color:var(--navy)}
 .ij .catalog-top{background-image:linear-gradient(102deg,#041f28d9,#04242c7a 65%,#04242c22),linear-gradient(transparent 25%,#092e3980),url(niegocin.webp);background-size:cover;background-position:center 55%;padding-bottom:clamp(35px,4vw,70px)}
 .ij .catalog-top h1{font-size:clamp(3.2rem,5.9vw,6.6rem)}
@@ -320,3 +320,80 @@
 
 .ij #offer-search.ij-glass-bar .ij-reset-btn{background:transparent;color:#fff;border:1px solid #ffffff73;font-weight:600;box-shadow:none}
 .ij #offer-search.ij-glass-bar .ij-reset-btn:hover{background:#ffffff24}
+
+/* Karty w katalogu: skrót opłat (kaucja, sprzątanie, WC) */
+.ij-costs{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;padding-top:10px;border-top:1px dashed #d5e5e5}
+.ij-costs span{display:inline-flex;align-items:center;padding:4px 9px;border-radius:7px;background:#eef7f6;color:#0c4d55;font-size:.8rem;font-weight:630;line-height:1.25;font-variant-numeric:tabular-nums}
+.ij-costs span.is-wc{background:#fff4d8;color:#6c4308}
+.ij-costs span.is-wc-incl{background:#e3f6ee;color:#0c583c}
+
+/* Strona oferty: pasek kluczowych kosztów w pierwszym widoku */
+.ij-cost-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0 0;padding:10px;border-radius:14px;background:#f0f9f8;border:1px solid #cde4e2}
+.ij-cost-item{display:flex;flex-direction:column;gap:2px;min-width:0;padding:8px 10px;border-radius:10px;background:#fff;border:1px solid #d9ecea}
+.ij-cost-item.is-highlight{background:#fffaf0;border-color:#f0d696}
+.ij-cost-item span{font-size:.71rem;font-weight:680;color:#476770;text-transform:uppercase;letter-spacing:.03em;line-height:1.2}
+.ij-cost-item strong{font-size:.98rem;font-weight:750;color:#092e39;line-height:1.2;font-variant-numeric:tabular-nums}
+.ij-cost-item small{font-size:.76rem;color:#3d606a;line-height:1.28}
+
+/* Strona oferty: pełne informacje z Interjachtu + natywne animacje <details> (Modern Web Guidance) */
+.fc.ij .ij-info details summary{cursor:pointer;list-style:none}
+.fc.ij .ij-info details summary::-webkit-details-marker{display:none}
+.fc.ij .ij-info details summary .i-plus{transition:transform .24s ease}
+.fc.ij .ij-info details[open]>summary .i-plus{transform:rotate(45deg)}
+.fc.ij .ij-info details::details-content{interpolate-size:allow-keywords;overflow:clip;contain:layout}
+.fc.ij .ij-info details:not([open])::details-content{block-size:0}
+@media(prefers-reduced-motion:no-preference){
+ .fc.ij .ij-info details::details-content{transition:block-size .28s ease,content-visibility .28s ease allow-discrete,display .28s ease allow-discrete}
+}
+
+.ij-terms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 26px;margin:0}
+.fc.ij .ij-info .fc-terms .ij-terms-grid>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #dceaea}
+.fc.ij .ij-info .fc-terms .ij-terms-grid>div:nth-child(-n+2){border-top:0;padding-top:4px}
+.fc.ij .ij-info .fc-terms .ij-terms-grid dt{color:#41626c;font-size:.93rem;font-weight:520}
+.fc.ij .ij-info .fc-terms .ij-terms-grid dd{color:#092e39;font-size:.98rem;font-weight:680;text-align:right;max-width:60%;margin:0}
+.ij-terms-badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.84rem;font-weight:700;background:#fff1cc;color:#6c4308}
+.ij-terms-badge.is-ok{background:#e2f6ec;color:#0d5b3e}
+
+.ij-subhead{margin:20px 0 11px;font-size:.83rem;font-weight:750;letter-spacing:.05em;text-transform:uppercase;color:#0e5963}
+.ij-included-list{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.fc.ij .ij-info .ij-included-list li{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;background:#e6f6f0;color:#0c4d42;font-size:.91rem;font-weight:620}
+.ij-included-list li::before{content:'✓';font-weight:800;color:#0f7b65}
+
+.fc.ij .ij-info p.ij-desc{margin:0 0 18px;max-width:none;padding:15px 18px;border-radius:12px;background:#f5fbfa;border-left:3px solid #14838a;color:#1b434e;font-size:.97rem;font-weight:450;line-height:1.6}
+.fc.ij .ij-info p.ij-notice{margin:0 0 16px;max-width:none;padding:11px 15px;border-radius:10px;background:#fff8e6;border:1px solid #efd59a;color:#6b430b;font-size:.91rem;font-weight:550;line-height:1.48}
+
+.ij-equip-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:20px}
+.ij-equip-col{padding:15px 16px;border-radius:14px;background:#f7fbfb;border:1px solid #d8e9e8}
+.ij-equip-col h3{margin:0 0 10px;font-family:inherit;font-size:.88rem;font-weight:750;letter-spacing:.03em;text-transform:uppercase;color:#0e5963}
+.fc.ij .ij-info .ij-equip-col ul{display:flex;flex-direction:column;gap:7px;margin:0;padding:0;list-style:none}
+.fc.ij .ij-info .ij-equip-col li{display:flex;align-items:baseline;gap:8px;font-size:.93rem;line-height:1.4;color:#123742;font-weight:500}
+.fc.ij .ij-info .ij-equip-col li::before{content:'•';color:#15848b;font-weight:900;flex:none}
+
+.ij-port-box{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ij-port-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 16px;margin:0;font-size:.98rem;font-weight:620;color:#092e39}
+.ij-port-head small{font-size:.89rem;font-weight:500;color:#3c606a}
+.ij-port-tags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.fc.ij .ij-info .ij-port-tags li{display:inline-flex;align-items:center;padding:7px 12px;border-radius:10px;background:#eef6f7;color:#114652;font-size:.9rem;font-weight:580}
+.fc.ij .ij-info .ij-port-tags li.is-fee{background:#fff3d4;color:#6c4308;font-weight:680}
+.fc.ij .ij-info .ij-port-tags li.is-free{background:#e2f6ec;color:#0d5b3e;font-weight:680}
+
+@media(max-width:1180px){
+ .ij-cost-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:960px){
+ .ij-equip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .ij-terms-grid{grid-template-columns:1fr;gap:0}
+ .fc.ij .ij-info .fc-terms .ij-terms-grid>div:nth-child(2){border-top:1px solid #dceaea;padding-top:11px}
+ .ij-equip-grid{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:520px){
+ .ij-cost-strip{grid-template-columns:1fr 1fr;gap:7px;padding:10px;margin-top:14px}
+ .ij-cost-item{padding:7px 9px}
+ .ij-cost-item strong{font-size:.95rem}
+ .ij-cost-item small{font-size:.75rem}
+ .fc.ij .ij-info .fc-terms .ij-terms-grid>div{flex-direction:column;gap:2px}
+ .fc.ij .ij-info .fc-terms .ij-terms-grid dd{text-align:left;max-width:100%}
+ .ij-costs span{font-size:.76rem}
+}

@@ -23,10 +23,10 @@
  <link rel="stylesheet" href="app.css?v=1">
 
  <script defer src="../port.js?v=lik2027v10"></script>
- <script defer src="../brzeg.js?v=lik2027v10"></script>
+ <script defer src="../brzeg.js?v=lik2027v12"></script>
  <script defer src="../assets/leaflet/leaflet.js"></script>
- <script defer src="data.js?v=1"></script>
- <script defer src="app.js?v=1"></script>
+ <script defer src="data.js?v=lik2027v12"></script>
+ <script defer src="app.js?v=lik2027v12"></script>
 </head>
 <body class="inner pc-page">
  <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -71,7 +71,7 @@
      <div class="pc-boat-select-wrap">
       <label class="sr" for="pc-boat-select">Wybierz zarezerwowany jacht z floty LIK Czarter</label>
       <select id="pc-boat-select">
-       <option value="">Dowolny jacht z floty LIK (18 ofert)</option>
+       <option value="">Dowolny jacht z floty LIK (17 ofert)</option>
       </select>
       <svg aria-hidden="true" class="i i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
      </div>
@@ -143,7 +143,7 @@
        <div class="pc-chip-row" role="group" aria-label="Opcje dodatkowe listy">
         <button type="button" class="pc-chip" data-pack-toggle="cold" aria-pressed="false">Chłodniejsze noce (Maj / Wrzesień)</button>
         <button type="button" class="pc-chip" data-pack-toggle="kids" aria-pressed="false">Dzieci na pokładzie</button>
-        <button type="button" class="pc-chip" data-pack-toggle="dog" aria-pressed="false">Pies na jachcie (+150 zł)</button>
+        <button type="button" class="pc-chip" data-pack-toggle="dog" aria-pressed="false">Pies na jachcie (dozwolone)</button>
         <button type="button" class="pc-chip" data-pack-toggle="onlyUnchecked" aria-pressed="false">Pokaż tylko niezpakowane</button>
        </div>
       </div>
@@ -190,7 +190,7 @@
      <div class="pc-sec-head">
       <div>
        <h2>Mapa portu: <em>Yacht Port Piękna Góra 4C</em></h2>
-       <p class="pc-sec-sub" id="pc-port-hours-live">Wszystkie 18 jachtów LIK Czarter odbierasz i oddajesz w jednej bazie na styku jezior Tajty i Kisajno.</p>
+       <p class="pc-sec-sub" id="pc-port-hours-live">Wszystkie 17 jachtów LIK Czarter odbierasz i oddajesz w jednej bazie na styku jezior Tajty i Kisajno.</p>
       </div>
       <div class="pc-chip-row">
        <a class="pc-btn-sm pc-btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=54.028967,21.727695" target="_blank" rel="noopener noreferrer">Nawiguj w Google Maps</a>
@@ -423,7 +423,7 @@
   <h2 id="ask-title">Zapytaj o termin</h2>
   <p>Możesz zadzwonić <a class="call" href="tel:+48668477351" aria-label="Zadzwoń +48 668 477 351"><svg class="lk-ico lk-ico-phone" aria-hidden="true" focusable="false" viewBox="0 0 48 48"><g class="lk-move"><path fill="url(#lk-sea)" d="M12.5 9h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C22 44.3 8.2 30.5 6.8 13.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="url(#lk-mint)" d="M10.5 7h6.6c1.7 0 3 1.2 3.4 2.8l1.7 6.6c.4 1.4-.2 2.8-1.4 3.6l-3 2c2.3 4.7 6.1 8.5 10.8 10.8l2-3c.8-1.2 2.2-1.8 3.6-1.4l6.6 1.7c1.6.4 2.8 1.7 2.8 3.4v6c0 2.5-2.1 4.4-4.5 4.2C20 42.3 6.2 28.5 4.8 11.4c-.2-2.4 1.8-4.4 4.2-4.4Z"/><path fill="#fff" opacity=".55" d="M10.2 9.8h5c.9 0 1.6.6 1.8 1.4l1 4c-2.4-1.1-5.6-1.5-8.4-1.4-.3-2.2.1-4 .6-4Zm2.2 14c1.8 4.5 5.3 8.5 10.2 11.2-5.4-1.4-9.8-5.6-11.6-10.9Z"/><path fill="none" stroke="url(#lk-sun)" stroke-width="3.6" stroke-linecap="round" d="M28.5 11.5a9.5 9.5 0 0 1 9.5 9.5"/><path fill="none" stroke="url(#lk-coral)" stroke-width="3.4" stroke-linecap="round" d="M28.5 4.5a16.5 16.5 0 0 1 16.5 16.5"/></g></svg><span>+48 668 477 351</span></a> lub przygotować SMS / e-mail. Cenę i dostępność potwierdzamy indywidualnie.</p>
   <form id="request">
-   <div class="pair"><label>Jacht lub nr oferty<select name="boat"><option value="">Poproszę o propozycję</option><optgroup label="Jachty według numeru oferty"><option value="oferta-56838" data-number="56838" data-model="antila-24-4" data-max="6">Antila 24.4 · nr 56838</option><option value="oferta-56198" data-number="56198" data-model="antila-26cc" data-max="8">Antila 26cc · nr 56198</option><option value="oferta-56199" data-number="56199" data-model="antila-26cc" data-max="8">Antila 26cc · nr 56199</option><option value="oferta-56196" data-number="56196" data-model="antila-27" data-max="10">Antila 27 · nr 56196</option><option value="oferta-56629" data-number="56629" data-model="antila-27" data-max="10">Antila 27 · nr 56629</option><option value="oferta-56630" data-number="56630" data-model="antila-27" data-max="10">Antila 27 · nr 56630</option><option value="oferta-56835" data-number="56835" data-model="antila-27" data-max="10">Antila 27 · nr 56835</option><option value="oferta-56439" data-number="56439" data-model="antila-30" data-max="8">Antila 30 · nr 56439</option><option value="oferta-56834" data-number="56834" data-model="antila-30" data-max="10">Antila 30 · nr 56834</option><option value="oferta-56631" data-number="56631" data-model="maxus-33-1-rs" data-max="10">Maxus 33.1 RS · nr 56631</option><option value="oferta-56191" data-number="56191" data-model="phobos-21" data-max="4">Phobos 21 · nr 56191</option><option value="oferta-56192" data-number="56192" data-model="phobos-21" data-max="4">Phobos 21 · nr 56192</option><option value="oferta-56193" data-number="56193" data-model="phobos-21" data-max="4">Phobos 21 · nr 56193</option><option value="oferta-56194" data-number="56194" data-model="phobos-21" data-max="4">Phobos 21 · nr 56194</option><option value="oferta-56840" data-number="56840" data-model="phobos-24-5" data-max="8">Phobos 24.5 · nr 56840</option><option value="oferta-56839" data-number="56839" data-model="phobos-25" data-max="8">Phobos 25 · nr 56839</option><option value="oferta-56836" data-number="56836" data-model="sedna-26" data-max="7">Sedna 26 · nr 56836</option><option value="oferta-56837" data-number="56837" data-model="solina-22" data-max="4">Solina 22 · nr 56837</option></optgroup></select></label><label>Liczba osób<select name="crew"><option value="">Do ustalenia</option><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option><option value="7">7 osób</option><option value="8">8 osób</option><option value="9">9 osób</option><option value="10">10 osób</option></select></label></div>
+   <div class="pair"><label>Jacht lub nr oferty<select name="boat"><option value="">Poproszę o propozycję</option><optgroup label="Jachty według numeru oferty"><option value="oferta-56838" data-number="56838" data-model="antila-24-4" data-max="6">Antila 24.4 · nr 56838</option><option value="oferta-56198" data-number="56198" data-model="antila-26cc" data-max="8">Antila 26cc · nr 56198</option><option value="oferta-56199" data-number="56199" data-model="antila-26cc" data-max="8">Antila 26cc · nr 56199</option><option value="oferta-56196" data-number="56196" data-model="antila-27" data-max="10">Antila 27 · nr 56196</option><option value="oferta-56629" data-number="56629" data-model="antila-27" data-max="10">Antila 27 · nr 56629</option><option value="oferta-56630" data-number="56630" data-model="antila-27" data-max="10">Antila 27 · nr 56630</option><option value="oferta-56835" data-number="56835" data-model="antila-27" data-max="10">Antila 27 · nr 56835</option><option value="oferta-56834" data-number="56834" data-model="antila-30" data-max="10">Antila 30 · nr 56834</option><option value="oferta-56631" data-number="56631" data-model="maxus-33-1-rs" data-max="10">Maxus 33.1 RS · nr 56631</option><option value="oferta-56191" data-number="56191" data-model="phobos-21" data-max="4">Phobos 21 · nr 56191</option><option value="oferta-56192" data-number="56192" data-model="phobos-21" data-max="4">Phobos 21 · nr 56192</option><option value="oferta-56193" data-number="56193" data-model="phobos-21" data-max="4">Phobos 21 · nr 56193</option><option value="oferta-56194" data-number="56194" data-model="phobos-21" data-max="4">Phobos 21 · nr 56194</option><option value="oferta-56840" data-number="56840" data-model="phobos-24-5" data-max="8">Phobos 24.5 · nr 56840</option><option value="oferta-56839" data-number="56839" data-model="phobos-25" data-max="8">Phobos 25 · nr 56839</option><option value="oferta-56836" data-number="56836" data-model="sedna-26" data-max="7">Sedna 26 · nr 56836</option><option value="oferta-56837" data-number="56837" data-model="solina-22" data-max="4">Solina 22 · nr 56837</option></optgroup></select></label><label>Liczba osób<select name="crew"><option value="">Do ustalenia</option><option value="1">1 osoba</option><option value="2">2 osoby</option><option value="3">3 osoby</option><option value="4">4 osoby</option><option value="5">5 osób</option><option value="6">6 osób</option><option value="7">7 osób</option><option value="8">8 osób</option><option value="9">9 osób</option><option value="10">10 osób</option></select></label></div>
    <div class="date-pair"><label>Odbiór<input name="from" type="date"></label><label>Zwrot<input name="to" type="date"></label></div>
    <label>Dodatkowe pytania <small>(opcjonalnie)</small><textarea name="extra" rows="2" maxlength="400" placeholder="Np. czy w tym terminie można zabrać psa?"></textarea></label>
    <p class="error" role="alert"></p>

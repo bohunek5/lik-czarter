@@ -1,7 +1,7 @@
 'use strict';
 /**
  * LIK Czarter — Asystent „Przed czarterem” (kontroler aplikacji)
- * Obsługuje: Checklista + personalizacja pod 18 jachtów, Mapa portu Leaflet,
+ * Obsługuje: Checklista + personalizacja pod 17 jachtów, Mapa portu Leaflet,
  * Planer 6 tras WJM Leaflet, Interaktywna diagnostyka usterek z eskalacją SMS/tel.
  */
 (() => {
@@ -160,11 +160,11 @@
         `<span class="pc-boat-pill"><strong>Baza:</strong> Yacht Port Piękna Góra 4C</span>`,
         `<span class="pc-boat-pill"><strong>Odbiór:</strong> 16:00–19:00</span>`,
         `<span class="pc-boat-pill"><strong>Zwrot:</strong> 09:00–12:00</span>`,
-        `<span class="pc-boat-pill"><strong>Flota:</strong> 18 jachtów · Giżycko</span>`,
+        `<span class="pc-boat-pill"><strong>Flota:</strong> 17 jachtów · Giżycko</span>`,
       ].join('');
       return;
     }
-    const wcLabel = boat.wcType === 'marine' ? 'WC stacjonarne (morskie)' : 'WC chemiczne';
+    const wcLabel = boat.wcType === 'marine' ? 'WC stacjonarne (w cenie)' : 'WC chemiczne (opcjonalnie 50 zł)';
     const extras = [];
     if (boat.features.thruster) extras.push('ster strumieniowy');
     if (boat.features.heating) extras.push('ogrzewanie');
@@ -286,16 +286,16 @@
       if (boat) {
         return `Dla ${boat.model} (nr ${boat.id}): kaucja zwrotna ${boat.deposit} zł + obowiązkowe sprzątanie ${boat.cleaning} zł.`;
       }
-      return 'Kaucja zwrotna od 1200 zł (Phobos 21/Solina 22) do 2500 zł (Antila 30/Maxus 33.1 RS) + sprzątanie 180–250 zł.';
+      return 'Kaucja zwrotna: 1 000 zł (mniejsze jachty do 26 stóp), 1 500 zł (Antila 27) lub 2 000 zł (Antila 30 / Maxus 33.1 RS) + obowiązkowe sprzątanie 150–200 zł.';
     }
     if (item.tipDynamic === 'wc') {
       if (boat && boat.wcType === 'marine') {
-        return `Twój jacht (${boat.model}) ma WC stacjonarne (morskie) — używaj wyłącznie cienkiego papieru, ZERO chusteczek nawilżanych i ręczników papierowych!`;
+        return `Twój jacht (${boat.model}) ma WC stacjonarne (w cenie) — używaj wyłącznie cienkiego papieru, ZERO chusteczek nawilżanych i ręczników papierowych!`;
       }
       if (boat && boat.wcType === 'chemical') {
-        return `Twój jacht (${boat.model}) ma WC chemiczne — płyny są w komplecie przy wypożyczeniu (80 zł/rejs). Pamiętaj o opróżnieniu kasety przed zwrotem!`;
+        return `Twój jacht (${boat.model}) ma zamykaną kabinę WC — toaleta chemiczna na czas rejsu jest opcjonalna (50 zł). Pamiętaj o opróżnieniu kasety przed zwrotem!`;
       }
-      return 'Na jachtach z WC stacjonarnym (56439, 56834) cienki papier i zero chusteczek; przy WC chemicznym (80 zł/rejs) płyny są w zestawie.';
+      return 'Antila 30 (56834) ma WC stacjonarne (cienki papier, zero chusteczek); na pozostałych jachtach toaleta chemiczna jest opcjonalna (50 zł za rejs).';
     }
     if (item.tipDynamic === 'engine') {
       if (boat) {
@@ -585,7 +585,7 @@
     if (boat) {
       el.innerHTML = `Dla wybranego jachtu <strong>${esc(boat.model)} nr ${esc(boat.id)}</strong>: odbiór <strong>${esc(boat.pickup)}</strong>, zwrot <strong>${esc(boat.dropoff)}</strong> · ${esc(boat.fuelRule)}.`;
     } else {
-      el.innerHTML = `Standardowo odbiór <strong>16:00–19:00</strong>, zwrot <strong>09:00–12:00</strong> (Antila 30 nr 56439: 15:00–19:00 / 08:00–11:00).`;
+      el.innerHTML = `Standardowo odbiór <strong>16:00–19:00</strong>, zwrot <strong>09:00–12:00</strong> (wszystkie 17 jachtów w Yacht Porcie Piękna Góra 4C).`;
     }
   }
 

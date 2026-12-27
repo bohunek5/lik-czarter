@@ -10,7 +10,7 @@
   const BASE_PORT = {
     name: 'Yacht Port Piękna Góra 4C',
     coords: [54.028967, 21.727695],
-    desc: 'Port bazowy LIK Czarter (styk jezior Tajty i Kisajno). Stąd wypływają wszystkie 18 jachtów.',
+    desc: 'Port bazowy LIK Czarter (styk jezior Tajty i Kisajno). Stąd wypływają wszystkie 17 jachtów.',
   };
 
   // Orientacyjny przebieg trasy na podkładzie OpenStreetMap z Pięknej Góry na południe do ujścia Kanału Tałckiego

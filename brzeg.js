@@ -244,7 +244,7 @@
     ['Szukaj jachtu', 'Pokaż oferty'],
     ['Zapytaj o termin', 'SMS lub e-mail'],
     ['Zapytaj SMS-em', 'SMS lub e-mail'],
-    ['Zobacz 18 ofert', 'Wybierz jacht'],
+    ['Zobacz 17 ofert', 'Wybierz jacht'],
     ['Zastosuj', 'Ustaw daty'],
     ['Szczegóły', 'Zobacz jacht'],
     ['Zobacz kalendarz', 'Wybierz daty'],
