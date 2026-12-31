@@ -230,7 +230,7 @@ html.lk-theme-anim .table-wrapper {
     color: #b5d2da;
   }
   & .eyebrow { color: #5ee6d8; }
-  & .year-mark text { fill: #072834; }
+  & .year-mark text, & .year-mark-orbit text { fill: #072834; }
   & .sail-image, & .fc .cover, & .fc .ij-photo, & .gpic, & .mz-window, & .pa-media, & .gmap-frame {
     background: #0c2633;
   }

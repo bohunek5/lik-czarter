@@ -1,0 +1,25 @@
+{
+  "name": "LIK Czarter — Czarter jachtów na Mazurach",
+  "short_name": "LIK Czarter",
+  "description": "Czarter 17 jachtów żaglowych z Yacht Port Piękna Góra koło Giżycka, rejsy morskie i stażowe, pośrednictwo jachtów oraz kemping. Ponad 30 lat tradycji.",
+  "lang": "pl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07171f",
+  "theme_color": "#092e39",
+  "icons": [
+    {
+      "src": "/assets/favicon-lik.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/logo-lik.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
