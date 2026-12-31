@@ -95,7 +95,7 @@ Options -Indexes
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
   # Dane aktualizowane na bieżąco z Tab5 (kalendarze i cenniki): krótkie odświeżanie
-  <FilesMatch "^(terminarz-dane|cennik-dane)\.js$">
+  <FilesMatch "^(dane-floty|terminarz-dane|cennik-dane)\.js$">
     Header set Cache-Control "public, max-age=300, must-revalidate"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt|webmanifest)$">
