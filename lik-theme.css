@@ -333,11 +333,24 @@ html.lk-theme-anim .table-wrapper {
     background: #0d2531; color: #eef7f9; border: 1px solid #224b5d;
     box-shadow: 0 14px 36px rgba(0, 8, 14, 0.56);
   }
-  & .landing #search { background: rgba(7, 27, 36, 0.86); border-color: rgba(114, 210, 214, 0.34); }
+  & .landing #search {
+    background: rgba(8, 13, 21, 0.38);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-color: rgba(255, 255, 255, 0.28);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 16px 38px rgba(0, 6, 14, 0.34);
+  }
+  & .landing #search .field:not(:first-child) { border-color: rgba(255, 255, 255, 0.24); }
+  & .landing #search .field > span, & .landing #search .field > span > span { color: #f6f9fc; }
+  & .landing #calendar {
+    background: rgba(10, 16, 24, 0.93);
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #f4f8fb;
+  }
   & #search .field > span, & #search .field select, & .fc #search .field span, & .fc #search .field select { color: #eef7f9; }
-  & #search .field > span > span, & .fc #search .field span span { color: #9ec0ca; }
+  & #search .field > span > span, & .fc #search .field span span { color: #d3e2ec; }
   & #search .field:not(:first-child), & .fc #search .field:not(:first-child) { border-color: #214a5c; }
-  & #search .btn, & .fc #search .btn { background: #ffcf74; color: #072834; }
+  & #search .btn, & .fc #search .btn { background: linear-gradient(180deg, #ffdd7e 0%, #ffbe3a 100%); color: #081c28; }
 
   & .fc .card, & .fc .ij-card, & .fc-tile, & .sail-choice, & .archive, & .extra-card, & .step-lanes > a, & .gcard, & .pa-card {
     background: #0d2430;

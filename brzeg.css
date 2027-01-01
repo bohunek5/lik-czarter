@@ -1871,27 +1871,137 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
 .rodo-meta{font-size:.86rem;color:#52727a;margin-top:8px}
 
 /* Mobile hero viewport fit (Modern Web Guidance: 100svh + form-factor-adaptation)
-   Cała wyszukiwarka #search wraz z przyciskiem „Szukaj jachtu” mieści się na 1. ekranie iOS/Android. */
+   Wyżej tytuł, cała żaglówka widoczna w oknie wody nad #search, ciemny glassmorphism przepuszczający tło,
+   pełny złoty przycisk „Szukaj jachtu” z żywą lupą (lewo -> dół -> powrót) i czytelne otwierane panele. */
+.landing #search{
+ background:rgba(8,13,21,.38);
+ -webkit-backdrop-filter:blur(18px) saturate(150%);
+ backdrop-filter:blur(18px) saturate(150%);
+ border:1px solid rgba(255,255,255,.28);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 38px rgba(0,6,14,.32);
+}
+.landing #search .field:not(:first-child){border-color:rgba(255,255,255,.24)}
+.landing #search .field>span{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.landing #search .field>span>span,
+.landing #search .field select,
+.landing #search .gp-trigger{color:rgba(244,248,252,.92);text-shadow:0 1px 3px rgba(0,0,0,.52)}
+.landing #search .field .i-down{color:rgba(255,255,255,.88)}
+.landing #search .btn{
+ background:linear-gradient(180deg,#ffdd7e 0%,#ffbe3a 100%)!important;
+ color:#081c28!important;
+ border:1px solid #ffe7a3!important;
+ box-shadow:0 6px 18px rgba(0,0,0,.28);
+ opacity:1;
+}
+.landing #search .btn:hover,.landing #search .btn:focus-visible{
+ background:linear-gradient(180deg,#ffe599 0%,#ffc952 100%)!important;
+ color:#05151f!important;
+}
+
+/* Lupa na przycisku „Szukaj jachtu”: cykliczny skan w lewo -> w dół -> powrót na pozycję bazową */
+@media(prefers-reduced-motion:no-preference){
+ :is(#search,#offer-search) .btn .lk-ico-search .lk-move{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:lk-lens-scan 3.8s cubic-bezier(.4,0,.2,1) infinite;
+ }
+ @keyframes lk-lens-scan{
+  0%,42%,100%{transform:translate(0,0) rotate(0deg) scale(1)}
+  56%{transform:translate(-5.5px,-.5px) rotate(-14deg) scale(1.08)}
+  72%{transform:translate(-2px,4.5px) rotate(6deg) scale(1.1)}
+  86%{transform:translate(1px,-1px) rotate(-3deg) scale(1.03)}
+ }
+}
+
+/* Otwierane elementy wyszukiwarki: spójny, wysoce czytelny ciemny glassmorphism (bez zimnej zieleni) */
+.glass-picker{
+ background:rgba(10,15,23,.9)!important;
+ -webkit-backdrop-filter:blur(26px) saturate(145%);
+ backdrop-filter:blur(26px) saturate(145%);
+ border:1px solid rgba(255,255,255,.24);
+ color:#f6f9fc;
+ box-shadow:0 20px 54px rgba(0,6,14,.62),inset 0 1px 0 rgba(255,255,255,.16);
+}
+@media(min-width:701px){.glass-picker{min-width:296px}}
+.glass-picker .gp-head{border-bottom-color:rgba(255,255,255,.14)}
+.glass-picker .gp-opt{color:#f2f6fa}
+.glass-picker .gp-opt:hover,.glass-picker .gp-opt:focus-visible{background:rgba(255,255,255,.13);color:#fff}
+.glass-picker .gp-opt[aria-selected="true"]{
+ background:linear-gradient(90deg,rgba(255,207,116,.26),rgba(255,207,116,.11));
+ box-shadow:inset 0 0 0 1px rgba(255,207,116,.55);
+ color:#fff;
+}
+.glass-picker .gp-meta{color:#c0cfdc}
+.glass-picker .gp-opt[aria-selected="true"] .gp-meta{color:#ffe29a}
+
+.landing #calendar{
+ background:rgba(10,16,24,.93);
+ -webkit-backdrop-filter:blur(26px) saturate(145%);
+ backdrop-filter:blur(26px) saturate(145%);
+ color:#f4f8fb;
+ border:1px solid rgba(255,255,255,.22);
+ box-shadow:0 24px 60px rgba(0,6,14,.68),inset 0 1px 0 rgba(255,255,255,.14);
+}
+.landing #calendar::backdrop{background:rgba(4,8,14,.62);backdrop-filter:blur(5px)}
+.landing #calendar h2,.landing #calendar #month,.landing #calendar label{color:#fff}
+.landing #calendar input{
+ background:rgba(255,255,255,.09)!important;
+ color:#fff!important;
+ border-color:rgba(255,255,255,.26)!important;
+}
+.landing #calendar input.active{
+ border-color:#ffcf74!important;
+ background:rgba(255,207,116,.16)!important;
+}
+.landing #calendar .round{
+ background:rgba(255,255,255,.1);
+ border-color:rgba(255,255,255,.24);
+ color:#fff;
+}
+.landing #calendar .round:hover{background:rgba(255,255,255,.2)}
+.landing #calendar #days span{color:#b4c4d2}
+.landing #calendar #days button{color:#f3f7fa}
+.landing #calendar #days button:disabled{color:#6f8191;opacity:.45}
+.landing #calendar #days button:not(:disabled):hover{background:rgba(255,207,116,.28);color:#fff}
+.landing #calendar #days .between{background:rgba(255,207,116,.2);color:#fff}
+.landing #calendar #days .edge{background:#ffcf74;color:#081c28;font-weight:750}
+.landing #calendar #cal-note{color:#c9d6e2}
+.landing #calendar .link{color:#ffda85}
+.landing #calendar #set-dates{
+ background:linear-gradient(180deg,#ffdd7e 0%,#ffbe3a 100%)!important;
+ color:#081c28!important;
+ border:1px solid #ffe7a3!important;
+}
+
 @media(max-width:767px){
  .origin-shot .year-mark-link{bottom:-6%;right:8px}
  .landing .hero{
   min-height:100svh;
   height:auto;
   justify-content:space-between;
-  padding:150px 0 max(12px,env(safe-area-inset-bottom));
+  padding:148px 0 max(12px,env(safe-area-inset-bottom));
  }
  .landing .hero-in{
   flex:1 1 auto;
   display:flex;
-  align-items:center;
-  padding:clamp(8px,1.8svh,22px) 0 clamp(8px,1.6svh,18px);
+  align-items:flex-start;
+  padding:clamp(6px,1.4svh,14px) 0 0;
+ }
+ .landing .hero .eyebrow,
+ .landing .hero h1,
+ .landing .home-port,
+ .landing .explore{
+  text-shadow:0 2px 14px rgba(0,8,16,.62),0 1px 3px rgba(0,8,16,.7);
  }
  .landing .panorama video{
-  height:100%;
-  object-position:48% 58%;
+  top:-22%;
+  height:124%;
+  width:100%;
+  object-fit:cover;
+  object-position:62% 50%;
  }
  .landing .panorama::after{
-  background:linear-gradient(180deg,rgba(3,30,36,.82) 0%,rgba(6,36,47,.34) 24%,rgba(6,36,47,.12) 48%,rgba(6,36,47,.72) 76%,rgba(6,36,47,.94) 100%);
+  background:linear-gradient(180deg,rgba(4,10,18,.68) 0%,rgba(4,10,18,.34) 24%,rgba(4,10,18,.08) 46%,rgba(4,10,18,.12) 72%,rgba(4,10,18,.36) 100%);
  }
 }
 @media(max-width:600px){
@@ -1906,43 +2016,50 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
  #gora .lk-pic{width:29px;height:29px}
  .landing .hero{
   min-height:100svh;
-  padding:132px 0 max(12px,env(safe-area-inset-bottom));
+  padding:130px 0 max(12px,env(safe-area-inset-bottom));
+ }
+ .landing .panorama video{
+  top:-59%;
+  height:161%;
+  width:100%;
+  object-fit:cover;
+  object-position:58% 50%;
  }
  .landing .hero-in{
-  padding:clamp(6px,1.4svh,18px) 0 clamp(6px,1.4svh,16px);
-  align-items:center;
+  padding:clamp(4px,1svh,12px) 0 0;
+  align-items:flex-start;
  }
  .landing .hero .eyebrow{
-  margin-bottom:clamp(6px,1.2svh,12px);
+  margin-bottom:clamp(5px,1svh,10px);
   font-size:.61rem;
   letter-spacing:.1em;
   gap:8px;
  }
  .landing .hero h1{
-  font-size:clamp(3.15rem,1.25rem + 9.2vw,4.55rem);
+  font-size:clamp(3.05rem,1.2rem + 8.8vw,4.35rem);
   line-height:.82;
  }
  .landing .hero em{
   font-size:.63em;
-  margin-top:.12em;
+  margin-top:.1em;
  }
  .landing .home-port{
-  margin-top:clamp(6px,1.2svh,12px);
+  margin-top:clamp(4px,.9svh,10px);
   font-size:.86rem;
-  min-height:44px;
+  min-height:40px;
  }
  .landing .reel{
-  margin-bottom:clamp(8px,1.4svh,14px);
+  margin-bottom:clamp(8px,1.2svh,12px);
  }
- .landing .hero .round{width:44px;height:44px}
+ .landing .hero .round{width:42px;height:42px;min-height:42px}
  .landing #search{
   padding:10px 12px;
   gap:8px 0;
-  border-radius:14px;
-  background:rgba(5,31,37,.76);
-  -webkit-backdrop-filter:blur(18px);
-  backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,.28);
+  border-radius:16px;
+  background:rgba(8,13,21,.36);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+  border:1px solid rgba(255,255,255,.3);
  }
  .landing #search .field{
   min-height:44px;
@@ -1969,7 +2086,7 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
   min-height:48px;
   margin-top:2px;
   font-size:.98rem;
-  border-radius:10px;
+  border-radius:11px;
  }
 }
 @media(max-width:600px) and (max-height:700px){
@@ -1980,13 +2097,13 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
  }
  #gora .lk-pic{width:26px;height:26px}
  .landing .hero{
-  padding-top:120px;
+  padding-top:118px;
   padding-bottom:max(10px,env(safe-area-inset-bottom));
  }
- .landing .hero-in{padding:4px 0}
- .landing .hero .eyebrow{margin-bottom:5px;font-size:.58rem}
- .landing .hero h1{font-size:clamp(2.85rem,1rem + 8.4vw,3.65rem);line-height:.8}
- .landing .home-port{margin-top:4px;min-height:38px;font-size:.82rem}
+ .landing .hero-in{padding:2px 0 0}
+ .landing .hero .eyebrow{margin-bottom:4px;font-size:.58rem}
+ .landing .hero h1{font-size:clamp(2.8rem,1rem + 8.1vw,3.55rem);line-height:.8}
+ .landing .home-port{margin-top:3px;min-height:36px;font-size:.82rem}
  .landing .reel{margin-bottom:6px}
  .landing .hero .round{width:40px;height:40px;min-height:40px}
  .landing #search{padding:9px 10px;gap:6px 0}
