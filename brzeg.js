@@ -594,3 +594,64 @@
   document.addEventListener('visibilitychange', syncAll);
   reduced.addEventListener('change', syncAll);
 })();
+
+// Zwijana w górę wyszukiwarka na mobile na stronie głównej (.landing #search)
+;(() => {
+  const form = document.querySelector('.landing #search');
+  if (!form) return;
+  const submitBtn = form.querySelector('button[type="submit"]');
+  const closeBtn = document.getElementById('search-collapse');
+  const mobMQ = matchMedia('(max-width: 767px)');
+
+  function setCollapsed(collapsed) {
+    form.dataset.mobCollapsed = collapsed ? 'true' : 'false';
+    if (submitBtn) submitBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+  }
+
+  function isOverlayOpen() {
+    const cal = document.getElementById('calendar');
+    if (cal && cal.open) return true;
+    return !!document.querySelector('.glass-picker:popover-open');
+  }
+
+  // Pierwsze tapnięcie w „Szukaj jachtu” na mobile rozwija panel w górę; drugie wysyła formularz
+  form.addEventListener('submit', e => {
+    if (mobMQ.matches && form.dataset.mobCollapsed === 'true') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      setCollapsed(false);
+    }
+  }, true);
+
+  if (submitBtn) {
+    submitBtn.addEventListener('click', e => {
+      if (mobMQ.matches && form.dataset.mobCollapsed === 'true') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        setCollapsed(false);
+      }
+    }, true);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', e => {
+      e.preventDefault();
+      setCollapsed(true);
+      submitBtn?.focus({ preventScroll: true });
+    });
+  }
+
+  document.addEventListener('click', e => {
+    if (!mobMQ.matches || form.dataset.mobCollapsed !== 'false') return;
+    if (isOverlayOpen()) return;
+    if (e.target.closest('#search, #calendar, .glass-picker')) return;
+    setCollapsed(true);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && mobMQ.matches && form.dataset.mobCollapsed === 'false' && !isOverlayOpen()) {
+      setCollapsed(true);
+      submitBtn?.focus({ preventScroll: true });
+    }
+  });
+})();

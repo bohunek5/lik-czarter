@@ -2121,4 +2121,166 @@ font font{background-color:transparent!important;box-shadow:none!important;posit
  contain-intrinsic-size:auto 560px;
 }
 
+/* ═══ ZWIJANA W GÓRĘ WYSZUKIWARKA NA MOBILE + WSPÓLNA SIATKA 92% + WYŚRODKOWANY TELEFON ═══ */
+.lk-search-mob-head,.lk-mob-chev{display:none}
+
+@media(max-width:960px){
+ :root{--gutter:4%}
+ .wrap,
+ #live-rates-mount .wrap,
+ #gora .head,
+ #gora .head.wrap{
+  width:calc(100% - var(--gutter)*2)!important;
+  max-width:none;
+  margin-inline:auto;
+ }
+ .b2b-wrap{
+  width:calc(100% - var(--gutter)*2)!important;
+  padding-inline:0!important;
+  margin-inline:auto;
+ }
+ #gora #nav:not(.expanded){
+  left:var(--gutter)!important;
+  right:var(--gutter)!important;
+ }
+ #gora .head-links{
+  flex:1 1 auto;
+  justify-content:flex-end;
+  min-width:0;
+ }
+ #gora .head-links .call{
+  margin-inline:auto;
+  padding-inline:4px;
+  justify-content:center;
+ }
+ #gora.is-head-floating .head{
+  width:calc(100% - var(--gutter)*2)!important;
+  padding-inline:12px;
+ }
+ #gora.is-head-floating:has(#nav.expanded) .head{
+  width:100%!important;
+  padding-inline:var(--gutter);
+ }
+}
+
+@media(max-width:767px){
+ .landing .finder{
+  position:relative;
+  z-index:12;
+  min-height:62px;
+ }
+ .landing #search{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  width:100%;
+  min-height:0;
+  margin:0;
+  transform-origin:bottom center;
+ }
+ .landing #search[data-mob-collapsed="true"]{
+  grid-template-columns:1fr;
+  padding:6px;
+  gap:0;
+  border-radius:16px;
+  background:rgba(8,13,21,.34);
+  -webkit-backdrop-filter:blur(16px) saturate(150%);
+  backdrop-filter:blur(16px) saturate(150%);
+ }
+ .landing #search[data-mob-collapsed="true"] .field,
+ .landing #search[data-mob-collapsed="true"] .lk-search-mob-head{
+  display:none!important;
+ }
+ .landing #search[data-mob-collapsed="true"] .btn{
+  grid-column:1 / -1;
+  margin-top:0;
+  min-height:48px;
+  position:relative;
+  justify-content:center;
+ }
+ .landing #search[data-mob-collapsed="true"] .lk-mob-chev{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  position:absolute;
+  right:14px;
+  width:24px;
+  height:24px;
+  border-radius:999px;
+  background:rgba(8,28,40,.14);
+  color:#081c28;
+ }
+ .landing #search[data-mob-collapsed="true"] .lk-mob-chev .i{
+  width:15px;
+  height:15px;
+  stroke-width:2.4;
+ }
+ .landing #search[data-mob-collapsed="false"]{
+  background:rgba(8,13,21,.72);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:0 -10px 38px rgba(0,6,14,.55),inset 0 1px 0 rgba(255,255,255,.24);
+ }
+ .landing #search[data-mob-collapsed="false"] .lk-search-mob-head{
+  grid-column:1 / -1;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 2px 6px;
+  border-bottom:1px solid rgba(255,255,255,.16);
+  margin-bottom:2px;
+ }
+ .landing #search[data-mob-collapsed="false"] .lk-search-mob-head strong{
+  font-size:.88rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  color:#fff;
+ }
+ .landing #search[data-mob-collapsed="false"] .lk-search-close{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:34px;
+  height:34px;
+  min-height:34px;
+  border-radius:50%;
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.2);
+ }
+ .landing #search[data-mob-collapsed="false"] .lk-search-close .i{
+  width:15px;
+  height:15px;
+  stroke-width:2.4;
+ }
+ .landing .reel{
+  transition:opacity .2s ease,transform .2s ease;
+ }
+ .landing .hero:has(#search[data-mob-collapsed="false"]) .reel{
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+ }
+ .landing #search[data-mob-collapsed="false"] .lk-mob-chev{display:none}
+}
+@media(max-width:600px){
+ .landing .panorama video{
+  top:-44%;
+  height:146%;
+  object-position:56% 50%;
+ }
+}
+
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+ .landing #search[data-mob-collapsed="false"]{
+  animation:lk-search-rise .26s cubic-bezier(.16,1,.3,1) both;
+ }
+ @keyframes lk-search-rise{
+  from{opacity:.35;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:none}
+ }
+}
+
 
